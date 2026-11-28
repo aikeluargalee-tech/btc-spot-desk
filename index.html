@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=31">
+  <link rel="stylesheet" href="style.css?v=32">
 </head>
 <body>
   <div class="wrap">
@@ -39,6 +39,15 @@
       <span class="clock-item"><b>SGT (UTC+8)</b> <span id="clockSgt">--:--:--</span></span>
     </div>
 
+    <div class="live-bar" id="liveTickerBanner">
+      <div>
+        <span class="dot" id="liveDot"></span>
+        <span class="mut" id="liveFeed">connecting…</span>
+      </div>
+      <div class="price-chip" id="livePrice">—</div>
+      <div class="mut" id="liveChg">—</div>
+    </div>
+
     <div class="nav-backdrop hidden" id="navBackdrop"></div>
     <aside class="nav-drawer hidden" id="navDrawer" aria-label="Workstation Navigation"></aside>
 
@@ -58,14 +67,6 @@
         <div class="sub" id="snapMeta">
           <div class="snap-line">Last Update: loading…</div>
         </div>
-      </div>
-      <div class="live-bar">
-        <div>
-          <span class="dot" id="liveDot"></span>
-          <span class="mut" id="liveFeed">connecting…</span>
-        </div>
-        <div class="price-chip" id="livePrice">—</div>
-        <div class="mut" id="liveChg">—</div>
       </div>
     </header>
 
