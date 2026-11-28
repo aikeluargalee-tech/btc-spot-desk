@@ -1288,8 +1288,25 @@ function getDeskModules() {
 }
 
 function renderSnapMetaHtml() {
-  const lastPair = STATE?.updated_at_utc ? fmtUtcSgtCompact(STATE.updated_at_utc) : "—";
-  return `<div class="snap-line">Last Update: ${esc(lastPair)}</div>`;
+  const now = new Date();
+  const y = now.getUTCFullYear();
+  const m = now.getUTCMonth();
+  const d = now.getUTCDate();
+  const h = now.getUTCHours();
+  const min = now.getUTCMinutes();
+  let nextUtc;
+  if (min < 7) {
+    nextUtc = new Date(Date.UTC(y, m, d, h, 7, 0));
+  } else if (min < 37) {
+    nextUtc = new Date(Date.UTC(y, m, d, h, 37, 0));
+  } else {
+    nextUtc = new Date(Date.UTC(y, m, d, h + 1, 7, 0));
+  }
+  const minsLeft = Math.max(0, Math.ceil((nextUtc.getTime() - now.getTime()) / 60000));
+  const waitLabel = minsLeft <= 1 ? "<1m" : `${minsLeft}m`;
+  const hhmmUtc = nextUtc.toISOString().slice(11, 16) + " UTC";
+  const hhmmSgt = new Date(nextUtc.getTime() + 8 * 3600_000).toISOString().slice(11, 16) + " SGT";
+  return `<div class="snap-line">Next Update: ${esc(hhmmUtc)} / ${esc(hhmmSgt)} (in ${esc(waitLabel)})</div>`;
 }
 
 function tickLiveClock() {
@@ -1306,6 +1323,7 @@ function tickLiveClock() {
 function renderPageHeader(viewId = ACTIVE_VIEW) {
   const mods = getDeskModules();
   const meta = mods[viewId] || mods.hub;
+  $("pageTopCard")?.classList.toggle("is-hub", viewId === "hub");
   if ($("pageTitle")) $("pageTitle").textContent = meta.title;
   const scopeEl = $("pageScopeBadge");
   if (scopeEl) {

@@ -413,6 +413,28 @@ header.topbar {
   font-size: 10px;
 }
 
+header.topbar.is-hub {
+  background: linear-gradient(135deg, #1a1e24 0%, #353c47 55%, #14181d 100%);
+  color: #ffffff;
+  border: 1.5px solid #0d1014;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.16), 3px 3px 0 var(--shadow);
+}
+
+header.topbar.is-hub h1,
+header.topbar.is-hub b {
+  color: #ffffff;
+}
+
+header.topbar.is-hub .page-purpose,
+header.topbar.is-hub .hub-intro-list li {
+  color: #edf0f5;
+}
+
+header.topbar.is-hub .brand .sub,
+header.topbar.is-hub .snap-line {
+  color: #cbd2dc;
+}
+
 .live-bar {
   display: flex;
   align-items: center;
