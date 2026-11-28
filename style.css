@@ -414,25 +414,62 @@ header.topbar {
 }
 
 header.topbar.is-hub {
-  background: linear-gradient(135deg, #1a1e24 0%, #353c47 55%, #14181d 100%);
-  color: #ffffff;
-  border: 1.5px solid #0d1014;
-  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.16), 3px 3px 0 var(--shadow);
+  background-color: #101316;
+  background-image: repeating-linear-gradient(
+    0deg,
+    #101316 0px,
+    #101316 2px,
+    #171b20 2px,
+    #171b20 4px
+  );
+  color: #eef2f6;
+  border: 2px solid #090b0e;
+  box-shadow:
+    inset 2px 2px 0 #4d5561,
+    inset -2px -2px 0 #050608,
+    4px 4px 0 var(--shadow);
+  padding: 12px 14px;
 }
 
-header.topbar.is-hub h1,
+header.topbar.is-hub .page-head-row {
+  border-bottom: 1px dashed #4a5360;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+header.topbar.is-hub h1 {
+  color: #ffffff;
+  letter-spacing: 0.08em;
+}
+
+header.topbar.is-hub h1::before {
+  content: "> ";
+  color: #52e07a;
+}
+
 header.topbar.is-hub b {
   color: #ffffff;
 }
 
 header.topbar.is-hub .page-purpose,
 header.topbar.is-hub .hub-intro-list li {
-  color: #edf0f5;
+  color: #e6ecf2;
 }
 
-header.topbar.is-hub .brand .sub,
+header.topbar.is-hub .hub-intro-list {
+  list-style-type: square;
+}
+
+header.topbar.is-hub .brand .sub {
+  border-top: 1px dashed #3d4552;
+  padding-top: 6px;
+  margin-top: 6px;
+  color: #f3c969;
+}
+
 header.topbar.is-hub .snap-line {
-  color: #cbd2dc;
+  color: #f3c969;
+  font-weight: 600;
 }
 
 .live-bar {
