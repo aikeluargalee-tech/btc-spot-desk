@@ -95,9 +95,9 @@ function renderHeaderLive() {
   $("liveChg").innerHTML = typeof chg === "number" ? `<span class="${chg >= 0 ? "up" : "dn"}">${pct(chg, 2)} 24h</span>` : "—";
   const age = LIVE.at ? Math.round((Date.now() - LIVE.at) / 1000) : null;
   $("liveDot").className = "dot" + (age !== null && age < 20 ? " live" : "");
-  const liveLabel = window.DeskI18n ? window.DeskI18n.t("live_word") : "live";
-  const snapLabel = window.DeskI18n ? window.DeskI18n.t("snapshot_price") : "snapshot price";
-  $("liveFeed").textContent = LIVE.src ? `${liveLabel} ${LIVE.src} · ${age}s` : snapLabel;
+  const liveLabel = window.DeskI18n ? window.DeskI18n.t("live_word") : "LIVE";
+  const snapLabel = window.DeskI18n ? window.DeskI18n.t("snapshot_price") : "SNAPSHOT";
+  $("liveFeed").textContent = LIVE.src ? `${String(liveLabel).toUpperCase()} · BTC/USDT` : String(snapLabel).toUpperCase();
 }
 
 function renderSignalTab() {
