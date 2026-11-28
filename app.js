@@ -1145,10 +1145,10 @@ function getDeskModules() {
       num: "HOME",
       code: "HUB",
       title: "What is BTC Desktop v4?",
-      scope: "1.0x SPOT + MAX 1:2 FUTURES",
-      scopeCls: "up",
-      badge: srInfo.badge,
-      badgeCls: srInfo.badgeCls,
+      scope: "",
+      scopeCls: "",
+      badge: "",
+      badgeCls: "",
       purpose: "",
       purposeHtml: HUB_INTRO_BULLETS_HTML,
       status: srInfo.status,
@@ -1327,8 +1327,12 @@ function renderPageHeader(viewId = ACTIVE_VIEW) {
   if ($("pageTitle")) $("pageTitle").textContent = meta.title;
   const scopeEl = $("pageScopeBadge");
   if (scopeEl) {
-    scopeEl.textContent = meta.scope;
-    scopeEl.className = "badge" + (meta.scopeCls ? " " + meta.scopeCls : "");
+    if (meta.scope) {
+      scopeEl.textContent = meta.scope;
+      scopeEl.className = "badge" + (meta.scopeCls ? " " + meta.scopeCls : "");
+    } else {
+      scopeEl.className = "badge hidden";
+    }
   }
   const vEl = $("pageVerdictBadge");
   if (vEl) {
@@ -1361,7 +1365,7 @@ function renderNavDrawer() {
           <span class="nav-item-code">${esc(m.code)}</span>
           <span>${esc(m.title)}</span>
         </span>
-        <span class="badge ${esc(m.badgeCls)}">${esc(m.badge)}</span>
+        ${m.badge ? `<span class="badge ${esc(m.badgeCls)}">${esc(m.badge)}</span>` : ""}
       </button>
     `;
   };
@@ -1503,7 +1507,6 @@ function renderEntryHub() {
     </details>
 
     <div class="hub-footer">
-      <span>1.0x SPOT FIRST + MAX 1:2 FUTURES · STEPS 01–09 + ADVANCED A1–A2</span>
       <span><a href="privacy.html" data-i18n="privacy_lbl">${esc(tr("privacy_lbl", "Privacy Policy & Data Disclosure"))}</a></span>
     </div>
   `;
