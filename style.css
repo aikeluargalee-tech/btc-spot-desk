@@ -373,8 +373,9 @@ header.topbar {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  background: var(--panel);
-  border: 1px solid var(--line-dark);
+  background: linear-gradient(135deg, #1b1f26 0%, #2c323c 100%);
+  color: #f1f5f9;
+  border: 1px solid #0e1116;
   box-shadow: 3px 3px 0 var(--shadow);
   padding: 10px 12px;
   margin-bottom: 10px;
@@ -395,6 +396,7 @@ header.topbar {
 
 .brand h1 {
   margin: 0;
+  color: #ffffff;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -403,13 +405,13 @@ header.topbar {
 
 .page-purpose {
   font-size: 11px;
-  color: var(--text);
+  color: #dbe2ec;
   margin-bottom: 3px;
   line-height: 1.38;
 }
 
 .brand .sub {
-  color: var(--muted);
+  color: #9aa7b8;
   font-size: 10px;
 }
 
