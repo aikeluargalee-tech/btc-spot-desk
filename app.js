@@ -277,14 +277,14 @@ function renderRegimeTab() {
         <div class="hub-card-top" style="margin-bottom:8px;">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
             <span class="badge">PART A</span>
-            <h2 style="margin:0;border:0;padding:0;">5-Second Plain-English Read</h2>
+            <h2 style="margin:0;border:0;padding:0;">What Is Bitcoin Doing Right Now?</h2>
           </div>
           <span class="badge ${regCls}">${esc(sr.code)} · ${esc(sr.bias || "NEUTRAL")}</span>
         </div>
         <div class="reject-box" style="margin-bottom:10px;">
           <b>${esc(plain.title)}:</b> ${esc(plain.body)}
         </div>
-        <div class="grid-3" style="margin-bottom:10px;">
+        <div class="grid-3">
           <div class="stat">
             <div class="k">Trend Direction</div>
             <div class="v" style="font-size:12px;">${esc(d1Txt)} · ${esc(h4Txt)}</div>
@@ -301,13 +301,7 @@ function renderRegimeTab() {
             <div class="hint">${kp?.active_count ?? 0} Active Candle Signal(s)</div>
           </div>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-          <span class="mut">Next step in order: check upcoming economic news &amp; ETF flows.</span>
-          <button type="button" class="btn" id="btnNextNewsFromRegime">[Next: 02 News &amp; Macro →]</button>
-        </div>
       `;
-      const nextBtn = $("btnNextNewsFromRegime");
-      if (nextBtn) nextBtn.onclick = () => activateTab("news");
     }
   }
 
@@ -2248,11 +2242,6 @@ function bindEvents() {
   };
   if ($("btnCopyRegimeAi")) {
     $("btnCopyRegimeAi").onclick = () => copyRegimePlainPrompt("regimeAiMsg");
-  }
-  if ($("regimeAdvancedDetails")) {
-    $("regimeAdvancedDetails").addEventListener("toggle", () => {
-      if ($("regimeAdvancedDetails").open) renderChart();
-    });
   }
   $("btnCopyAi").onclick = () => {
     const raw = buildRawTelemetryPacket(STATE);
