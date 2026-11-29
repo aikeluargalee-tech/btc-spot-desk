@@ -197,27 +197,87 @@ D. EXECUTIVE SUMMARY
     const visible = ACTIVE_CAT === "ALL" ? DESK_PROMPTS : DESK_PROMPTS.filter((p) => p.category === ACTIVE_CAT);
 
     host.innerHTML = `
-      <div class="card">
-        <div class="prompt-shelf-head">
-          <div>
-            <h2>Master Prompt Collection</h2>
-            <div class="mut">Standalone specialized prompts (separate from individual page JSON tools).</div>
+      <div class="card regime-part-card" id="promptsBeginnerBox">
+        <div class="regime-part-banner">
+          <div class="hub-card-top" style="margin-bottom:4px;">
+            <div class="regime-part-head" style="margin-bottom:0;">
+              <span class="badge part-a-badge">PART A</span>
+              <h2 class="regime-part-title-dark">Which AI Prompt Should I Use?</h2>
+            </div>
+            <span class="badge up">${DESK_PROMPTS.length} PROMPTS READY</span>
           </div>
-          <div class="prompt-cat-bar" role="group" aria-label="Prompt Categories">
-            ${categories
-              .map((cat) => {
-                const n = cat === "ALL" ? DESK_PROMPTS.length : DESK_PROMPTS.filter((p) => p.category === cat).length;
-                const label = cat === "ALL" ? `All (${n})` : `${cat} (${n})`;
-                const on = ACTIVE_CAT === cat ? " active" : "";
-                return `<button type="button" class="tab-btn${on}" data-prompt-cat="${escHtml(cat)}">${escHtml(label)}</button>`;
-              })
-              .join("")}
+          <p class="regime-part-sub">Platform guide only — each prompt stamps live UTC + SGT time automatically when copied.</p>
+        </div>
+        <div class="regime-part-body">
+          <div class="reject-box" style="margin-bottom:10px;font-size:12px;">
+            <b>Quick Pick:</b> New to Bitcoin? Start with a <b>Spot / Plain-English</b> prompt. Checking charts or macro? Pick a <b>Market Context</b> prompt.
+          </div>
+          <div class="grid-3">
+            <div class="stat">
+              <div class="k" style="font-size:12px;">For 1.0x Spot Beginners</div>
+              <div class="v" style="font-size:12px;">Spot &amp; Risk Prompts</div>
+              <div class="hint" style="font-size:12px;">No leverage jargon</div>
+            </div>
+            <div class="stat">
+              <div class="k" style="font-size:12px;">Supported AI Chats</div>
+              <div class="v" style="font-size:12px;">ChatGPT · Gemini · Claude</div>
+              <div class="hint" style="font-size:12px;">Also Grok, DeepSeek &amp; Kimi</div>
+            </div>
+            <div class="stat">
+              <div class="k" style="font-size:12px;">Time Stamp</div>
+              <div class="v" style="font-size:12px;">Auto UTC + SGT</div>
+              <div class="hint" style="font-size:12px;">Stamps current time on copy</div>
+            </div>
           </div>
         </div>
-        <div class="prompt-intro-bar">
-          <b>How to use:</b> Pick a specialized prompt below &rarr; click <b>Copy</b> (auto-stamps live <code>UTC + SGT</code> time) &rarr; paste into one of the recommended live AI links.
+      </div>
+
+      <div class="card regime-part-card" id="promptsAiBox">
+        <div class="regime-part-banner">
+          <div class="regime-part-head">
+            <span class="badge part-b-badge">PART B</span>
+            <h2 class="regime-part-title-dark">Ask an AI for a Deeper Breakdown</h2>
+          </div>
+          <p class="regime-part-sub">Copy the featured prompt below or browse the full library in Part C to paste into ChatGPT, Gemini, Claude, Grok, DeepSeek, or Kimi.</p>
         </div>
-        <div class="prompt-shelf-list">
+        <div class="regime-part-body">
+          <div class="actions">
+            <button type="button" class="btn btn-primary" data-copy-prompt="${escHtml(DESK_PROMPTS[0]?.id || "")}">[Copy Featured Prompt: ${escHtml(DESK_PROMPTS[0]?.title || "Start Here")}]</button>
+            <span class="mut" id="promptsQuickMsg" style="align-self:center;font-size:12px;"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="regime-advanced-section" id="promptsAdvancedSection">
+        <div class="regime-part-banner regime-part-banner-card">
+          <div class="regime-part-head">
+            <span class="badge part-c-badge">PART C</span>
+            <span class="regime-part-title-dark">Full AI Prompt Collection &amp; Categories</span>
+          </div>
+          <p class="regime-part-sub">Filter by category, preview full prompt text, and copy with live UTC + SGT timestamps.</p>
+        </div>
+        <div class="regime-advanced-body">
+          <div class="card">
+            <div class="prompt-shelf-head">
+              <div>
+                <h2>Master Prompt Collection</h2>
+                <div class="mut">Standalone specialized prompts (separate from individual page JSON tools).</div>
+              </div>
+              <div class="prompt-cat-bar" role="group" aria-label="Prompt Categories">
+                ${categories
+                  .map((cat) => {
+                    const n = cat === "ALL" ? DESK_PROMPTS.length : DESK_PROMPTS.filter((p) => p.category === cat).length;
+                    const label = cat === "ALL" ? `All (${n})` : `${cat} (${n})`;
+                    const on = ACTIVE_CAT === cat ? " active" : "";
+                    return `<button type="button" class="tab-btn${on}" data-prompt-cat="${escHtml(cat)}">${escHtml(label)}</button>`;
+                  })
+                  .join("")}
+              </div>
+            </div>
+            <div class="prompt-intro-bar">
+              <b>How to use:</b> Pick a specialized prompt below &rarr; click <b>Copy</b> (auto-stamps live <code>UTC + SGT</code> time) &rarr; paste into one of the recommended live AI links.
+            </div>
+            <div class="prompt-shelf-list">
           ${visible
             .map((p) => {
               const isOpen = PREVIEW_OPEN.has(p.id);
@@ -247,6 +307,8 @@ D. EXECUTIVE SUMMARY
               `;
             })
             .join("")}
+        </div>
+          </div>
         </div>
       </div>
     `;

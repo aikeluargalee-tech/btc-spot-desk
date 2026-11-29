@@ -72,53 +72,75 @@
 
     <section id="entryHubView" class="hub-view active"></section>
 
-    <div id="moduleChrome" class="hidden">
-      <div class="actions" style="margin-bottom:12px;">
-        <button class="btn btn-primary" id="btnCopyAi" data-i18n="copy_ai">[Copy AI Analysis Prompt + JSON]</button>
-        <span class="mut" id="actionMsg" data-i18n="ai_helper" style="align-self:center;">Paste into ChatGPT, Gemini, Claude, Grok, DeepSeek, Kimi, or any AI for direct verdict &amp; Q&amp;A.</span>
-      </div>
-    </div>
-
     <!-- TAB 1: SIGNAL TAB -->
     <section class="tab-panel" id="tab-signal">
-      <details class="card video-card" id="briefingVideoCard">
-        <summary class="video-summary">
-          <span data-i18n="vid_title">Protocol Briefing Video (vGUZF.mp4)</span>
-          <span class="badge" data-i18n="vid_badge">TAP TO EXPAND / PLAY</span>
-        </summary>
-        <div class="video-wrap">
-          <video id="protocolBriefingVideo" controls playsinline preload="none">
-            <source src="assets/vGUZF.mp4" type="video/mp4">
-            Your browser does not support embedded MP4 playback.
-          </video>
-        </div>
-      </details>
+      <div class="card regime-part-card" id="signalBeginnerBox"></div>
 
-      <div class="grid-2">
-        <div class="card signal-banner" id="signalBanner">
-          <h2 data-i18n="h_signal">Active Signal Status</h2>
-          <div id="signalSummary">Loading…</div>
+      <div class="card regime-part-card" id="signalAiBox">
+        <div class="regime-part-banner">
+          <div class="regime-part-head">
+            <span class="badge part-b-badge">PART B</span>
+            <h2 class="regime-part-title-dark">Ask an AI for a Deeper Breakdown</h2>
+          </div>
+          <p class="regime-part-sub">Copy this full futures telemetry packet into ChatGPT, Gemini, Claude, Grok, DeepSeek, or Kimi for an independent audit &amp; setup check.</p>
         </div>
-        <div class="card">
-          <h2 data-i18n="h_regime_score">4H Multi-Factor Regime Score (0–100)</h2>
-          <div id="regimeGaugeBox">Loading…</div>
+        <div class="regime-part-body">
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="btnCopyAi" data-i18n="copy_ai">[Copy AI Analysis Prompt + JSON]</button>
+            <span class="mut" id="actionMsg" data-i18n="ai_helper" style="align-self:center;font-size:12px;"></span>
+          </div>
         </div>
       </div>
 
-      <div class="card">
-        <h2 data-i18n="h_checklist">9-Point Futures Qualification Checklist (Section 5)</h2>
-        <div id="checklistBox"></div>
-        <div id="rejectionBox"></div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h2 data-i18n="h_proposal">Proposed / Active Futures Order Sizing (Section 6 &amp; 7)</h2>
-          <dl class="kv" id="proposalKv"></dl>
+      <div class="regime-advanced-section" id="signalAdvancedSection">
+        <div class="regime-part-banner regime-part-banner-card">
+          <div class="regime-part-head">
+            <span class="badge part-c-badge">PART C</span>
+            <span class="regime-part-title-dark">Advanced Futures Checklist, Sizing &amp; Breakers</span>
+          </div>
+          <p class="regime-part-sub">Full 9-point qualification rules, 4H regime gauge, 1:2 isolated sizing &amp; 5-tier circuit breakers.</p>
         </div>
-        <div class="card">
-          <h2 data-i18n="h_breakers">Portfolio Heat &amp; 5-Tier Circuit Breakers (Section 8)</h2>
-          <div id="heatBreakersBox"></div>
+        <div class="regime-advanced-body">
+          <details class="card video-card" id="briefingVideoCard">
+            <summary class="video-summary">
+              <span data-i18n="vid_title">Protocol Briefing Video (vGUZF.mp4)</span>
+              <span class="badge" data-i18n="vid_badge">TAP TO EXPAND / PLAY</span>
+            </summary>
+            <div class="video-wrap">
+              <video id="protocolBriefingVideo" controls playsinline preload="none">
+                <source src="assets/vGUZF.mp4" type="video/mp4">
+                Your browser does not support embedded MP4 playback.
+              </video>
+            </div>
+          </details>
+
+          <div class="grid-2">
+            <div class="card signal-banner" id="signalBanner">
+              <h2 data-i18n="h_signal">Active Signal Status</h2>
+              <div id="signalSummary">Loading…</div>
+            </div>
+            <div class="card">
+              <h2 data-i18n="h_regime_score">4H Multi-Factor Regime Score (0–100)</h2>
+              <div id="regimeGaugeBox">Loading…</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 data-i18n="h_checklist">9-Point Futures Qualification Checklist (Section 5)</h2>
+            <div id="checklistBox"></div>
+            <div id="rejectionBox"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h2 data-i18n="h_proposal">Proposed / Active Futures Order Sizing (Section 6 &amp; 7)</h2>
+              <dl class="kv" id="proposalKv"></dl>
+            </div>
+            <div class="card">
+              <h2 data-i18n="h_breakers">Portfolio Heat &amp; 5-Tier Circuit Breakers (Section 8)</h2>
+              <div id="heatBreakersBox"></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -183,41 +205,89 @@
 
     <!-- TAB 3: SPOT MAGNET MONITOR (DIBSE) -->
     <section class="tab-panel" id="tab-spot">
-      <div class="actions" style="margin-bottom:10px;">
-        <button class="btn btn-primary" id="btnCopySpotAi">[Copy Spot Magnet AI Prompt + JSON]</button>
-        <span class="mut" id="spotActionMsg" style="align-self:center;">Strict 1.0x Spot-Only (USDT &harr; BTC) 1.0x Spot Dual-Bucket Audit &amp; Q&amp;A Prompt.</span>
+      <div class="card regime-part-card" id="spotBeginnerBox"></div>
+
+      <div class="card regime-part-card" id="spotAiBox">
+        <div class="regime-part-banner">
+          <div class="regime-part-head">
+            <span class="badge part-b-badge">PART B</span>
+            <h2 class="regime-part-title-dark">Ask an AI for a Deeper Breakdown</h2>
+          </div>
+          <p class="regime-part-sub">Copy this packet into ChatGPT, Gemini, Claude, Grok, DeepSeek, or Kimi for a fuller, context-aware explanation beyond fixed rules.</p>
+        </div>
+        <div class="regime-part-body">
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="btnCopySpotAi">[Copy Plain-English Spot &amp; Magnet Prompt + JSON]</button>
+            <span class="mut" id="spotActionMsg" style="align-self:center;font-size:12px;"></span>
+          </div>
+        </div>
       </div>
-      <div class="card" id="spotDibseHeroBox"></div>
-      <div class="grid-2">
-        <div class="card" id="spotLsceMagnetBox"></div>
-        <div class="card" id="spotLadderBox"></div>
+
+      <div class="regime-advanced-section" id="spotAdvancedSection">
+        <div class="regime-part-banner regime-part-banner-card">
+          <div class="regime-part-head">
+            <span class="badge part-c-badge">PART C</span>
+            <span class="regime-part-title-dark">Advanced Liquidation Magnets, LSCE &amp; Spot Buckets</span>
+          </div>
+          <p class="regime-part-sub">Full 5-regime spot radar, LSCE sweep gate, 10x–100x liquidation ladder &amp; live telemetry feeds.</p>
+        </div>
+        <div class="regime-advanced-body">
+          <div class="card" id="spotDibseHeroBox"></div>
+          <div class="grid-2">
+            <div class="card" id="spotLsceMagnetBox"></div>
+            <div class="card" id="spotLadderBox"></div>
+          </div>
+          <div class="grid-2" id="spotTelemetryFeedsBox"></div>
+        </div>
       </div>
-      <div class="grid-2" id="spotTelemetryFeedsBox"></div>
     </section>
 
     <!-- TAB 4: S2 CORTEX-RHYME (HISTORICAL ANALOGUES) -->
     <section class="tab-panel" id="tab-rhyme">
-      <div class="actions" style="margin-bottom:10px;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <button class="btn btn-primary" id="btnCopyRhymeAi">[Copy CORTEX-RHYME AI Prompt + JSON]</button>
-          <span class="mut" id="rhymeActionMsg">Empirical distributions only — never issues a trade, size, or permission.</span>
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <div class="tabs" id="rhymeLensSeg" style="margin:0;">
-            <button class="tab-btn active" data-lens="AUTO">Active Auto</button>
-            <button class="tab-btn" data-lens="5D_MICROSTRUCTURE">5D Microstructure</button>
-            <button class="tab-btn" data-lens="3D_DEEP_CARRY_VOL">3D Deep 2Y</button>
+      <div class="card regime-part-card" id="rhymeBeginnerBox"></div>
+
+      <div class="card regime-part-card" id="rhymeAiBox">
+        <div class="regime-part-banner">
+          <div class="regime-part-head">
+            <span class="badge part-b-badge">PART B</span>
+            <h2 class="regime-part-title-dark">Ask an AI for a Deeper Breakdown</h2>
           </div>
-          <div class="tabs" id="rhymeCondSeg" style="margin:0;">
-            <button class="tab-btn active" data-cond="ALL">All Archive</button>
-            <button class="tab-btn" data-cond="REGIME">200D SMA Regime</button>
+          <p class="regime-part-sub">Copy this packet into ChatGPT, Gemini, Claude, Grok, DeepSeek, or Kimi for a fuller, context-aware explanation beyond fixed rules.</p>
+        </div>
+        <div class="regime-part-body">
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="btnCopyRhymeAi">[Copy Plain-English History Check Prompt + JSON]</button>
+            <span class="mut" id="rhymeActionMsg" style="align-self:center;font-size:12px;"></span>
           </div>
         </div>
       </div>
-      <div class="card" id="rhymeHeroBox"></div>
-      <div class="card" id="rhymeDistBox"></div>
-      <div class="card" id="rhymeAnaloguesBox"></div>
-      <div class="card" id="rhymeMatrixGBox"></div>
+
+      <div class="regime-advanced-section" id="rhymeAdvancedSection">
+        <div class="regime-part-banner regime-part-banner-card">
+          <div class="regime-part-head">
+            <span class="badge part-c-badge">PART C</span>
+            <span class="regime-part-title-dark">Advanced Historical Analogues &amp; Probability Tables</span>
+          </div>
+          <p class="regime-part-sub">Lens filters, 200D SMA conditioning, 6h–72h forward distributions &amp; top historical matches.</p>
+        </div>
+        <div class="regime-advanced-body">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+            <div class="tabs" id="rhymeLensSeg" style="margin:0;">
+              <button class="tab-btn active" data-lens="AUTO">Active Auto</button>
+              <button class="tab-btn" data-lens="5D_MICROSTRUCTURE">5D Microstructure</button>
+              <button class="tab-btn" data-lens="3D_DEEP_CARRY_VOL">3D Deep 2Y</button>
+            </div>
+            <div class="tabs" id="rhymeCondSeg" style="margin:0;">
+              <button class="tab-btn active" data-cond="ALL">All Archive</button>
+              <button class="tab-btn" data-cond="REGIME">200D SMA Regime</button>
+            </div>
+          </div>
+          <div class="card" id="rhymeHeroBox"></div>
+          <div class="card" id="rhymeDistBox"></div>
+          <div class="card" id="rhymeAnaloguesBox"></div>
+          <div class="card" id="rhymeMatrixGBox"></div>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 5: NEWS & MACRO -->
@@ -342,9 +412,9 @@
     </section>
   </div>
   <script src="lang.js?v=13"></script>
-  <script src="traps.js?v=2"></script>
-  <script src="sr_map.js?v=8"></script>
-  <script src="prompts.js?v=2"></script>
-  <script src="app.js?v=48"></script>
+  <script src="traps.js?v=3"></script>
+  <script src="sr_map.js?v=9"></script>
+  <script src="prompts.js?v=3"></script>
+  <script src="app.js?v=49"></script>
 </body>
 </html>

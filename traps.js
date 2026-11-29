@@ -1089,19 +1089,94 @@ ${JSON.stringify(packet, null, 2)}
     }
 
     const radar = evaluateLiveRadar(LAST_STATE);
+    const tl = radar.trafficLight || { color: "GREEN", cls: "up", label: "Clear" };
+    const activeNames = (radar.active || []).slice(0, 2).map((t) => `#${t.id} ${t.title}`).join(", ") || "None triggered";
+    const watchNames = (radar.watch || []).slice(0, 2).map((t) => `#${t.id} ${t.title}`).join(", ") || "None on watch";
+    const leadTitle = radar.active.length > 0
+      ? `${radar.active.length} Market Trap(s) Active — Slow Down`
+      : radar.watch.length > 0
+        ? `${radar.watch.length} Caution Watch(es) — Stay Selective`
+        : "No Major Market Traps Triggered";
+    const leadBody = radar.active.length > 0
+      ? `Active warning(s): ${activeNames}. Double-check your entry in Part C before buying or selling.`
+      : radar.watch.length > 0
+        ? `Watchlist item(s): ${watchNames}. Avoid rushing into mid-range entries.`
+        : "Live trap rules show normal conditions. Still use the Part C scanner before placing any order.";
 
     host.innerHTML = `
-      <div class="trap-mode-bar">
-        <div class="tabs" id="trapModeSeg" style="margin:0;">
-          <button type="button" class="tab-btn ${MODE === "scanner" ? "active" : ""}" data-trap-mode="scanner">1. Live Radar &amp; Decision Scanner</button>
-          <button type="button" class="tab-btn ${MODE === "library" ? "active" : ""}" data-trap-mode="library">2. Field Guide Library (16 Traps + B1)</button>
+      <div class="card regime-part-card" id="trapsBeginnerBox">
+        <div class="regime-part-banner">
+          <div class="hub-card-top" style="margin-bottom:4px;">
+            <div class="regime-part-head" style="margin-bottom:0;">
+              <span class="badge part-a-badge">PART A</span>
+              <h2 class="regime-part-title-dark">Are Any Bitcoin Traps Active Right Now?</h2>
+            </div>
+            <span class="badge ${escHtml(tl.cls)}">${escHtml(tl.color)} · ${radar.active.length} ACTIVE</span>
+          </div>
+          <p class="regime-part-sub">Automated platform rules only — calculated strictly from live market numbers (no AI judgment).</p>
         </div>
-        <button type="button" class="btn ${GUARDRAILS_OPEN ? "btn-primary" : ""}" id="btnToggleGuardrails">
-          ${GUARDRAILS_OPEN ? "Hide" : "Show"} 7 Non-Negotiable 1.0x Spot Guardrails
-        </button>
+        <div class="regime-part-body">
+          <div class="reject-box" style="margin-bottom:10px;font-size:12px;">
+            <b>${escHtml(leadTitle)}:</b> ${escHtml(leadBody)}
+          </div>
+          <div class="grid-3">
+            <div class="stat">
+              <div class="k" style="font-size:12px;">Trap Traffic Light</div>
+              <div class="v" style="font-size:12px;">${escHtml(tl.color)} (${escHtml(tl.label || "Status")})</div>
+              <div class="hint" style="font-size:12px;">1.0x Spot Safety Gate</div>
+            </div>
+            <div class="stat">
+              <div class="k" style="font-size:12px;">Active Traps Now</div>
+              <div class="v" style="font-size:12px;">${radar.active.length} Triggered</div>
+              <div class="hint" style="font-size:12px;">${escHtml(activeNames)}</div>
+            </div>
+            <div class="stat">
+              <div class="k" style="font-size:12px;">Caution Watchlist</div>
+              <div class="v" style="font-size:12px;">${radar.watch.length} On Watch</div>
+              <div class="hint" style="font-size:12px;">${escHtml(watchNames)}</div>
+            </div>
+          </div>
+        </div>
       </div>
-      ${renderGuardrailsDrawer()}
-      ${MODE === "scanner" ? renderScannerMode(LAST_STATE, radar) : renderLibraryMode(radar)}
+
+      <div class="card regime-part-card" id="trapsAiBox">
+        <div class="regime-part-banner">
+          <div class="regime-part-head">
+            <span class="badge part-b-badge">PART B</span>
+            <h2 class="regime-part-title-dark">Ask an AI for a Deeper Breakdown</h2>
+          </div>
+          <p class="regime-part-sub">Copy this packet into ChatGPT, Gemini, Claude, Grok, DeepSeek, or Kimi for a fuller, context-aware explanation beyond fixed rules.</p>
+        </div>
+        <div class="regime-part-body">
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="btnCopyTrapsAi">[Copy Plain-English Trap Check Prompt + JSON]</button>
+            <span class="mut" id="trapsAiMsg" style="align-self:center;font-size:12px;"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="regime-advanced-section" id="trapsAdvancedSection">
+        <div class="regime-part-banner regime-part-banner-card">
+          <div class="regime-part-head">
+            <span class="badge part-c-badge">PART C</span>
+            <span class="regime-part-title-dark">Advanced Trap Radar, Trade Scanner &amp; 16+1 Field Guide</span>
+          </div>
+          <p class="regime-part-sub">Interactive pre-trade trap scanner, 7 spot guardrails &amp; full 16+1 trap library.</p>
+        </div>
+        <div class="regime-advanced-body">
+          <div class="trap-mode-bar">
+            <div class="tabs" id="trapModeSeg" style="margin:0;">
+              <button type="button" class="tab-btn ${MODE === "scanner" ? "active" : ""}" data-trap-mode="scanner">1. Live Radar &amp; Decision Scanner</button>
+              <button type="button" class="tab-btn ${MODE === "library" ? "active" : ""}" data-trap-mode="library">2. Field Guide Library (16 Traps + B1)</button>
+            </div>
+            <button type="button" class="btn ${GUARDRAILS_OPEN ? "btn-primary" : ""}" id="btnToggleGuardrails">
+              ${GUARDRAILS_OPEN ? "Hide" : "Show"} 7 Non-Negotiable 1.0x Spot Guardrails
+            </button>
+          </div>
+          ${renderGuardrailsDrawer()}
+          ${MODE === "scanner" ? renderScannerMode(LAST_STATE, radar) : renderLibraryMode(radar)}
+        </div>
+      </div>
     `;
   }
 
@@ -1118,6 +1193,23 @@ ${JSON.stringify(packet, null, 2)}
     host.dataset.trapsBound = "1";
 
     host.addEventListener("click", (e) => {
+      if (e.target.closest("#btnCopyTrapsAi")) {
+        const radar = evaluateLiveRadar(LAST_STATE);
+        const payload = {
+          updated_at_utc: LAST_STATE?.updated_at_utc ?? null,
+          traffic_light: radar.trafficLight,
+          active_traps: (radar.active || []).map((t) => ({ id: t.id, title: t.title, reason: t.reason })),
+          watch_traps: (radar.watch || []).map((t) => ({ id: t.id, title: t.title, reason: t.reason })),
+        };
+        const prompt = `### ROLE & OBJECTIVE\nAct as a patient Bitcoin Spot Coach explaining active market traps to a beginner.\nSTRICT RULE: No futures leverage calls or financial advice. Explain in 4 short plain-English bullets what the triggered traps mean and what mistake to avoid right now.\n\n\`\`\`json\n${JSON.stringify(payload, null, 2)}\n\`\`\``;
+        const msgEl = document.getElementById("trapsAiMsg");
+        navigator.clipboard?.writeText(prompt).then(() => {
+          if (msgEl) msgEl.textContent = "Copied Plain-English Trap Check Prompt + JSON!";
+        }).catch(() => {
+          if (msgEl) msgEl.textContent = "Copy failed — please allow clipboard access.";
+        });
+        return;
+      }
       const modeBtn = e.target.closest("button[data-trap-mode]");
       if (modeBtn) {
         MODE = modeBtn.dataset.trapMode;

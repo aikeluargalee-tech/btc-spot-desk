@@ -100,6 +100,33 @@ function renderHeaderLive() {
   $("liveFeed").textContent = LIVE.src ? `${String(liveLabel).toUpperCase()} · BTC/USDT` : String(snapLabel).toUpperCase();
 }
 
+function renderPartABox({ title, badgeText, badgeCls, leadTitle, leadBody, tiles }) {
+  const tilesHtml = (tiles || []).map((t) => `
+    <div class="stat">
+      <div class="k" style="font-size:12px;">${esc(t.k)}</div>
+      <div class="v" style="font-size:12px;">${esc(t.v)}</div>
+      <div class="hint" style="font-size:12px;">${esc(t.h)}</div>
+    </div>`).join("");
+  return `
+    <div class="regime-part-banner">
+      <div class="hub-card-top" style="margin-bottom:4px;">
+        <div class="regime-part-head" style="margin-bottom:0;">
+          <span class="badge part-a-badge">PART A</span>
+          <h2 class="regime-part-title-dark">${esc(title)}</h2>
+        </div>
+        ${badgeText ? `<span class="badge ${esc(badgeCls || "")}">${esc(badgeText)}</span>` : ""}
+      </div>
+      <p class="regime-part-sub">Automated platform rules only — calculated strictly from live market numbers (no AI judgment).</p>
+    </div>
+    <div class="regime-part-body">
+      <div class="reject-box" style="margin-bottom:10px;font-size:12px;">
+        <b>${esc(leadTitle)}:</b> ${esc(leadBody)}
+      </div>
+      <div class="grid-3">${tilesHtml}</div>
+    </div>
+  `;
+}
+
 function renderSignalTab() {
   const sig = STATE.signal || {};
   const reg = STATE.regime || {};
@@ -111,6 +138,28 @@ function renderSignalTab() {
   banner.className = "card signal-banner " + status;
   const stBadge = status === "LONG" ? "up" : status === "SHORT" ? "dn" : "warn";
   const biasBadge = reg.bias === "LONG" ? "up" : reg.bias === "SHORT" ? "dn" : "warn";
+
+  if ($("signalBeginnerBox")) {
+    const sc0 = typeof reg.score === "number" ? reg.score : 50;
+    const leadTitle = status === "FLAT"
+      ? "Stand Aside — No Futures Trade Qualified"
+      : `${status} Futures Setup Qualified (Max 1:2 Isolated)`;
+    const leadBody = status === "FLAT"
+      ? "Current conditions fail one or more strict 9-point safety checks. Staying in cash protects your capital."
+      : `Strict 9-point rules passed with 1:2 max leverage cap and ${reg.is_weekend_utc ? "halved weekend (0.20%)" : "0.40%"} risk.`;
+    $("signalBeginnerBox").innerHTML = renderPartABox({
+      title: "Should I Trade Leverage Futures Right Now?",
+      badgeText: `FUTURES · ${status}`,
+      badgeCls: stBadge,
+      leadTitle,
+      leadBody,
+      tiles: [
+        { k: "Active Signal", v: status === "FLAT" ? "FLAT (Wait in Cash)" : `${status} Active`, h: `Open Futures: ${(port.open_positions || []).length}/1` },
+        { k: "4H Regime Score", v: `${num(sc0, 1)} / 100`, h: `1D Bias: ${reg.daily_bias || "—"}` },
+        { k: "Max Leverage Cap", v: "1:2 Isolated Only", h: reg.is_weekend_utc ? "Weekend Risk: 0.20% Max" : "Weekday Risk: 0.40% Max" },
+      ],
+    });
+  }
 
   const pmG = STATE.positioning_matrix_g;
   const gRow = pmG?.status === "LIVE" ? pmG.active_cell : null;
@@ -482,6 +531,16 @@ function renderSpotTab() {
   const sm = STATE?.spot_magnet;
   if (!$("spotDibseHeroBox")) return;
   if (!sm || sm.data_quality !== "LIVE" || !sm.metrics) {
+    if ($("spotBeginnerBox")) {
+      $("spotBeginnerBox").innerHTML = renderPartABox({
+        title: "Where Are Big Trader Traps & Spot Zones?",
+        badgeText: "UNAVAILABLE",
+        badgeCls: "warn",
+        leadTitle: "Spot Magnet Data Unavailable",
+        leadBody: "Live liquidation magnet data is not ready in this snapshot.",
+        tiles: [],
+      });
+    }
     $("spotDibseHeroBox").innerHTML = `<h2>Liquidation Magnets (1.0x Spot Dual-Bucket Radar)</h2><p class="mut">Spot telemetry unavailable (${esc(sm?.data_quality || "NO DATA")}).</p>`;
     if ($("spotLsceMagnetBox")) $("spotLsceMagnetBox").innerHTML = `<h2>LSCE Sweep Gate &amp; 6-Factor Magnet</h2><p class="mut">Unavailable</p>`;
     if ($("spotLadderBox")) $("spotLadderBox").innerHTML = `<h2>Modeled 10x–100x Liquidation Ladder</h2><p class="mut">Unavailable</p>`;
@@ -496,6 +555,24 @@ function renderSpotTab() {
   const mag = sm.magnets || {};
   const sig = dibse.dibse_signal || "HOLD BOTH BUCKETS";
   const sigCls = sig.startsWith("LOOP A") ? "up" : sig.startsWith("LOOP B") ? "dn" : "warn";
+
+  if ($("spotBeginnerBox")) {
+    const lsceAct = lsce.trigger_active ? "SWEEP ACTIVE" : "No Sweep Trigger";
+    const nearAbove = mag.nearest_short_liq_cluster?.price ? `$${num(mag.nearest_short_liq_cluster.price, 0)}` : "—";
+    const nearBelow = mag.nearest_long_liq_cluster?.price ? `$${num(mag.nearest_long_liq_cluster.price, 0)}` : "—";
+    $("spotBeginnerBox").innerHTML = renderPartABox({
+      title: "Where Are Big Trader Traps & Spot Zones?",
+      badgeText: sig,
+      badgeCls: sigCls,
+      leadTitle: `${diag.name || "Spot Regime"} (${sig})`,
+      leadBody: dibse.actionable_trade_instruction || diag.plain_english_verdict || "Hold both 1.0x spot buckets until a clear sweep or regime shift triggers.",
+      tiles: [
+        { k: "1.0x Spot Action", v: sig, h: `Sandbox: 10% USDT + 10% BTC` },
+        { k: "Forced-Buy Zone Above", v: nearAbove, h: "Short liquidation magnet" },
+        { k: "Forced-Sell Zone Below", v: nearBelow, h: `Long magnet · ${lsceAct}` },
+      ],
+    });
+  }
 
   const candRows = (diag.all_5_candidates || []).map((c) => `
     <div class="row">
@@ -618,6 +695,16 @@ function renderRhymeTab() {
   const cr = STATE?.cortex_rhyme;
   if (!$("rhymeHeroBox")) return;
   if (!cr || cr.meta?.status === "unavailable" || !cr.diagnostics) {
+    if ($("rhymeBeginnerBox")) {
+      $("rhymeBeginnerBox").innerHTML = renderPartABox({
+        title: "What Happened in Similar Past Markets?",
+        badgeText: "UNAVAILABLE",
+        badgeCls: "warn",
+        leadTitle: "Historical Archive Unavailable",
+        leadBody: "Historical analogue matching is not available in this snapshot.",
+        tiles: [],
+      });
+    }
     $("rhymeHeroBox").innerHTML = `<h2>S2 CORTEX-RHYME · Historical State-Space Conditioning</h2><p class="mut">Historical archive unavailable.</p>`;
     if ($("rhymeDistBox")) $("rhymeDistBox").innerHTML = "";
     if ($("rhymeAnaloguesBox")) $("rhymeAnaloguesBox").innerHTML = "";
@@ -657,6 +744,33 @@ function renderRhymeTab() {
   const thinWarn = qRaw === "thin"
     ? `<div class="reject-box"><b class="dn">THIN SAMPLE WARNING (n=${nAnalogs})</b> — Historical precedent under current conditioning is scarce; treat distributions as indicative only.</div>`
     : "";
+
+  if ($("rhymeBeginnerBox")) {
+    const s24 = afterMap?.["24h"] || {};
+    const s72 = afterMap?.["72h"] || {};
+    const leadTitle = qRaw === "solid"
+      ? `Solid Historical Match (${nAnalogs} Past Cases)`
+      : qRaw === "moderate"
+        ? `Moderate Historical Match (${nAnalogs} Past Cases)`
+        : `Thin Sample Warning (Only ${nAnalogs} Past Cases)`;
+    const leadBody = posture.includes("POSITIVE")
+      ? "In past setups that looked like today, Bitcoin leaned slightly positive over the next 24–72h (history is context only, not a guarantee)."
+      : posture.includes("NEGATIVE")
+        ? "In past setups that looked like today, Bitcoin leaned slightly weak over the next 24–72h (history is context only, not a guarantee)."
+        : "Past setups that looked like today showed mixed/choppy follow-through — no strong historical edge either way.";
+    $("rhymeBeginnerBox").innerHTML = renderPartABox({
+      title: "What Happened in Similar Past Markets?",
+      badgeText: `${qRaw.toUpperCase()} · n=${nAnalogs}`,
+      badgeCls: qCls,
+      leadTitle,
+      leadBody,
+      tiles: [
+        { k: "Sample Quality", v: `${qRaw.toUpperCase()} (${nAnalogs} matches)`, h: `Lens: ${activeLensName}` },
+        { k: "Next 24H Typical Move", v: s24.median_pct != null ? pct(s24.median_pct, 2) : "—", h: s24.win_rate_pct != null ? `${num(s24.win_rate_pct, 0)}% ended higher` : "—" },
+        { k: "Next 72H Typical Move", v: s72.median_pct != null ? pct(s72.median_pct, 2) : "—", h: s72.win_rate_pct != null ? `${num(s72.win_rate_pct, 0)}% ended higher` : "—" },
+      ],
+    });
+  }
   const fbNote = (RHYME_LENS === "AUTO" && diag.fallback_triggered && diag.fallback_reason)
     ? `<p class="mut" style="color:var(--warn);margin:4px 0 0;">Auto-Arbitration: ${esc(diag.fallback_reason)}</p>`
     : "";
@@ -1491,7 +1605,8 @@ function renderPageHeader(viewId = ACTIVE_VIEW) {
   const meta = mods[viewId] || mods.hub;
   $("pageTopCard")?.classList.toggle("is-hub", viewId === "hub");
   if ($("pageTitle")) {
-    const numPrefix = viewId === "regime" ? "#1 " : viewId === "news" ? "#2 " : "";
+    const numInt = parseInt(meta.num, 10);
+    const numPrefix = Number.isFinite(numInt) && numInt >= 1 && numInt <= 9 ? `#${numInt} ` : "";
     $("pageTitle").textContent = `${numPrefix}${meta.title}`;
   }
   const scopeEl = $("pageScopeBadge");
@@ -1505,7 +1620,9 @@ function renderPageHeader(viewId = ACTIVE_VIEW) {
   }
   const vEl = $("pageVerdictBadge");
   if (vEl) {
-    if (meta.badge && viewId !== "regime" && viewId !== "news") {
+    const numInt = parseInt(meta.num, 10);
+    const hideTopVerdict = Number.isFinite(numInt) && numInt >= 1 && numInt <= 9;
+    if (meta.badge && !hideTopVerdict) {
       vEl.textContent = meta.badge;
       vEl.className = "badge" + (meta.badgeCls ? " " + meta.badgeCls : "");
     } else {
@@ -1692,9 +1809,7 @@ function showHub() {
   window.scrollTo(0, 0);
 }
 
-function syncModuleChrome(tabId = ACTIVE_VIEW) {
-  const showCopy = tabId === "signal";
-  $("moduleChrome")?.classList.toggle("hidden", !showCopy);
+function syncModuleChrome() {
   const btn = $("btnCopyAi");
   if (!btn) return;
   btn.textContent = window.DeskI18n ? window.DeskI18n.t("copy_ai") : "[Copy AI Analysis Prompt + JSON]";
@@ -1777,6 +1892,40 @@ function buildRegimePlainPayload(fullState) {
     fng_value: fullState.extras?.fng_value ?? null,
   };
 }
+
+const SPOT_PLAIN_AI_PROMPT_TEMPLATE = `### ROLE & OBJECTIVE
+Act as a clear, patient Bitcoin Market Coach explaining today's Liquidation Magnets & 1.0x Spot Zones to a beginner.
+STRICT RULE: Do NOT give futures leverage calls or financial advice. Explain what the liquidation clusters and 1.0x spot buckets mean in plain, everyday English using ONLY the compact JSON below. If key fields are \`null\`, say what is missing.
+
+### EXPLAIN IN 4 SHORT SECTIONS
+1. **What the 1.0x Spot Plan Says Today:** Explain \`dibse.dibse_signal\` and \`regime_diagnosis.name\` in plain English (are we holding cash, nibbling spot, or waiting?).
+2. **Where Big Forced Orders Sit:** Explain the nearest short-liquidation zone above price (forced buying) and long-liquidation zone below price (forced selling) from \`magnets\` / \`cmc_liquidations\`.
+3. **Trap / Sweep Risk Check:** Explain whether \`lsce\` or \`etf_flow_regime\` warns of a fakeout wick sweep before a real move.
+4. **2 Simple Things for a Spot Holder to Watch:** Give 2 clear price/candle clues over the next 24h (education only).
+
+---
+
+### COMPACT SPOT & MAGNET TELEMETRY (JSON)
+\`\`\`json
+{{SPOT_JSON_PAYLOAD}}
+\`\`\``;
+
+const RHYME_PLAIN_AI_PROMPT_TEMPLATE = `### ROLE & OBJECTIVE
+Act as a clear, patient Bitcoin Market Coach explaining today's Historical Market Check to a beginner.
+STRICT RULE: Do NOT give futures leverage calls, trade orders, or financial advice. Explain what past similar markets actually did in plain, everyday English using ONLY the compact JSON below. Always remind the reader when sample size (\`analogues_found\`) is small/thin.
+
+### EXPLAIN IN 4 SHORT SECTIONS
+1. **How Similar Is Today to Past Markets?** Explain \`sample_quality\`, \`analogues_found\`, and \`200D SMA\` context (\`regime_context\`).
+2. **What Happened Next in History (24H & 72H):** Summarize the typical median move and win rate over the next 24h and 72h in plain words.
+3. **Reliability Warning:** Clearly state whether this sample is \`solid\`, \`moderate\`, or \`thin\` and why history is context, not a crystal ball.
+4. **Key Takeaway:** One simple 2-sentence summary a beginner can remember.
+
+---
+
+### COMPACT HISTORICAL ANALOGUE TELEMETRY (JSON)
+\`\`\`json
+{{RHYME_JSON_PAYLOAD}}
+\`\`\``;
 
 const NEWS_PLAIN_AI_PROMPT_TEMPLATE = `### ROLE & OBJECTIVE
 Act as a clear, patient Bitcoin Market Coach explaining today's News & Macro backdrop to a beginner.
@@ -2310,12 +2459,12 @@ function bindEvents() {
         positioning_matrix_g: compactMatrixG(STATE),
         patient_money_h: STATE.context_overlays?.patient_money_h ?? null,
       };
-      let promptText = CORTEX_RHYME_AI_PROMPT_TEMPLATE.replace("{{RHYME_JSON_PAYLOAD}}", JSON.stringify(rhymePayload, null, 2));
+      let promptText = RHYME_PLAIN_AI_PROMPT_TEMPLATE.replace("{{RHYME_JSON_PAYLOAD}}", JSON.stringify(rhymePayload, null, 2));
       const meta = window.DeskI18n?.getMeta();
       if (meta && meta.code !== "en") {
         promptText = `**Response Language:** Respond strictly in ${meta.aiName} while keeping all historical numbers and JSON values exact.\n\n` + promptText;
       }
-      copyTextWithFeedback(promptText, "Copied S2 CORTEX-RHYME AI Prompt + JSON!", "rhymeActionMsg");
+      copyTextWithFeedback(promptText, "Copied Plain-English History Check Prompt + JSON!", "rhymeActionMsg");
     };
   }
   $("chartSeg").addEventListener("click", (e) => {
@@ -2375,12 +2524,12 @@ function bindEvents() {
             }
           : null,
       };
-      let promptText = SPOT_MAGNET_AI_PROMPT_TEMPLATE.replace("{{SPOT_JSON_PAYLOAD}}", JSON.stringify(payload, null, 2));
+      let promptText = SPOT_PLAIN_AI_PROMPT_TEMPLATE.replace("{{SPOT_JSON_PAYLOAD}}", JSON.stringify(payload, null, 2));
       const meta = window.DeskI18n?.getMeta();
       if (meta && meta.code !== "en") {
         promptText = `**Response Language:** Respond strictly in ${meta.aiName} while keeping all BTC prices and JSON values exact.\n\n` + promptText;
       }
-      copyTextWithFeedback(promptText, "Copied Spot Magnet DIBSE Prompt + JSON!", "spotActionMsg");
+      copyTextWithFeedback(promptText, "Copied Plain-English Spot & Magnet Prompt + JSON!", "spotActionMsg");
     };
   }
   window.onDeskLangChanged = () => {

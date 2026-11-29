@@ -1234,17 +1234,77 @@ ${JSON.stringify(payload, null, 2)}
     const tsPair = fmtUtcSgt(LAST_STATE.updated_at_utc);
     const showLiveCoreBtn = Boolean(gate.isStale || serverSr?.status !== "LIVE" || CORE_LIVE_SR);
 
+    const supFirst = staircase.support[0];
+    const resFirst = staircase.resistance[0];
+    const verdictBadgeCls = gate.verdict === "ALIGNED" ? "up" : gate.verdict === "REDUCED SIZE" ? "warn" : "dn";
+
     host.innerHTML = `
-      <div class="actions" style="margin-bottom:10px;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <button type="button" class="btn btn-primary" id="btnCopySrAi">[Copy Final Decision AI Prompt + JSON]</button>
-          <button type="button" class="btn" id="btnRefreshSrData" ${REFRESHING_STATE ? "disabled" : ""}>[${REFRESHING_STATE ? "Refreshing…" : "Refresh Data"}]</button>
-          <span class="mut" id="srAiMsg">FINAL SPOT DECISION DESK · 1.0x Spot Only · Selective Cross-Desk + S/R + Dual Magnets.</span>
+      <div class="card regime-part-card" id="srBeginnerBox">
+        <div class="regime-part-banner">
+          <div class="hub-card-top" style="margin-bottom:4px;">
+            <div class="regime-part-head" style="margin-bottom:0;">
+              <span class="badge part-a-badge">PART A</span>
+              <h2 class="regime-part-title-dark">Should I Act on 1.0x Spot Today or Wait?</h2>
+            </div>
+            <span class="badge ${verdictBadgeCls}">${escHtml(gate.verdict || "STAND ASIDE")}</span>
+          </div>
+          <p class="regime-part-sub">Automated platform rules only — calculated strictly from live market numbers (no AI judgment).</p>
         </div>
-        <span class="badge ${gate.isStale ? "dn" : (serverSr?.status === "LIVE" ? "up" : "warn")}">
-          ${escHtml(tsPair.shortPair)}${gate.isStale ? " (STALE >65m)" : ""} · Spot ${fmtUsd(refPrice, 1)}
-        </span>
+        <div class="regime-part-body">
+          <div class="reject-box" style="margin-bottom:10px;font-size:12px;">
+            <b>${escHtml(gate.verdict || "STAND ASIDE")}:</b> ${escHtml(gate.headline || gate.reason || "Check all filters and floor/ceiling levels below before buying or selling 1.0x spot.")}
+          </div>
+          <div class="grid-3">
+            <div class="stat">
+              <div class="k" style="font-size:12px;">1.0x Spot Verdict</div>
+              <div class="v" style="font-size:12px;">${escHtml(gate.verdict || "STAND ASIDE")}</div>
+              <div class="hint" style="font-size:12px;">${escHtml(tsPair.shortPair)}${gate.isStale ? " (STALE)" : ""}</div>
+            </div>
+            <div class="stat">
+              <div class="k" style="font-size:12px;">Nearest Floor Below</div>
+              <div class="v" style="font-size:12px;">${supFirst ? fmtUsd(supFirst.mid, 0) : "—"}</div>
+              <div class="hint" style="font-size:12px;">${supFirst ? escHtml(supFirst.tf || "Support") : "No nearby floor"}</div>
+            </div>
+            <div class="stat">
+              <div class="k" style="font-size:12px;">Nearest Ceiling Above</div>
+              <div class="v" style="font-size:12px;">${resFirst ? fmtUsd(resFirst.mid, 0) : "—"}</div>
+              <div class="hint" style="font-size:12px;">${resFirst ? escHtml(resFirst.tf || "Resistance") : "No nearby ceiling"}</div>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <div class="card regime-part-card" id="srAiBox">
+        <div class="regime-part-banner">
+          <div class="regime-part-head">
+            <span class="badge part-b-badge">PART B</span>
+            <h2 class="regime-part-title-dark">Ask an AI for a Deeper Breakdown</h2>
+          </div>
+          <p class="regime-part-sub">Copy this packet into ChatGPT, Gemini, Claude, Grok, DeepSeek, or Kimi for a fuller, context-aware explanation beyond fixed rules.</p>
+        </div>
+        <div class="regime-part-body">
+          <div class="actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="btn btn-primary" id="btnCopySrAi">[Copy Final Decision AI Prompt + JSON]</button>
+              <button type="button" class="btn" id="btnRefreshSrData" ${REFRESHING_STATE ? "disabled" : ""}>[${REFRESHING_STATE ? "Refreshing…" : "Refresh Data"}]</button>
+              <span class="mut" id="srAiMsg" style="font-size:12px;"></span>
+            </div>
+            <span class="badge ${gate.isStale ? "dn" : (serverSr?.status === "LIVE" ? "up" : "warn")}">
+              ${escHtml(tsPair.shortPair)}${gate.isStale ? " (STALE >65m)" : ""} · Spot ${fmtUsd(refPrice, 1)}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="regime-advanced-section" id="srAdvancedSection">
+        <div class="regime-part-banner regime-part-banner-card">
+          <div class="regime-part-head">
+            <span class="badge part-c-badge">PART C</span>
+            <span class="regime-part-title-dark">Advanced Cross-Desk Gate, S/R Staircase &amp; Dual Magnets</span>
+          </div>
+          <p class="regime-part-sub">Full decision gate, flow filters, 1W–1H S/R staircase, CMC/modeled liquidation clusters &amp; run log.</p>
+        </div>
+        <div class="regime-advanced-body">
 
       ${renderDecisionHero(gate, USER_PLAN)}
 
@@ -1343,6 +1403,8 @@ ${JSON.stringify(payload, null, 2)}
       ${renderLiquidationSection(LAST_STATE, refPrice, wick24)}
 
       ${renderPlanAndLogSection(USER_PLAN, RUN_LOG)}
+        </div>
+      </div>
     `;
   }
 
