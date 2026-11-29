@@ -1156,7 +1156,7 @@ ${JSON.stringify(packet, null, 2)}
         </div>
         <div class="regime-part-body">
           <div class="actions">
-            <button type="button" class="btn btn-primary" id="btnCopyTrapsAi">[Copy Plain-English Trap Check Prompt + JSON]</button>
+            <button type="button" class="btn btn-primary" id="btnCopyTrapsAi">[Copy Trap Check Prompt + JSON]</button>
             <span class="mut" id="trapsAiMsg" style="align-self:center;font-size:12px;"></span>
           </div>
         </div>
@@ -1216,7 +1216,7 @@ ${JSON.stringify(packet, null, 2)}
         const prompt = `### ROLE & OBJECTIVE\nAct as a patient Bitcoin Spot Coach explaining active market traps to a beginner.\nSTRICT RULE: No futures leverage calls or financial advice. Explain in 4 short plain-English bullets what the triggered traps mean and what mistake to avoid right now.\n\n\`\`\`json\n${JSON.stringify(payload, null, 2)}\n\`\`\``;
         const msgEl = document.getElementById("trapsAiMsg");
         navigator.clipboard?.writeText(prompt).then(() => {
-          if (msgEl) msgEl.textContent = "Copied Plain-English Trap Check Prompt + JSON!";
+          if (msgEl) msgEl.textContent = "Copied Trap Check Prompt + JSON!";
         }).catch(() => {
           if (msgEl) msgEl.textContent = "Copy failed — please allow clipboard access.";
         });

@@ -137,6 +137,125 @@ a:hover {
 }
 
 /* ── TOPBAR (BRAND + LIVE FEED) ───────────────────────────────────────────── */
+.ws-brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  padding: 2px 0;
+  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.ws-brand-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: #e4e4df;
+  display: block;
+}
+
+.ws-brand-btn:hover {
+  text-decoration: underline;
+}
+
+.lang-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: var(--panel);
+  border: 1.5px solid var(--line-dark);
+  box-shadow: 3px 3px 0 var(--shadow);
+  padding: 7px 12px;
+  margin-bottom: 10px;
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0;
+  max-width: 56px;
+  height: 32px;
+  padding: 4px;
+  background: var(--panel-alt);
+  border: 2px solid var(--line);
+  cursor: pointer;
+}
+
+.lang-btn:hover {
+  border-color: var(--line-dark);
+  background: #ffffff;
+}
+
+.lang-btn.active {
+  background: var(--up-bg);
+  border-color: var(--up);
+}
+
+.lang-btn img {
+  display: block;
+  width: 24px;
+  height: 16px;
+  object-fit: cover;
+}
+
+@media (max-width: 520px) {
+  .lang-bar { padding: 6px 8px; gap: 4px; }
+  .lang-btn { height: 28px; padding: 3px; }
+  .lang-btn img { width: 20px; height: 13px; }
+}
+
+.clock-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  background: var(--panel-stripe);
+  border: 1px solid var(--line-dark);
+  box-shadow: 2px 2px 0 var(--shadow);
+  padding: 5px 10px;
+  margin-bottom: 10px;
+  font-size: 10.5px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-item b {
+  color: var(--acc);
+  letter-spacing: 0.04em;
+  margin-right: 4px;
+}
+
+.clock-sep {
+  color: var(--line);
+}
+
+@media (max-width: 520px) {
+  .clock-bar { font-size: 9.5px; padding: 4px 8px; gap: 4px 8px; }
+}
+
+.live-bar-standalone {
+  justify-content: space-between;
+  background: var(--panel);
+  border: 1px solid var(--line-dark);
+  box-shadow: 3px 3px 0 var(--shadow);
+  padding: 7px 12px;
+  margin-bottom: 10px;
+}
+
 header.topbar {
   display: flex;
   flex-wrap: wrap;
@@ -1232,12 +1351,37 @@ footer.ws-foot {
 <body>
 <div class="wrap">
   <div class="ws-titlebar">
-    <span class="ws-brand">&#9632; 3 STRATEGIES VERDICTS <span id="ver">v1.7</span> &middot; 1.0x SPOT DESK</span>
+    <a class="ws-brand-btn" href="./" title="Return to Home Hub"><img class="ws-brand-icon" src="assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
     <div class="ws-title-right">
       <span id="age">LOADING…</span>
       <span class="ts" id="ts">WAITING FOR TIMESTAMP</span>
       <a class="ws-back-btn" href="./">&#9668; BTC SPOT DESK</a>
     </div>
+  </div>
+
+  <div class="lang-bar" id="langBar" role="group" aria-label="Language">
+    <button type="button" class="lang-btn active" data-lang="en" title="English (EN)" aria-label="English"><img src="assets/flags/en.png?v=1" width="24" height="16" alt="EN"></button>
+    <button type="button" class="lang-btn" data-lang="zh" title="中文 (ZH)" aria-label="中文"><img src="assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></button>
+    <button type="button" class="lang-btn" data-lang="id" title="Indonesia (ID)" aria-label="Indonesia"><img src="assets/flags/id.png?v=1" width="24" height="16" alt="ID"></button>
+    <button type="button" class="lang-btn" data-lang="ko" title="한국어 (KO)" aria-label="한국어"><img src="assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></button>
+    <button type="button" class="lang-btn" data-lang="ja" title="日本語 (JA)" aria-label="日本語"><img src="assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></button>
+    <button type="button" class="lang-btn" data-lang="fr" title="Français (FR)" aria-label="Français"><img src="assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></button>
+    <button type="button" class="lang-btn" data-lang="es" title="Español (ES)" aria-label="Español"><img src="assets/flags/es.png?v=1" width="24" height="16" alt="ES"></button>
+  </div>
+
+  <div class="clock-bar" id="liveClockBar" aria-live="off">
+    <span class="clock-item"><b>UTC</b> <span id="clockUtc">--:--:--</span></span>
+    <span class="clock-sep">|</span>
+    <span class="clock-item"><b>SGT (UTC+8)</b> <span id="clockSgt">--:--:--</span></span>
+  </div>
+
+  <div class="live-bar live-bar-standalone" id="liveTickerBanner">
+    <div>
+      <span class="dot" id="liveDot"></span>
+      <span id="livetag">LIVE</span>
+    </div>
+    <div id="live">—</div>
+    <div id="pkt">packet loading…</div>
   </div>
 
   <header class="topbar">
@@ -1248,14 +1392,6 @@ footer.ws-foot {
         <span class="badge" id="spotCheck" title="Binance vs OKX Spot price cross-check">SPOT CHECK —</span>
       </div>
       <div class="page-purpose">Start with the 3-Verdict summary below, then click Copy to send the packet to an AI for full analysis.</div>
-    </div>
-    <div class="live-bar">
-      <div>
-        <span class="dot" id="liveDot"></span>
-        <span id="livetag">LIVE</span>
-      </div>
-      <div id="live">—</div>
-      <div id="pkt">packet loading…</div>
     </div>
   </header>
 
@@ -2461,7 +2597,7 @@ async function load() {
   }
 }
 
-$('ver').textContent = 'v1.7';
+if ($('ver')) $('ver').textContent = 'v1.7';
 
 async function packetText() {
   const md = [
@@ -2531,6 +2667,27 @@ $('toggleAll').addEventListener('click', () => {
   syncToggleLabel();
 });
 syncToggleLabel();
+
+function tickLiveClock07() {
+  const now = new Date();
+  const utcStr = now.toISOString().slice(0, 19).replace('T', ' ');
+  const sgtStr = new Date(now.getTime() + 8 * 3600000).toISOString().slice(0, 19).replace('T', ' ');
+  if ($('clockUtc')) $('clockUtc').textContent = utcStr;
+  if ($('clockSgt')) $('clockSgt').textContent = sgtStr;
+}
+tickLiveClock07();
+setInterval(tickLiveClock07, 1000);
+try {
+  const savedLang = localStorage.getItem('btc_desk_lang') || 'en';
+  document.querySelectorAll('#langBar .lang-btn').forEach((b) => {
+    b.classList.toggle('active', b.dataset.lang === savedLang);
+    b.addEventListener('click', () => {
+      const code = b.dataset.lang || 'en';
+      try { localStorage.setItem('btc_desk_lang', code); } catch (_) {}
+      document.querySelectorAll('#langBar .lang-btn').forEach((x) => x.classList.toggle('active', x === b));
+    });
+  });
+} catch (_) {}
 
 setInterval(() => { renderAlert(); paintAge(); }, 15000);
 setInterval(load, 60000);

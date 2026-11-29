@@ -2430,7 +2430,7 @@ function bindEvents() {
       if (meta && meta.code !== "en") {
         promptText = `**Response Language:** Respond strictly in ${meta.aiName} while keeping all macro numbers, dates, and headline facts exact.\n\n` + promptText;
       }
-      copyTextWithFeedback(promptText, "Copied Plain-English News & Macro Prompt + JSON!", "newsActionMsg");
+      copyTextWithFeedback(promptText, "Copied News & Macro Prompt + JSON!", "newsActionMsg");
     };
   }
   if ($("rhymeLensSeg")) {
@@ -2464,7 +2464,7 @@ function bindEvents() {
       if (meta && meta.code !== "en") {
         promptText = `**Response Language:** Respond strictly in ${meta.aiName} while keeping all historical numbers and JSON values exact.\n\n` + promptText;
       }
-      copyTextWithFeedback(promptText, "Copied Plain-English History Check Prompt + JSON!", "rhymeActionMsg");
+      copyTextWithFeedback(promptText, "Copied History Check Prompt + JSON!", "rhymeActionMsg");
     };
   }
   $("chartSeg").addEventListener("click", (e) => {
@@ -2489,7 +2489,7 @@ function bindEvents() {
     if (meta && meta.code !== "en") {
       promptText = `**Response Language:** Respond strictly in ${meta.aiName} while keeping all BTC prices, levels, and JSON field values exact.\n\n` + promptText;
     }
-    copyTextWithFeedback(promptText, "Copied Plain-English Regime Prompt + JSON!", msgTargetId);
+    copyTextWithFeedback(promptText, "Copied Regime Prompt + JSON!", msgTargetId);
   };
   if ($("btnCopyRegimeAi")) {
     $("btnCopyRegimeAi").onclick = () => copyRegimePlainPrompt("regimeAiMsg");
@@ -2529,7 +2529,7 @@ function bindEvents() {
       if (meta && meta.code !== "en") {
         promptText = `**Response Language:** Respond strictly in ${meta.aiName} while keeping all BTC prices and JSON values exact.\n\n` + promptText;
       }
-      copyTextWithFeedback(promptText, "Copied Plain-English Spot & Magnet Prompt + JSON!", "spotActionMsg");
+      copyTextWithFeedback(promptText, "Copied Spot & Magnet Prompt + JSON!", "spotActionMsg");
     };
   }
   window.onDeskLangChanged = () => {
