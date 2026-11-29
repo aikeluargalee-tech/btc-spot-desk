@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="ページ #7 の戦略2 が確定済み 4H 足で 120日指数移動平均線と 15日VWAP を使い弱気相場の深手を避けるロジックを解説。">
+  <meta name="robots" content="index, follow">
+  <title>120日 EMA + 15日 ローリング VWAP トレンドシールド（戦略2） — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/120d-ema-trend-shield.html">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" href="../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="120日 EMA + 15日 ローリング VWAP トレンドシールド（戦略2） — BTC Desktop v4">
+  <meta property="og:description" content="ページ #7 の戦略2 が確定済み 4H 足で 120日指数移動平均線と 15日VWAP を使い弱気相場の深手を避けるロジックを解説。">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/120d-ema-trend-shield.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "120日 EMA + 15日 ローリング VWAP トレンドシールド（戦略2）",
+      "description": "ページ #7 の戦略2 が確定済み 4H 足で 120日指数移動平均線と 15日VWAP を使い弱気相場の深手を避けるロジックを解説。",
+      "inLanguage": "ja",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/120d-ema-trend-shield.html",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "BTC Desktop v4"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "なぜ短期移動平均線ではなく 120日 EMA を使うのですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "120日（約4か月）の平滑化により数週間単位の騙し変動を除去し、本質的な強気・弱気トレンド転換のみを捉えるためです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ニュースやETFフローが戦略2を上書きすることはありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ありません。バックテストの一貫性を保つため、戦略2は現物 OHLCV データのみから完全に独立計算されます。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../?lang=ja" style="text-decoration:none;"><img class="ws-brand-icon" src="../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../?tab=srmap&amp;lang=ja" style="text-decoration:none;">#9 最終判定</a>
+        <a class="ws-ctrl-btn" href="../../salam.html?lang=ja" style="text-decoration:none;">#7 3戦略</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../guides/120d-ema-trend-shield.html" data-lang="en" title="English (EN)"><img src="../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../../zh/guides/120d-ema-trend-shield.html" data-lang="zh" title="中文 (ZH)"><img src="../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../id/guides/120d-ema-trend-shield.html" data-lang="id" title="Indonesia (ID)"><img src="../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../../ko/guides/120d-ema-trend-shield.html" data-lang="ko" title="한국어 (KO)"><img src="../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn active" href="../../ja/guides/120d-ema-trend-shield.html" data-lang="ja" title="日本語 (JA)" aria-current="page"><img src="../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../../fr/guides/120d-ema-trend-shield.html" data-lang="fr" title="Français (FR)"><img src="../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../es/guides/120d-ema-trend-shield.html" data-lang="es" title="Español (ES)"><img src="../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>120日 EMA + 15日 ローリング VWAP トレンドシールド（戦略2）</h1>
+          <span class="badge">ガイド · 戦略 2</span>
+        </div>
+        <div class="page-purpose">ページ #7 の戦略2 が確定済み 4H 足で 120日指数移動平均線と 15日VWAP を使い弱気相場の深手を避けるロジックを解説。</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../?lang=ja">[ホームハブ]</a>
+      <a class="btn" href="../guides/">[ガイド一覧]</a>
+      <a class="btn" href="../guides/spot-traps/">[17の市場の罠]</a>
+      <a class="btn" href="../guides/glossary.html">[用語集]</a>
+      <a class="btn" href="../guides/methodology.html">[分析手法]</a>
+      <a class="btn" href="../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">50語要約</span>
+          <h2 class="regime-part-title-dark">120日 EMA + 15日 ローリング VWAP トレンドシールド（戦略2）</h2>
+        </div>
+        <p class="regime-part-sub">要点の即答と BTC Desktop v4 ライブデータへのショートカット。</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">戦略2（4H トレンドシールド）は確定済み 4H 現物足のみで動く完全機械式モデルです。120D EMA の上かつ 15D VWAP 上限バッファの上、さらに VWAP 傾きがプラスで確定した場合のみ強気シグナルを出し、それ以外は USDT 防衛を維持します。</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../salam.html?lang=ja">[#7 で戦略2の待機ゲートを確認 →]</a>
+          <a class="btn" href="./">[ガイド一覧]</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. 戦略2 の3つのエントリー条件</h2>
+      <ol>
+        <li><b>終値 &gt; 120D EMA シールド:</b> 長期マクロ基調が強気側であることを確認。</li>
+        <li><b>終値 &gt; 15D Rolling VWAP 上限バッファ (+0.50 ATR):</b> 出来高加重の公正価値を明確に上回ったことを確認。</li>
+        <li><b>12本 VWAP 傾き &gt; 0:</b> 中期トレンドの勢いが上向きに転じたことを確認。</li>
+      </ol>
+      <h2>2. 「0/3 条件成立 · USDT 保有」の価値</h2>
+      <p>価格が 120D EMA を大きく下回る局面では資産保全が最優先です。待機レーダーは強気転換までに必要なドル幅を正確に計算して可視化します。</p>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../?lang=ja">ライブ端末</a> &middot; <a href="../guides/">ガイド</a> &middot; <a href="../about.html">概要</a> &middot; <a href="../faq.html">FAQ</a> &middot; <a href="../disclaimer.html">リスク免責事項</a> &middot; <a href="../privacy.html">プライバシーポリシー</a></span>
+    </div>
+  </div>
+</body>
+</html>

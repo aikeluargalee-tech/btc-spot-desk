@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="为什么上涨行情中用美元统计 OI 容易产生错觉？如何在 1H/4H/24H 对比现货 CVD 与永续 CVD 识破空头回补假反弹。">
+  <meta name="robots" content="index, follow">
+  <title>看懂现货 vs 永续主动买卖量 (CVD) 与 BTC 计价持仓量 (OI) — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" href="../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="看懂现货 vs 永续主动买卖量 (CVD) 与 BTC 计价持仓量 (OI) — BTC Desktop v4">
+  <meta property="og:description" content="为什么上涨行情中用美元统计 OI 容易产生错觉？如何在 1H/4H/24H 对比现货 CVD 与永续 CVD 识破空头回补假反弹。">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/spot-vs-perp-cvd-open-interest.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "看懂现货 vs 永续主动买卖量 (CVD) 与 BTC 计价持仓量 (OI)",
+      "description": "为什么上涨行情中用美元统计 OI 容易产生错觉？如何在 1H/4H/24H 对比现货 CVD 与永续 CVD 识破空头回补假反弹。",
+      "inLanguage": "zh",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/spot-vs-perp-cvd-open-interest.html",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "BTC Desktop v4"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "为什么必须用 BTC 枚数而不是美元计价未平仓合约量？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "因为若 BTC 币价单日上涨 5%，即便全网合约张数一张没加，美元名义 OI 也会被动膨胀 5%——只有 BTC 本位单位才揭示真实合约开仓增减。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "24H 永续与现货交易量/CVD 比值过高说明什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "当永续主导度长期超过现货 3 倍以上时，说明短线定价权被杠杆资金掌控，市场结构相对脆弱，费率拥挤后回撤往往极为迅速。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../?lang=zh" style="text-decoration:none;"><img class="ws-brand-icon" src="../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../?tab=srmap&amp;lang=zh" style="text-decoration:none;">#9 决策台</a>
+        <a class="ws-ctrl-btn" href="../../salam.html?lang=zh" style="text-decoration:none;">#7 三策略</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../guides/spot-vs-perp-cvd-open-interest.html" data-lang="en" title="English (EN)"><img src="../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn active" href="../../zh/guides/spot-vs-perp-cvd-open-interest.html" data-lang="zh" title="中文 (ZH)" aria-current="page"><img src="../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../id/guides/spot-vs-perp-cvd-open-interest.html" data-lang="id" title="Indonesia (ID)"><img src="../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../../ko/guides/spot-vs-perp-cvd-open-interest.html" data-lang="ko" title="한국어 (KO)"><img src="../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../../ja/guides/spot-vs-perp-cvd-open-interest.html" data-lang="ja" title="日本語 (JA)"><img src="../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../../fr/guides/spot-vs-perp-cvd-open-interest.html" data-lang="fr" title="Français (FR)"><img src="../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../es/guides/spot-vs-perp-cvd-open-interest.html" data-lang="es" title="Español (ES)"><img src="../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>看懂现货 vs 永续主动买卖量 (CVD) 与 BTC 计价持仓量 (OI)</h1>
+          <span class="badge">指南 · 订单流</span>
+        </div>
+        <div class="page-purpose">为什么上涨行情中用美元统计 OI 容易产生错觉？如何在 1H/4H/24H 对比现货 CVD 与永续 CVD 识破空头回补假反弹。</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../?lang=zh">[返回主页]</a>
+      <a class="btn" href="../guides/">[全部指南]</a>
+      <a class="btn" href="../guides/spot-traps/">[17大陷阱]</a>
+      <a class="btn" href="../guides/glossary.html">[术语表]</a>
+      <a class="btn" href="../guides/methodology.html">[方法论]</a>
+      <a class="btn" href="../faq.html">[常见问题]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">核心速览</span>
+          <h2 class="regime-part-title-dark">看懂现货 vs 永续主动买卖量 (CVD) 与 BTC 计价持仓量 (OI)</h2>
+        </div>
+        <p class="regime-part-sub">直白结论与 BTC Desktop v4 实时页面快捷入口。</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">现货 CVD 反映真实现货币买盘，永续 CVD 则体现杠杆合约追单力量。如果 BTC 在上涨过程中出现永续推动、BTC 计价 OI 却不断下降且现货 CVD 毫无起色，说明上涨主要由空头平仓踩踏驱动，一旦平仓结束便极易熄火。</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../salam.html?lang=zh">[前往 #7 查看实时资金流指标 →]</a>
+          <a class="btn" href="./">[全部指南]</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. 真实吸筹 vs 空头挤压速查对照表</h2>
+      <div style="overflow-x:auto;margin:10px 0;">
+        <table>
+          <thead><tr><th>价格走势</th><th>现货 CVD</th><th>BTC 本位持仓量 (OI)</th><th>最可能市场本质</th></tr></thead>
+          <tbody>
+            <tr><td>温和/稳步上涨</td><td>同步走高</td><td>平稳或温和递增</td><td>健康的现货买盘实盘吸筹。</td></tr>
+            <tr><td>急速直线拉升</td><td>走平或为负</td><td>明显下滑</td><td>空头强平回补反弹（并非新增多头买入）。</td></tr>
+            <tr><td>滞涨横盘</td><td>持续净卖出</td><td>大幅攀升</td><td>现货借机派发同时杠杆散户在顶部拥挤追高。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>2. 交易所来源透明标注</h2>
+      <p>由于部分海外云服务器受区域限制 (HTTP 451)，系统会明确标注 OKX 永续主动流向 (`rubik` 接口) 等备用源，做到来源可追溯、不隐藏任何缺失。</p>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../?lang=zh">实时工作台</a> &middot; <a href="../guides/">指南中心</a> &middot; <a href="../about.html">关于我们</a> &middot; <a href="../faq.html">常见问题</a> &middot; <a href="../disclaimer.html">风险免责声明</a> &middot; <a href="../privacy.html">隐私政策</a></span>
+    </div>
+  </div>
+</body>
+</html>

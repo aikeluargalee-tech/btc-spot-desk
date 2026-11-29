@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="详解 #7 页面中的策略 2 如何依托 120 日指数均线与 15 日滚动成交量加权缓冲带，在已收盘 4H 图上规避深熊回撤。">
+  <meta name="robots" content="index, follow">
+  <title>120D EMA + 15D 滚动 VWAP 趋势护盾（策略 2 详解） — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/120d-ema-trend-shield.html">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" href="../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="120D EMA + 15D 滚动 VWAP 趋势护盾（策略 2 详解） — BTC Desktop v4">
+  <meta property="og:description" content="详解 #7 页面中的策略 2 如何依托 120 日指数均线与 15 日滚动成交量加权缓冲带，在已收盘 4H 图上规避深熊回撤。">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/120d-ema-trend-shield.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "120D EMA + 15D 滚动 VWAP 趋势护盾（策略 2 详解）",
+      "description": "详解 #7 页面中的策略 2 如何依托 120 日指数均线与 15 日滚动成交量加权缓冲带，在已收盘 4H 图上规避深熊回撤。",
+      "inLanguage": "zh",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/120d-ema-trend-shield.html",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "BTC Desktop v4"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "为什么选用 120 日均线而不是更短的均线周期？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "120 天（约 4 个月）能够有效平滑长达数周的震荡杂波，让护盾只在真正的宏观牛熊转换期动作，避免短期反复震荡摩擦磨损。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "新闻、ETF 或衍生品数据能推翻策略 2 信号吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不能。策略 2 在引擎内部严格实行隔绝，仅读取纯净现货 OHLCV 数据以保证回测边际统计口径长期一致。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../?lang=zh" style="text-decoration:none;"><img class="ws-brand-icon" src="../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../?tab=srmap&amp;lang=zh" style="text-decoration:none;">#9 决策台</a>
+        <a class="ws-ctrl-btn" href="../../salam.html?lang=zh" style="text-decoration:none;">#7 三策略</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../guides/120d-ema-trend-shield.html" data-lang="en" title="English (EN)"><img src="../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn active" href="../../zh/guides/120d-ema-trend-shield.html" data-lang="zh" title="中文 (ZH)" aria-current="page"><img src="../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../id/guides/120d-ema-trend-shield.html" data-lang="id" title="Indonesia (ID)"><img src="../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../../ko/guides/120d-ema-trend-shield.html" data-lang="ko" title="한국어 (KO)"><img src="../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../../ja/guides/120d-ema-trend-shield.html" data-lang="ja" title="日本語 (JA)"><img src="../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../../fr/guides/120d-ema-trend-shield.html" data-lang="fr" title="Français (FR)"><img src="../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../es/guides/120d-ema-trend-shield.html" data-lang="es" title="Español (ES)"><img src="../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>120D EMA + 15D 滚动 VWAP 趋势护盾（策略 2 详解）</h1>
+          <span class="badge">指南 · 策略 2</span>
+        </div>
+        <div class="page-purpose">详解 #7 页面中的策略 2 如何依托 120 日指数均线与 15 日滚动成交量加权缓冲带，在已收盘 4H 图上规避深熊回撤。</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../?lang=zh">[返回主页]</a>
+      <a class="btn" href="../guides/">[全部指南]</a>
+      <a class="btn" href="../guides/spot-traps/">[17大陷阱]</a>
+      <a class="btn" href="../guides/glossary.html">[术语表]</a>
+      <a class="btn" href="../guides/methodology.html">[方法论]</a>
+      <a class="btn" href="../faq.html">[常见问题]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">核心速览</span>
+          <h2 class="regime-part-title-dark">120D EMA + 15D 滚动 VWAP 趋势护盾（策略 2 详解）</h2>
+        </div>
+        <p class="regime-part-sub">直白结论与 BTC Desktop v4 实时页面快捷入口。</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">策略 2（4H 趋势护盾）是一套运行在已收盘 4H 现货K线上的纯机械规则模型。只有当 BTC 同时收盘站上宏观 120D EMA 护盾线、突破 15D 滚动 VWAP 上缓冲带且 VWAP 斜率向上时才发出看涨信号，其余时间保持 USDT 资金防守。</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../salam.html?lang=zh">[前往 #7 查看策略 2 实时准备度 →]</a>
+          <a class="btn" href="./">[全部指南]</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. 策略 2 的三大入场门槛</h2>
+      <ol>
+        <li><b>收盘价 &gt; 120D EMA 护盾：</b>确认大级别宏观趋势偏多，而非处于漫长熊市派发区间。</li>
+        <li><b>收盘价 &gt; 15D 滚动 VWAP 上缓冲 (+0.50 ATR)：</b>确认买方已稳健突破近期筹码平均成本线。</li>
+        <li><b>12 周期 VWAP 斜率 &gt; 0：</b>确认中期趋势均值重心处于稳步上行状态。</li>
+      </ol>
+      <h2>2. 为什么看到“0/3 条件通过 · 持有 USDT”很有价值</h2>
+      <p>当市场处于深度下跌（例如价格仍低于 120D EMA 15%–20% 以上）时，策略 2 的核心使命就是本金防护。准备度雷达会透明算出距离重新激活牛市门槛还需多少美元涨幅，避免人为主观过早摸底。</p>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../?lang=zh">实时工作台</a> &middot; <a href="../guides/">指南中心</a> &middot; <a href="../about.html">关于我们</a> &middot; <a href="../faq.html">常见问题</a> &middot; <a href="../disclaimer.html">风险免责声明</a> &middot; <a href="../privacy.html">隐私政策</a></span>
+    </div>
+  </div>
+</body>
+</html>

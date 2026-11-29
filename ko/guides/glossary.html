@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="시장 국면 R1–R5, VPOC/VAH/VAL, 청산 자석, CVD, 120D EMA 쉴드, TTM 스퀴즈 등 핵심 용어를 간결하게 정리했습니다.">
+  <meta name="robots" content="index, follow">
+  <title>비트코인 시장 구조 용어집 (핵심 12개) — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/glossary.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/glossary.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/glossary.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/glossary.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/glossary.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/glossary.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/glossary.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/glossary.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/glossary.html">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" href="../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="비트코인 시장 구조 용어집 (핵심 12개) — BTC Desktop v4">
+  <meta property="og:description" content="시장 국면 R1–R5, VPOC/VAH/VAL, 청산 자석, CVD, 120D EMA 쉴드, TTM 스퀴즈 등 핵심 용어를 간결하게 정리했습니다.">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/glossary.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DefinedTermSet",
+  "name": "비트코인 시장 구조 용어집 (핵심 12개) — BTC Desktop v4",
+  "inLanguage": "ko",
+  "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/glossary.html",
+  "hasDefinedTerm": [
+    {
+      "@type": "DefinedTerm",
+      "name": "시장 국면 (Market Regime R1–R5)",
+      "description": "4H·1D 마감 캔들로 분류하는 5가지 국면: R1 추세 상승, R2 횡보 혼조, R3 압축 수축, R4 급락 디레버리징, R5 분배·하락."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "청산 자석 (Liquidation Magnet)",
+      "description": "고배율 롱·숏 강제청산 물량이 밀집한 가격대입니다. 가격 접근 시 변동성이 가속화되기 쉽지만 도달이 보장되는 것은 아닙니다."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "유동성 스윕 (Liquidity Sweep)",
+      "description": "눈에 띄는 고점·저점을 꼬리로 잠깐 돌파해 손절 물량을 털어낸 뒤 다시 기존 박스권 안으로 종가 마감하는 움직임입니다."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "7D / 30D VPOC, VAH, VAL",
+      "description": "거래량 분포 지표: VPOC는 최대 거래가 집중된 공정 가격이며 VAH와 VAL은 전체 거래량의 70% 가치 영역 상·하단입니다."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "120D EMA 추세 쉴드",
+      "description": "#7 전략 2가 사용하는 120일 지수이동평균선 게이트로, 장기 상승장과 하락장 자본 방어 국면을 구분합니다."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "TTM 변동성 스퀴즈",
+      "description": "#7 전략 3에서 볼린저 밴드가 켈트너 채널 안쪽으로 3일 이상 수축할 때 포착하는 변동성 폭발 대기 상태입니다."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "현물 vs 무기한 선물 CVD",
+      "description": "누적 순매수량 차이로 실제 현물 매수 유입인지, 파생 레버리지 추격·숏커버 반등인지를 구별하는 데 사용됩니다."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "BTC 단위 미결제약정 (OI)",
+      "description": "달러 가치가 아닌 비트코인 개수로 측정한 미결제약정으로, 가격 상승만으로 계약 수가 늘어난 것처럼 보이는 착시를 막습니다."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "펀딩비 극단치 (Funding Extreme)",
+      "description": "무기한 선물 펀딩 비율이 기준치(~0.01%/8h)에서 크게 벗어나 한쪽 레버리지가 과밀해진 상태입니다."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "미국 거시 블랙아웃 (Macro Blackout)",
+      "description": "CPI, PCE, FOMC, 고용보고서 등 주요 미국 지표 발표 60분 전 급격한 휩소(위아래 흔들기)를 경계하는 안전 구간입니다."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "종가 확정 무효화 (Closed-Candle)",
+      "description": "장중 꼬리가 아니라 1H·4H·1D 캔들이 지지·저항선 바깥에서 완전히 마감될 때까지 기다려 속임수 돌파를 거릅니다."
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "가짜 돌파 / 가짜 이탈 (Fakeout)",
+      "description": "현물 뒷받침이나 유동성이 부족한 상태에서 저항·지지선을 잠깐 넘었다가 마감 전 원위치로 되돌아오는 현상입니다."
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../?lang=ko" style="text-decoration:none;"><img class="ws-brand-icon" src="../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../?tab=srmap&amp;lang=ko" style="text-decoration:none;">#9 최종결정</a>
+        <a class="ws-ctrl-btn" href="../../salam.html?lang=ko" style="text-decoration:none;">#7 3대전략</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../guides/glossary.html" data-lang="en" title="English (EN)"><img src="../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../../zh/guides/glossary.html" data-lang="zh" title="中文 (ZH)"><img src="../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../id/guides/glossary.html" data-lang="id" title="Indonesia (ID)"><img src="../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn active" href="../../ko/guides/glossary.html" data-lang="ko" title="한국어 (KO)" aria-current="page"><img src="../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../../ja/guides/glossary.html" data-lang="ja" title="日本語 (JA)"><img src="../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../../fr/guides/glossary.html" data-lang="fr" title="Français (FR)"><img src="../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../es/guides/glossary.html" data-lang="es" title="Español (ES)"><img src="../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>비트코인 및 시장 구조 용어집</h1>
+          <span class="badge">12개 용어 · AEO</span>
+        </div>
+        <div class="page-purpose">BTC Desktop v4의 9개 모듈 전체에서 쓰이는 핵심 개념을 40–60자 내외로 명쾌하게 풀이합니다.</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../?lang=ko">[홈 허브]</a>
+      <a class="btn" href="../guides/">[전체 가이드]</a>
+      <a class="btn" href="../guides/spot-traps/">[17대 함정]</a>
+      <a class="btn" href="../guides/glossary.html">[용어집]</a>
+      <a class="btn" href="../guides/methodology.html">[방법론]</a>
+      <a class="btn" href="../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head"><span class="badge part-a-badge">핵심 요약</span><h2 class="regime-part-title-dark">용어집 활용 방법</h2></div>
+      </div>
+      <div class="regime-part-body"><div class="reject-box" style="font-size:12px;">BTC Desktop v4는 모호한 구호 대신 검증 가능한 미시구조 용어를 사용합니다. 아래 정의들은 #1–#9 모듈에 직접 연결됩니다.</div></div>
+    </div>
+      <div class="card" style="margin-bottom:8px;"><h3 style="margin:0 0 4px;">시장 국면 (Market Regime R1–R5)</h3><p style="margin:0;font-size:12px;line-height:1.55;">4H·1D 마감 캔들로 분류하는 5가지 국면: R1 추세 상승, R2 횡보 혼조, R3 압축 수축, R4 급락 디레버리징, R5 분배·하락.</p></div>
+      <div class="card" style="margin-bottom:8px;"><h3 style="margin:0 0 4px;">청산 자석 (Liquidation Magnet)</h3><p style="margin:0;font-size:12px;line-height:1.55;">고배율 롱·숏 강제청산 물량이 밀집한 가격대입니다. 가격 접근 시 변동성이 가속화되기 쉽지만 도달이 보장되는 것은 아닙니다.</p></div>
+      <div class="card" style="margin-bottom:8px;"><h3 style="margin:0 0 4px;">유동성 스윕 (Liquidity Sweep)</h3><p style="margin:0;font-size:12px;line-height:1.55;">눈에 띄는 고점·저점을 꼬리로 잠깐 돌파해 손절 물량을 털어낸 뒤 다시 기존 박스권 안으로 종가 마감하는 움직임입니다.</p></div>
+      <div class="card" style="margin-bottom:8px;"><h3 style="margin:0 0 4px;">7D / 30D VPOC, VAH, VAL</h3><p style="margin:0;font-size:12px;line-height:1.55;">거래량 분포 지표: VPOC는 최대 거래가 집중된 공정 가격이며 VAH와 VAL은 전체 거래량의 70% 가치 영역 상·하단입니다.</p></div>
+      <div class="card" style="margin-bottom:8px;"><h3 style="margin:0 0 4px;">120D EMA 추세 쉴드</h3><p style="margin:0;font-size:12px;line-height:1.55;">#7 전략 2가 사용하는 120일 지수이동평균선 게이트로, 장기 상승장과 하락장 자본 방어 국면을 구분합니다.</p></div>
+      <div class="card" style="margin-bottom:8px;"><h3 style="margin:0 0 4px;">TTM 변동성 스퀴즈</h3><p style="margin:0;font-size:12px;line-height:1.55;">#7 전략 3에서 볼린저 밴드가 켈트너 채널 안쪽으로 3일 이상 수축할 때 포착하는 변동성 폭발 대기 상태입니다.</p></div>
+      <div class="card" style="margin-bottom:8px;"><h3 style="margin:0 0 4px;">현물 vs 무기한 선물 CVD</h3><p style="margin:0;font-size:12px;line-height:1.55;">누적 순매수량 차이로 실제 현물 매수 유입인지, 파생 레버리지 추격·숏커버 반등인지를 구별하는 데 사용됩니다.</p></div>
+      <div class="card" style="margin-bottom:8px;"><h3 style="margin:0 0 4px;">BTC 단위 미결제약정 (OI)</h3><p style="margin:0;font-size:12px;line-height:1.55;">달러 가치가 아닌 비트코인 개수로 측정한 미결제약정으로, 가격 상승만으로 계약 수가 늘어난 것처럼 보이는 착시를 막습니다.</p></div>
+      <div class="card" style="margin-bottom:8px;"><h3 style="margin:0 0 4px;">펀딩비 극단치 (Funding Extreme)</h3><p style="margin:0;font-size:12px;line-height:1.55;">무기한 선물 펀딩 비율이 기준치(~0.01%/8h)에서 크게 벗어나 한쪽 레버리지가 과밀해진 상태입니다.</p></div>
+      <div class="card" style="margin-bottom:8px;"><h3 style="margin:0 0 4px;">미국 거시 블랙아웃 (Macro Blackout)</h3><p style="margin:0;font-size:12px;line-height:1.55;">CPI, PCE, FOMC, 고용보고서 등 주요 미국 지표 발표 60분 전 급격한 휩소(위아래 흔들기)를 경계하는 안전 구간입니다.</p></div>
+      <div class="card" style="margin-bottom:8px;"><h3 style="margin:0 0 4px;">종가 확정 무효화 (Closed-Candle)</h3><p style="margin:0;font-size:12px;line-height:1.55;">장중 꼬리가 아니라 1H·4H·1D 캔들이 지지·저항선 바깥에서 완전히 마감될 때까지 기다려 속임수 돌파를 거릅니다.</p></div>
+      <div class="card" style="margin-bottom:8px;"><h3 style="margin:0 0 4px;">가짜 돌파 / 가짜 이탈 (Fakeout)</h3><p style="margin:0;font-size:12px;line-height:1.55;">현물 뒷받침이나 유동성이 부족한 상태에서 저항·지지선을 잠깐 넘었다가 마감 전 원위치로 되돌아오는 현상입니다.</p></div>
+
+    <div class="hub-footer">
+      <span><a href="../../?lang=ko">실시간 워크스테이션</a> &middot; <a href="../guides/">가이드</a> &middot; <a href="../about.html">소개</a> &middot; <a href="../faq.html">FAQ</a> &middot; <a href="../disclaimer.html">위험 면책조항</a> &middot; <a href="../privacy.html">개인정보 처리방침</a></span>
+    </div>
+  </div>
+</body>
+</html>

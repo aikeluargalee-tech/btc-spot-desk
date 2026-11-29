@@ -6,13 +6,21 @@
   <meta name="theme-color" content="#0043ce">
   <meta name="description" content="Why USD Open Interest misleads traders during rallies, how to interpret Spot CVD vs Perpetual CVD across 1H/4H/24H, and spotting hollow short-covering bounces.">
   <meta name="robots" content="index, follow">
-  <title>Reading Spot vs. Perp CVD &amp; BTC-Unit Open Interest — BTC Desktop v4 Guide</title>
+  <title>Reading Spot vs. Perp CVD &amp; BTC-Unit Open Interest — BTC Desktop v4</title>
   <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-vs-perp-cvd-open-interest.html">
   <link rel="manifest" href="../manifest.json">
   <link rel="icon" type="image/png" href="../assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Reading Spot vs. Perp CVD &amp; BTC-Unit Open Interest — BTC Desktop v4 Guide">
+  <meta property="og:title" content="Reading Spot vs. Perp CVD &amp; BTC-Unit Open Interest — BTC Desktop v4">
   <meta property="og:description" content="Why USD Open Interest misleads traders during rallies, how to interpret Spot CVD vs Perpetual CVD across 1H/4H/24H, and spotting hollow short-covering bounces.">
   <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-vs-perp-cvd-open-interest.html">
   <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
@@ -30,9 +38,12 @@
     .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
     .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
     .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
     .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
     .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
     .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
   </style>
   <script type="application/ld+json">
 {
@@ -42,35 +53,13 @@
       "@type": "Article",
       "headline": "Reading Spot vs. Perp CVD & BTC-Unit Open Interest",
       "description": "Why USD Open Interest misleads traders during rallies, how to interpret Spot CVD vs Perpetual CVD across 1H/4H/24H, and spotting hollow short-covering bounces.",
+      "inLanguage": "en",
       "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-vs-perp-cvd-open-interest.html",
       "dateModified": "2026-11-29",
       "author": {
         "@type": "Organization",
         "name": "BTC Desktop v4"
       }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "BTC Desktop v4",
-          "item": "https://aikeluargalee-tech.github.io/btc-spot-desk/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Guides",
-          "item": "https://aikeluargalee-tech.github.io/btc-spot-desk/guides/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Reading Spot vs. Perp CVD & BTC-Unit Open Interest",
-          "item": "https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-vs-perp-cvd-open-interest.html"
-        }
-      ]
     },
     {
       "@type": "FAQPage",
@@ -105,6 +94,16 @@
         <a class="ws-ctrl-btn" href="../?tab=srmap" style="text-decoration:none;">#9 Desk</a>
         <a class="ws-ctrl-btn" href="../salam.html" style="text-decoration:none;">#7 Strategies</a>
       </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn active" href="../guides/spot-vs-perp-cvd-open-interest.html" data-lang="en" title="English (EN)" aria-current="page"><img src="../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../zh/guides/spot-vs-perp-cvd-open-interest.html" data-lang="zh" title="中文 (ZH)"><img src="../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../id/guides/spot-vs-perp-cvd-open-interest.html" data-lang="id" title="Indonesia (ID)"><img src="../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../ko/guides/spot-vs-perp-cvd-open-interest.html" data-lang="ko" title="한국어 (KO)"><img src="../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../ja/guides/spot-vs-perp-cvd-open-interest.html" data-lang="ja" title="日本語 (JA)"><img src="../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../fr/guides/spot-vs-perp-cvd-open-interest.html" data-lang="fr" title="Français (FR)"><img src="../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../es/guides/spot-vs-perp-cvd-open-interest.html" data-lang="es" title="Español (ES)"><img src="../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
     </div>
 
     <header class="topbar">

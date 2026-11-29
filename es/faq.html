@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="Respuestas a 12 preguntas habituales sobre BTC Desktop v4: frecuencia de actualización, regímenes R1–R5, datos medidos vs modelados, respaldo OKX, PWA y prompts IA.">
+  <meta name="robots" content="index, follow">
+  <title>Preguntas Frecuentes (FAQ) — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/faq.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/faq.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/faq.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/faq.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/faq.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/faq.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/faq.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/faq.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/faq.html">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/png" href="../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Preguntas Frecuentes (FAQ) — BTC Desktop v4">
+  <meta property="og:description" content="Respuestas a 12 preguntas habituales sobre BTC Desktop v4: frecuencia de actualización, regímenes R1–R5, datos medidos vs modelados, respaldo OKX, PWA y prompts IA.">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/es/faq.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "es",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cada cuánto se actualizan los datos de BTC Desktop v4?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El motor backend se ejecuta cada 30 minutos a las :07 y :37 UTC mediante GitHub Actions, renovando state.json y SALAM_DATA_HUB.json. Tu navegador refresca el precio spot cada 5–15 segundos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué significan los regímenes R1 a R5?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "R1 es Tendencia Alcista, R2 Rango Lateral, R3 Compresión Squeeze, R4 Cascada / Desapalancamiento y R5 Distribución / Bajista — calculados mecánicamente sobre velas cerradas de 4H y 1D."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Por qué el módulo #8 (Señales de Futuros) permanece en FLAT tan a menudo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aplica un estricto control de 9 requisitos para evitar operar ruido lateral. Si algún filtro falla, permanece intencionadamente en FLAT para proteger el capital."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué página conviene mirar primero si tengo poco tiempo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para un resumen completo, empieza por #9 Mesa de Decisión Final. Si prefieres reglas mecánicas puras de 3 estrategias, abre #7 Veredictos de 3 Estrategias."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuál es la diferencia entre liquidaciones Medidas y Modeladas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Las medidas provienen directamente de APIs y del mapa real Hyperliquid de CoinMarketCap. Las modeladas estiman niveles 10x–100x desde pivotes recientes; nunca se mezclan ni suman."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Por qué a veces los registros mencionan respaldo OKX o HTTP 451?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Algunos servidores en la nube sufren bloqueos geográficos HTTP 451 en Binance Futures. En lugar de inventar datos, el motor cambia automáticamente a OKX o Kraken con transparencia."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo funcionan los botones Copiar Prompt + JSON?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Copian al portapapeles un prompt estructurado junto al JSON en vivo (o Markdown en #7) para auditarlo al instante en ChatGPT, Gemini, Claude, Grok, DeepSeek o Kimi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo instalar BTC Desktop v4 como aplicación PWA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Incluye Web App Manifest y Service Worker que nunca almacena en caché obsoleta las cotizaciones ni los archivos JSON en vivo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Por qué se divide en PART A, PART B y PART C?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PART A muestra conclusiones claras automáticas, PART B facilita copiar datos a una IA y PART C reúne gráficos avanzados y tablas técnicas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué es la alerta de caducidad de 65 minutos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Si updated_at_utc supera los 65 minutos de antigüedad, la interfaz y el paquete IA muestran una advertencia STALE explícita."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿BTC Desktop v4 recopila cuentas o claves de billeteras?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Es 100% solo lectura, sin registro, sin claves API ni conexión de wallet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué es la Trampa Extra B1 (Profecía vs Estructura)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enseña a detectar objetivos de precio sin fundamento en redes sociales que ignoran el régimen activo, barridos de liquidez y niveles de invalidación."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../?lang=es" style="text-decoration:none;"><img class="ws-brand-icon" src="../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../?tab=srmap&amp;lang=es" style="text-decoration:none;">#9 Decisión</a>
+        <a class="ws-ctrl-btn" href="../salam.html?lang=es" style="text-decoration:none;">#7 3 Estrategias</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../faq.html" data-lang="en" title="English (EN)"><img src="../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../zh/faq.html" data-lang="zh" title="中文 (ZH)"><img src="../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../id/faq.html" data-lang="id" title="Indonesia (ID)"><img src="../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../ko/faq.html" data-lang="ko" title="한국어 (KO)"><img src="../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../ja/faq.html" data-lang="ja" title="日本語 (JA)"><img src="../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../fr/faq.html" data-lang="fr" title="Français (FR)"><img src="../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn active" href="../es/faq.html" data-lang="es" title="Español (ES)" aria-current="page"><img src="../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>Preguntas Frecuentes (FAQ)</h1>
+          <span class="badge">12 PREGUNTAS</span>
+        </div>
+        <div class="page-purpose">Respuestas claras y directas sobre cómo funciona BTC Desktop v4, cuándo se actualiza y cómo protege la integridad de los datos.</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../?lang=es">[Inicio Hub]</a>
+      <a class="btn" href="guides/">[Todas las Guías]</a>
+      <a class="btn" href="guides/spot-traps/">[17 Trampas]</a>
+      <a class="btn" href="guides/glossary.html">[Glosario]</a>
+      <a class="btn" href="guides/methodology.html">[Metodología]</a>
+      <a class="btn" href="faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">¿Cada cuánto se actualizan los datos de BTC Desktop v4?</h2><p style="margin:0;font-size:12px;line-height:1.55;">El motor backend se ejecuta cada 30 minutos a las :07 y :37 UTC mediante GitHub Actions, renovando state.json y SALAM_DATA_HUB.json. Tu navegador refresca el precio spot cada 5–15 segundos.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">¿Qué significan los regímenes R1 a R5?</h2><p style="margin:0;font-size:12px;line-height:1.55;">R1 es Tendencia Alcista, R2 Rango Lateral, R3 Compresión Squeeze, R4 Cascada / Desapalancamiento y R5 Distribución / Bajista — calculados mecánicamente sobre velas cerradas de 4H y 1D.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">¿Por qué el módulo #8 (Señales de Futuros) permanece en FLAT tan a menudo?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Aplica un estricto control de 9 requisitos para evitar operar ruido lateral. Si algún filtro falla, permanece intencionadamente en FLAT para proteger el capital.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">¿Qué página conviene mirar primero si tengo poco tiempo?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Para un resumen completo, empieza por #9 Mesa de Decisión Final. Si prefieres reglas mecánicas puras de 3 estrategias, abre #7 Veredictos de 3 Estrategias.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">¿Cuál es la diferencia entre liquidaciones Medidas y Modeladas?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Las medidas provienen directamente de APIs y del mapa real Hyperliquid de CoinMarketCap. Las modeladas estiman niveles 10x–100x desde pivotes recientes; nunca se mezclan ni suman.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">¿Por qué a veces los registros mencionan respaldo OKX o HTTP 451?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Algunos servidores en la nube sufren bloqueos geográficos HTTP 451 en Binance Futures. En lugar de inventar datos, el motor cambia automáticamente a OKX o Kraken con transparencia.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">¿Cómo funcionan los botones Copiar Prompt + JSON?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Copian al portapapeles un prompt estructurado junto al JSON en vivo (o Markdown en #7) para auditarlo al instante en ChatGPT, Gemini, Claude, Grok, DeepSeek o Kimi.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">¿Puedo instalar BTC Desktop v4 como aplicación PWA?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Sí. Incluye Web App Manifest y Service Worker que nunca almacena en caché obsoleta las cotizaciones ni los archivos JSON en vivo.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">¿Por qué se divide en PART A, PART B y PART C?</h2><p style="margin:0;font-size:12px;line-height:1.55;">PART A muestra conclusiones claras automáticas, PART B facilita copiar datos a una IA y PART C reúne gráficos avanzados y tablas técnicas.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">¿Qué es la alerta de caducidad de 65 minutos?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Si updated_at_utc supera los 65 minutos de antigüedad, la interfaz y el paquete IA muestran una advertencia STALE explícita.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">¿BTC Desktop v4 recopila cuentas o claves de billeteras?</h2><p style="margin:0;font-size:12px;line-height:1.55;">No. Es 100% solo lectura, sin registro, sin claves API ni conexión de wallet.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">¿Qué es la Trampa Extra B1 (Profecía vs Estructura)?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Enseña a detectar objetivos de precio sin fundamento en redes sociales que ignoran el régimen activo, barridos de liquidez y niveles de invalidación.</p></div>
+
+    <div class="hub-footer">
+      <span><a href="../?lang=es">Estación Live</a> &middot; <a href="guides/">Guías</a> &middot; <a href="about.html">Acerca de</a> &middot; <a href="faq.html">FAQ</a> &middot; <a href="disclaimer.html">Aviso de Riesgo</a> &middot; <a href="privacy.html">Privacidad</a></span>
+    </div>
+  </div>
+</body>
+</html>

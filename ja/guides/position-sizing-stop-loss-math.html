@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="許容損失額と損切り幅から適正ロット数を逆算し、リスクリワード比 (R:R) を確認する方法と #A1 計算機の使い方。">
+  <meta name="robots" content="index, follow">
+  <title>ポジションサイジングと損切り計算のシンプルな算数 — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/position-sizing-stop-loss-math.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/position-sizing-stop-loss-math.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/position-sizing-stop-loss-math.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/position-sizing-stop-loss-math.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/position-sizing-stop-loss-math.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/position-sizing-stop-loss-math.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/position-sizing-stop-loss-math.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/position-sizing-stop-loss-math.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/position-sizing-stop-loss-math.html">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" href="../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ポジションサイジングと損切り計算のシンプルな算数 — BTC Desktop v4">
+  <meta property="og:description" content="許容損失額と損切り幅から適正ロット数を逆算し、リスクリワード比 (R:R) を確認する方法と #A1 計算機の使い方。">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/position-sizing-stop-loss-math.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ポジションサイジングと損切り計算のシンプルな算数",
+      "description": "許容損失額と損切り幅から適正ロット数を逆算し、リスクリワード比 (R:R) を確認する方法と #A1 計算機の使い方。",
+      "inLanguage": "ja",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/position-sizing-stop-loss-math.html",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "BTC Desktop v4"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "リスクリワード比 (R:R) とは？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "利確目標までの見込み利益が $300、損切り時の損失が $100 なら R:R は 3.0 : 1 です。1.6 : 1 未満を見送るだけで長期期待値が大きく改善します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "構造的な損切り幅が広いときはどうすればよいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "通常のヒゲで刈られないよう損切りは構造外に置いたまま、建玉数量（BTC数）を半分等に減らして損失予算額($)を一定に保ってください。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../?lang=ja" style="text-decoration:none;"><img class="ws-brand-icon" src="../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../?tab=srmap&amp;lang=ja" style="text-decoration:none;">#9 最終判定</a>
+        <a class="ws-ctrl-btn" href="../../salam.html?lang=ja" style="text-decoration:none;">#7 3戦略</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../guides/position-sizing-stop-loss-math.html" data-lang="en" title="English (EN)"><img src="../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../../zh/guides/position-sizing-stop-loss-math.html" data-lang="zh" title="中文 (ZH)"><img src="../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../id/guides/position-sizing-stop-loss-math.html" data-lang="id" title="Indonesia (ID)"><img src="../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../../ko/guides/position-sizing-stop-loss-math.html" data-lang="ko" title="한국어 (KO)"><img src="../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn active" href="../../ja/guides/position-sizing-stop-loss-math.html" data-lang="ja" title="日本語 (JA)" aria-current="page"><img src="../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../../fr/guides/position-sizing-stop-loss-math.html" data-lang="fr" title="Français (FR)"><img src="../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../es/guides/position-sizing-stop-loss-math.html" data-lang="es" title="Español (ES)"><img src="../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>ポジションサイジングと損切り計算のシンプルな算数</h1>
+          <span class="badge">初心者基礎 · リスク #A1</span>
+        </div>
+        <div class="page-purpose">許容損失額と損切り幅から適正ロット数を逆算し、リスクリワード比 (R:R) を確認する方法と #A1 計算機の使い方。</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../?lang=ja">[ホームハブ]</a>
+      <a class="btn" href="../guides/">[ガイド一覧]</a>
+      <a class="btn" href="../guides/spot-traps/">[17の市場の罠]</a>
+      <a class="btn" href="../guides/glossary.html">[用語集]</a>
+      <a class="btn" href="../guides/methodology.html">[分析手法]</a>
+      <a class="btn" href="../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">50語要約</span>
+          <h2 class="regime-part-title-dark">ポジションサイジングと損切り計算のシンプルな算数</h2>
+        </div>
+        <p class="regime-part-sub">要点の即答と BTC Desktop v4 ライブデータへのショートカット。</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">賢明なトレーダーは 1) 最大許容損失額を先に決め、2) エントリーから否定ラインまでの値幅を測り、3) 最後に数量を算出します：数量 = リスク金額 ÷ |エントリー - 損切り|。感情で枚数を決めると通常の値動きで大損につながります。</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../?tab=ledger&amp;lang=ja">[#A1 インタラクティブ計算機を試す →]</a>
+          <a class="btn" href="./">[ガイド一覧]</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. ポジションサイズ算出の3ステップ</h2>
+      <ol>
+        <li><b>最大損失額を決める:</b> 例として $10,000 資金の 0.50% = <b>$50</b>。</li>
+        <li><b>損切り幅を測る:</b> エントリー $60,000 − 損切り $58,800 = <b>$1,200 (2.0%)</b>。</li>
+        <li><b>BTC数量を割り出す:</b> <code>$50 ÷ $1,200 = 0.0416 BTC</code>（想定額約 $2,500）。</li>
+      </ol>
+      <h2>2. 狭い損切り vs 広い 4H スイング損切りの比較例</h2>
+      <div style="overflow-x:auto;margin:10px 0;">
+        <table>
+          <thead><tr><th>ケース</th><th>想定資金</th><th>リスク上限</th><th>損切り幅</th><th>適正 BTC 数量</th></tr></thead>
+          <tbody>
+            <tr><td>タイトなサポート押し目</td><td>$10,000</td><td>$50 (0.5%)</td><td>$500 (0.83%)</td><td>0.1000 BTC ($6,000)</td></tr>
+            <tr><td>広めの 4H 構造否定ライン</td><td>$10,000</td><td>$50 (0.5%)</td><td>$1,500 (2.50%)</td><td>0.0333 BTC ($2,000)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><b>#A1 リスク計算機</b>を使えばどんな仮定価格でも即座に検証できます。</p>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../?lang=ja">ライブ端末</a> &middot; <a href="../guides/">ガイド</a> &middot; <a href="../about.html">概要</a> &middot; <a href="../faq.html">FAQ</a> &middot; <a href="../disclaimer.html">リスク免責事項</a> &middot; <a href="../privacy.html">プライバシーポリシー</a></span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="了解 BTC Desktop v4 的设计理念：以客观收盘K线规则、清晰风险摘要与结构化 AI 数据包消除市场噪音。">
+  <meta name="robots" content="index, follow">
+  <title>关于 BTC Desktop v4 — 使命、架构与透明遥测</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/about.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/about.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/about.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/about.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/about.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/about.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/about.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/about.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/about.html">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/png" href="../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="关于 BTC Desktop v4 — 使命、架构与透明遥测">
+  <meta property="og:description" content="了解 BTC Desktop v4 的设计理念：以客观收盘K线规则、清晰风险摘要与结构化 AI 数据包消除市场噪音。">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/about.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "关于 BTC Desktop v4",
+  "inLanguage": "zh",
+  "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/zh/about.html",
+  "description": "了解 BTC Desktop v4 的设计理念：以客观收盘K线规则、清晰风险摘要与结构化 AI 数据包消除市场噪音。"
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../?lang=zh" style="text-decoration:none;"><img class="ws-brand-icon" src="../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../?tab=srmap&amp;lang=zh" style="text-decoration:none;">#9 决策台</a>
+        <a class="ws-ctrl-btn" href="../salam.html?lang=zh" style="text-decoration:none;">#7 三策略</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../about.html" data-lang="en" title="English (EN)"><img src="../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn active" href="../zh/about.html" data-lang="zh" title="中文 (ZH)" aria-current="page"><img src="../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../id/about.html" data-lang="id" title="Indonesia (ID)"><img src="../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../ko/about.html" data-lang="ko" title="한국어 (KO)"><img src="../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../ja/about.html" data-lang="ja" title="日本語 (JA)"><img src="../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../fr/about.html" data-lang="fr" title="Français (FR)"><img src="../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../es/about.html" data-lang="es" title="Español (ES)"><img src="../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>关于 BTC Desktop v4</h1>
+          <span class="badge">关于 · 透明可信</span>
+        </div>
+        <div class="page-purpose">致力于为比特币市场参与者提供冷静、结构化的客观事实——拒绝喊单群、黑箱指标与情绪炒作。</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../?lang=zh">[返回主页]</a>
+      <a class="btn" href="guides/">[全部指南]</a>
+      <a class="btn" href="guides/spot-traps/">[17大陷阱]</a>
+      <a class="btn" href="guides/glossary.html">[术语表]</a>
+      <a class="btn" href="guides/methodology.html">[方法论]</a>
+      <a class="btn" href="faq.html">[常见问题]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head"><span class="badge part-a-badge">概览</span><h2 class="regime-part-title-dark">什么是 BTC Desktop v4？</h2></div>
+        <p class="regime-part-sub">面向新手与系统化交易者的开放、规则驱动型比特币分析工作台。</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="font-size:12px;">
+          BTC Desktop v4 是一款免费的网页应用与 PWA（渐进式网页应用），将实时比特币市场结构、美国宏观事件、历史相似行情、清算磁吸簇与常见操作陷阱整合为统一工作流，并支持一键复制数据包至 ChatGPT、Claude、Gemini 或 Grok。
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. 为什么打造这套工作台</h2>
+      <p>传统加密货币面板要么堆满令人眼花缭乱的闪烁数字，要么充斥着博眼球的盲目预测。BTC Desktop v4 将每个模块严格拆分为三层：<b>第一部分 PART A</b>（固定机械规则用大白话说明当下事实）、<b>第二部分 PART B</b>（一键复制结构化遥测包给任意 AI 做深度问答）以及 <b>第三部分 PART C</b>（完整图表、结构位阶梯与审计明细）。</p>
+      <h2>2. 模块 #1 至 #9 如何协同工作</h2>
+      <div style="overflow-x:auto;margin:10px 0;">
+        <table>
+          <thead><tr><th>模块编号</th><th>工作流角色</th><th>核心决策目标</th></tr></thead>
+          <tbody>
+            <tr><td><b>#1 – #2</b>（状态与宏观新闻）</td><td>宏观大背景评估</td><td>判断 BTC 当前处于趋势、挤压蓄势还是接近美国重磅数据静默期。</td></tr>
+            <tr><td><b>#3 – #5</b>（历史、磁吸位、陷阱）</td><td>拥挤度与风险排雷</td><td>核查历史收益分布、强平磁吸簇位置及当前激活的操作陷阱。</td></tr>
+            <tr><td><b>#6</b>（AI 提示词中心）</td><td>突发事件外脑扫描</td><td>使用支持实时搜索的 AI 运行带精确 UTC + SGT 时间戳的 6H 冲击扫描。</td></tr>
+            <tr><td><b>#7 – #9</b>（策略研判与决策总台）</td><td>规则汇聚与总门控</td><td>对比 3 套独立策略引擎 (#7)、4H 核查清单 (#8) 或跨模块综合门控 (#9)。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>3. 中立自主的决策原则</h2>
+      <p>BTC Desktop v4 不代客下单、不托管任何资金，也不替用户强制指定杠杆或仓位。所有规则检查、风控计算器与 AI 数据包均为纯信息展示工具，确保用户始终掌握 100% 的独立决策权。</p>
+      <div class="actions" style="margin-top:12px;">
+        <a class="btn btn-primary" href="../?lang=zh">[打开实时工作台]</a>
+        <a class="btn" href="guides/methodology.html">[阅读数据方法论]</a>
+        <a class="btn" href="disclaimer.html">[风险免责声明]</a>
+      </div>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../?lang=zh">实时工作台</a> &middot; <a href="guides/">指南中心</a> &middot; <a href="about.html">关于我们</a> &middot; <a href="faq.html">常见问题</a> &middot; <a href="disclaimer.html">风险免责声明</a> &middot; <a href="privacy.html">隐私政策</a></span>
+    </div>
+  </div>
+</body>
+</html>

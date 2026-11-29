@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="Mengapa Open Interest berdenominasi USD menyesatkan saat harga naik, cara menafsirkan Spot vs Perp CVD, dan mengenali pantulan short covering rapuh.">
+  <meta name="robots" content="index, follow">
+  <title>Membaca Spot vs Perp CVD &amp; Open Interest Unit BTC — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" href="../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Membaca Spot vs Perp CVD &amp; Open Interest Unit BTC — BTC Desktop v4">
+  <meta property="og:description" content="Mengapa Open Interest berdenominasi USD menyesatkan saat harga naik, cara menafsirkan Spot vs Perp CVD, dan mengenali pantulan short covering rapuh.">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/spot-vs-perp-cvd-open-interest.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Membaca Spot vs Perp CVD & Open Interest Unit BTC",
+      "description": "Mengapa Open Interest berdenominasi USD menyesatkan saat harga naik, cara menafsirkan Spot vs Perp CVD, dan mengenali pantulan short covering rapuh.",
+      "inLanguage": "id",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/spot-vs-perp-cvd-open-interest.html",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "BTC Desktop v4"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Mengapa mengukur Open Interest dalam unit BTC alih-alih USD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jika harga BTC naik 5%, nilai USD Open Interest ikut naik 5% meski nol kontrak baru dibuka. Unit BTC menunjukkan posisi kontrak sebenarnya."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apa arti rasio Perp vs Spot yang sangat timpang?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Saat volume perpetual mendominasi spot >3x, penggerak harga didominasi leverage yang rawan berbalik cepat jika pendanaan padat."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../?lang=id" style="text-decoration:none;"><img class="ws-brand-icon" src="../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../?tab=srmap&amp;lang=id" style="text-decoration:none;">#9 Keputusan</a>
+        <a class="ws-ctrl-btn" href="../../salam.html?lang=id" style="text-decoration:none;">#7 3 Strategi</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../guides/spot-vs-perp-cvd-open-interest.html" data-lang="en" title="English (EN)"><img src="../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../../zh/guides/spot-vs-perp-cvd-open-interest.html" data-lang="zh" title="中文 (ZH)"><img src="../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn active" href="../../id/guides/spot-vs-perp-cvd-open-interest.html" data-lang="id" title="Indonesia (ID)" aria-current="page"><img src="../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../../ko/guides/spot-vs-perp-cvd-open-interest.html" data-lang="ko" title="한국어 (KO)"><img src="../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../../ja/guides/spot-vs-perp-cvd-open-interest.html" data-lang="ja" title="日本語 (JA)"><img src="../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../../fr/guides/spot-vs-perp-cvd-open-interest.html" data-lang="fr" title="Français (FR)"><img src="../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../es/guides/spot-vs-perp-cvd-open-interest.html" data-lang="es" title="Español (ES)"><img src="../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>Membaca Spot vs Perp CVD &amp; Open Interest Unit BTC</h1>
+          <span class="badge">PANDUAN · ORDER FLOW</span>
+        </div>
+        <div class="page-purpose">Mengapa Open Interest berdenominasi USD menyesatkan saat harga naik, cara menafsirkan Spot vs Perp CVD, dan mengenali pantulan short covering rapuh.</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../?lang=id">[Beranda Hub]</a>
+      <a class="btn" href="../guides/">[Semua Panduan]</a>
+      <a class="btn" href="../guides/spot-traps/">[17 Jebakan Pasar]</a>
+      <a class="btn" href="../guides/glossary.html">[Glosarium]</a>
+      <a class="btn" href="../guides/methodology.html">[Metodologi]</a>
+      <a class="btn" href="../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">RINGKASAN CEPAT</span>
+          <h2 class="regime-part-title-dark">Membaca Spot vs Perp CVD &amp; Open Interest Unit BTC</h2>
+        </div>
+        <p class="regime-part-sub">Jawaban langsung &amp; tautan cepat ke data live BTC Desktop v4.</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">Spot CVD melacak beli/jual Bitcoin asli di pasar spot, sedangkan Perp CVD mencerminkan agresi kontrak perpetual berleverage. Reli cepat dengan Perp CVD naik namun Open Interest unit BTC turun menandakan short covering, bukan akumulasi nyata.</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../salam.html?lang=id">[Cek Arus Order Langsung di #7 →]</a>
+          <a class="btn" href="./">[Semua Panduan]</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. Akumulasi Nyata vs Tekanan Short (Squeeze)</h2>
+      <div style="overflow-x:auto;margin:10px 0;">
+        <table>
+          <thead><tr><th>Arah Harga</th><th>Spot CVD</th><th>BTC Open Interest</th><th>Diagnosis Umum</th></tr></thead>
+          <tbody>
+            <tr><td>Naik</td><td>Naik</td><td>Stabil / Naik Wajar</td><td>Akumulasi sehat didukung pembelian spot nyata.</td></tr>
+            <tr><td>Naik Cepat</td><td>Datar / Negatif</td><td>Turun</td><td>Pantulan tutup rugi posisi short (bukan pembeli baru).</td></tr>
+            <tr><td>Datar / Tertahan</td><td>Negatif</td><td>Naik</td><td>Distribusi spot di atas sementara long ritel menumpuk berisiko.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>2. Transparansi Sumber Bursa</h2>
+      <p>Saat server tertentu mengalami blokir geografis HTTP 451 pada Binance Futures, sistem secara eksplisit menandai penggunaan sumber cadangan OKX (`rubik`) tanpa menutupi sumber data.</p>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../?lang=id">Workstation Live</a> &middot; <a href="../guides/">Panduan</a> &middot; <a href="../about.html">Tentang</a> &middot; <a href="../faq.html">FAQ</a> &middot; <a href="../disclaimer.html">Penafian Risiko</a> &middot; <a href="../privacy.html">Kebijakan Privasi</a></span>
+    </div>
+  </div>
+</body>
+</html>

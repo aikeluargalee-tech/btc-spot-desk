@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="Comment la Stratégie 2 (#7) utilise l&#x27;EMA 120 jours et le VWAP glissant 15J sur bougies 4H clôturées pour éviter les marchés baissiers.">
+  <meta name="robots" content="index, follow">
+  <title>Bouclier de Tendance EMA 120J + VWAP Glissant 15J (Stratégie 2) — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/120d-ema-trend-shield.html">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" href="../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Bouclier de Tendance EMA 120J + VWAP Glissant 15J (Stratégie 2) — BTC Desktop v4">
+  <meta property="og:description" content="Comment la Stratégie 2 (#7) utilise l&#x27;EMA 120 jours et le VWAP glissant 15J sur bougies 4H clôturées pour éviter les marchés baissiers.">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/120d-ema-trend-shield.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Bouclier de Tendance EMA 120J + VWAP Glissant 15J (Stratégie 2)",
+      "description": "Comment la Stratégie 2 (#7) utilise l'EMA 120 jours et le VWAP glissant 15J sur bougies 4H clôturées pour éviter les marchés baissiers.",
+      "inLanguage": "fr",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/120d-ema-trend-shield.html",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "BTC Desktop v4"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Pourquoi une EMA 120J plutôt qu'une moyenne courte ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "120 jours (~4 mois) lissent le bruit hebdomadaire pour ne réagir qu'aux véritables changements de régime."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Les flux ETF peuvent-ils forcer un signal Stratégie 2 ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Elle reste strictement isolée sur données OHLCV spot pour préserver sa rigueur statistique."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../?lang=fr" style="text-decoration:none;"><img class="ws-brand-icon" src="../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../?tab=srmap&amp;lang=fr" style="text-decoration:none;">#9 Décision</a>
+        <a class="ws-ctrl-btn" href="../../salam.html?lang=fr" style="text-decoration:none;">#7 3 Stratégies</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../guides/120d-ema-trend-shield.html" data-lang="en" title="English (EN)"><img src="../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../../zh/guides/120d-ema-trend-shield.html" data-lang="zh" title="中文 (ZH)"><img src="../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../id/guides/120d-ema-trend-shield.html" data-lang="id" title="Indonesia (ID)"><img src="../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../../ko/guides/120d-ema-trend-shield.html" data-lang="ko" title="한국어 (KO)"><img src="../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../../ja/guides/120d-ema-trend-shield.html" data-lang="ja" title="日本語 (JA)"><img src="../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn active" href="../../fr/guides/120d-ema-trend-shield.html" data-lang="fr" title="Français (FR)" aria-current="page"><img src="../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../es/guides/120d-ema-trend-shield.html" data-lang="es" title="Español (ES)"><img src="../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>Bouclier de Tendance EMA 120J + VWAP Glissant 15J (Stratégie 2)</h1>
+          <span class="badge">GUIDE · STRATÉGIE 2</span>
+        </div>
+        <div class="page-purpose">Comment la Stratégie 2 (#7) utilise l&#x27;EMA 120 jours et le VWAP glissant 15J sur bougies 4H clôturées pour éviter les marchés baissiers.</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../?lang=fr">[Accueil Hub]</a>
+      <a class="btn" href="../guides/">[Tous les Guides]</a>
+      <a class="btn" href="../guides/spot-traps/">[17 Pièges]</a>
+      <a class="btn" href="../guides/glossary.html">[Glossaire]</a>
+      <a class="btn" href="../guides/methodology.html">[Méthodologie]</a>
+      <a class="btn" href="../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">SYNTHÈSE</span>
+          <h2 class="regime-part-title-dark">Bouclier de Tendance EMA 120J + VWAP Glissant 15J (Stratégie 2)</h2>
+        </div>
+        <p class="regime-part-sub">Réponse directe et lien rapide vers les données en direct BTC Desktop v4.</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">La Stratégie 2 est un moteur spot mécanique pur sur clôtures 4H : elle passe haussière uniquement si la clôture dépasse l&#x27;EMA 120J, le tampon supérieur du VWAP 15J (+0,50 ATR) et une pente positive, restant sinon en protection USDT.</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../salam.html?lang=fr">[Vérifier Stratégie 2 sur #7 →]</a>
+          <a class="btn" href="./">[Tous les Guides]</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. Les 3 Portes d'Entrée de la Stratégie 2</h2>
+      <ol>
+        <li><b>Clôture &gt; Bouclier EMA 120J :</b> Valide une tendance macro constructive.</li>
+        <li><b>Clôture &gt; Tampon Supérieur VWAP 15J (+0,50 ATR) :</b> Dépassement confirmé de la juste valeur récente.</li>
+        <li><b>Pente VWAP 12 bougies &gt; 0 :</b> Momentum intermédiaire orienté à la hausse.</li>
+      </ol>
+      <h2>2. Utilité du statut '0/3 · CONSERVER USDT'</h2>
+      <p>En phase baissière prolongée, l'objectif principal est de préserver le capital tout en chiffrant exactement l'écart restant avant reconquête.</p>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../?lang=fr">Poste Live</a> &middot; <a href="../guides/">Guides</a> &middot; <a href="../about.html">À propos</a> &middot; <a href="../faq.html">FAQ</a> &middot; <a href="../disclaimer.html">Avertissement</a> &middot; <a href="../privacy.html">Confidentialité</a></span>
+    </div>
+  </div>
+</body>
+</html>

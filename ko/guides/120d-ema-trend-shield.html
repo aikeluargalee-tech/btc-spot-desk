@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="#7 페이지의 전략 2가 4H 확정 캔들에서 120일 지수이평선과 15일 VWAP 버퍼를 활용해 하락장 손실을 피하는 원리.">
+  <meta name="robots" content="index, follow">
+  <title>120D EMA + 15D 롤링 VWAP 추세 쉴드 (전략 2 가이드) — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/120d-ema-trend-shield.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/120d-ema-trend-shield.html">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" href="../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="120D EMA + 15D 롤링 VWAP 추세 쉴드 (전략 2 가이드) — BTC Desktop v4">
+  <meta property="og:description" content="#7 페이지의 전략 2가 4H 확정 캔들에서 120일 지수이평선과 15일 VWAP 버퍼를 활용해 하락장 손실을 피하는 원리.">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/120d-ema-trend-shield.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "120D EMA + 15D 롤링 VWAP 추세 쉴드 (전략 2 가이드)",
+      "description": "#7 페이지의 전략 2가 4H 확정 캔들에서 120일 지수이평선과 15일 VWAP 버퍼를 활용해 하락장 손실을 피하는 원리.",
+      "inLanguage": "ko",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/120d-ema-trend-shield.html",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "BTC Desktop v4"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "왜 단기 이평선 대신 120일 EMA를 쓰나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "120일(약 4개월)은 몇 주 단위의 단기 잡음을 걸러내어 진짜 거시 상승·하락 추세 전환에만 반응하게 해줍니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ETF 흐름이나 뉴스가 전략 2를 임의로 덮어쓸 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 백테스트 일관성과 규칙 순수성을 지키기 위해 전략 2는 파생·뉴스와 완전히 격리되어 현물 OHLCV만으로 작동합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../?lang=ko" style="text-decoration:none;"><img class="ws-brand-icon" src="../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../?tab=srmap&amp;lang=ko" style="text-decoration:none;">#9 최종결정</a>
+        <a class="ws-ctrl-btn" href="../../salam.html?lang=ko" style="text-decoration:none;">#7 3대전략</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../guides/120d-ema-trend-shield.html" data-lang="en" title="English (EN)"><img src="../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../../zh/guides/120d-ema-trend-shield.html" data-lang="zh" title="中文 (ZH)"><img src="../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../id/guides/120d-ema-trend-shield.html" data-lang="id" title="Indonesia (ID)"><img src="../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn active" href="../../ko/guides/120d-ema-trend-shield.html" data-lang="ko" title="한국어 (KO)" aria-current="page"><img src="../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../../ja/guides/120d-ema-trend-shield.html" data-lang="ja" title="日本語 (JA)"><img src="../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../../fr/guides/120d-ema-trend-shield.html" data-lang="fr" title="Français (FR)"><img src="../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../es/guides/120d-ema-trend-shield.html" data-lang="es" title="Español (ES)"><img src="../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>120D EMA + 15D 롤링 VWAP 추세 쉴드 (전략 2 가이드)</h1>
+          <span class="badge">가이드 · 전략 2</span>
+        </div>
+        <div class="page-purpose">#7 페이지의 전략 2가 4H 확정 캔들에서 120일 지수이평선과 15일 VWAP 버퍼를 활용해 하락장 손실을 피하는 원리.</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../?lang=ko">[홈 허브]</a>
+      <a class="btn" href="../guides/">[전체 가이드]</a>
+      <a class="btn" href="../guides/spot-traps/">[17대 함정]</a>
+      <a class="btn" href="../guides/glossary.html">[용어집]</a>
+      <a class="btn" href="../guides/methodology.html">[방법론]</a>
+      <a class="btn" href="../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">핵심 요약</span>
+          <h2 class="regime-part-title-dark">120D EMA + 15D 롤링 VWAP 추세 쉴드 (전략 2 가이드)</h2>
+        </div>
+        <p class="regime-part-sub">명쾌한 요약 답변 및 BTC Desktop v4 실시간 데이터 바로가기.</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">전략 2(4H 추세 쉴드)는 4H 확정 종가만으로 작동하는 순수 기계적 현물 추세 엔진입니다. 종가가 거시 120D EMA 위, 15D 롤링 VWAP 상단 버퍼 위, 그리고 VWAP 기울기가 양수일 때만 강세로 전환하며 그 외엔 USDT 현금을 방어합니다.</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../salam.html?lang=ko">[#7에서 전략 2 실시간 준비도 확인 →]</a>
+          <a class="btn" href="./">[전체 가이드]</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. 전략 2의 3가지 진입 관문</h2>
+      <ol>
+        <li><b>종가 &gt; 120D EMA 쉴드:</b> 거시적 상승 추세 우위 확인.</li>
+        <li><b>종가 &gt; 15D 롤링 VWAP 상단 버퍼 (+0.50 ATR):</b> 최근 거래량 가중 공정가 돌파 확인.</li>
+        <li><b>12봉 VWAP 기울기 &gt; 0:</b> 중기 추세 모멘텀 상승 전환 확인.</li>
+      </ol>
+      <h2>2. '0/3 관문 통과 · USDT 보유' 상태의 가치</h2>
+      <p>가격이 120D EMA보다 15~20% 아래에 머무는 약세 구간에서는 억지 바닥 예측 대신 자산 방어가 최우선입니다. 준비도 레이더는 강세 구조 회복까지 필요한 정확한 가격 거리를 실시간 계산해 줍니다.</p>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../?lang=ko">실시간 워크스테이션</a> &middot; <a href="../guides/">가이드</a> &middot; <a href="../about.html">소개</a> &middot; <a href="../faq.html">FAQ</a> &middot; <a href="../disclaimer.html">위험 면책조항</a> &middot; <a href="../privacy.html">개인정보 처리방침</a></span>
+    </div>
+  </div>
+</body>
+</html>

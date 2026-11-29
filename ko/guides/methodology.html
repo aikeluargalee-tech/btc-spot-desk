@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="BTC Desktop v4의 실시간 데이터 수집 원칙, 65분 신선도 게이트, 실측 데이터와 모델 추정치의 엄격한 분리 기준을 안내합니다.">
+  <meta name="robots" content="index, follow">
+  <title>분석 방법론 및 데이터 투명성 — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/methodology.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/methodology.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/methodology.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/methodology.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/methodology.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/methodology.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/methodology.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/methodology.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/methodology.html">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" href="../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="분석 방법론 및 데이터 투명성 — BTC Desktop v4">
+  <meta property="og:description" content="BTC Desktop v4의 실시간 데이터 수집 원칙, 65분 신선도 게이트, 실측 데이터와 모델 추정치의 엄격한 분리 기준을 안내합니다.">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/methodology.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "분석 방법론 및 데이터 투명성",
+  "inLanguage": "ko",
+  "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/methodology.html",
+  "description": "BTC Desktop v4의 실시간 데이터 수집 원칙, 65분 신선도 게이트, 실측 데이터와 모델 추정치의 엄격한 분리 기준을 안내합니다."
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../?lang=ko" style="text-decoration:none;"><img class="ws-brand-icon" src="../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../?tab=srmap&amp;lang=ko" style="text-decoration:none;">#9 최종결정</a>
+        <a class="ws-ctrl-btn" href="../../salam.html?lang=ko" style="text-decoration:none;">#7 3대전략</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../guides/methodology.html" data-lang="en" title="English (EN)"><img src="../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../../zh/guides/methodology.html" data-lang="zh" title="中文 (ZH)"><img src="../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../id/guides/methodology.html" data-lang="id" title="Indonesia (ID)"><img src="../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn active" href="../../ko/guides/methodology.html" data-lang="ko" title="한국어 (KO)" aria-current="page"><img src="../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../../ja/guides/methodology.html" data-lang="ja" title="日本語 (JA)"><img src="../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../../fr/guides/methodology.html" data-lang="fr" title="Français (FR)"><img src="../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../es/guides/methodology.html" data-lang="es" title="Español (ES)"><img src="../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>분석 방법론 및 데이터 투명성</h1>
+          <span class="badge">데이터 무결성</span>
+        </div>
+        <div class="page-purpose">실시간 데이터를 수집하고 캔들 마감을 검증하며 실측 수치와 모델 추정치를 분리하는 방식입니다.</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../?lang=ko">[홈 허브]</a>
+      <a class="btn" href="../guides/">[전체 가이드]</a>
+      <a class="btn" href="../guides/spot-traps/">[17대 함정]</a>
+      <a class="btn" href="../guides/glossary.html">[용어집]</a>
+      <a class="btn" href="../guides/methodology.html">[방법론]</a>
+      <a class="btn" href="../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head"><span class="badge part-a-badge">요약</span><h2 class="regime-part-title-dark">방법론 핵심 개요</h2></div>
+        <p class="regime-part-sub">교육 및 정보 참고용 텔레메트리 워크스테이션 — 투자 자문 아님.</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="font-size:12px;">
+          BTC Desktop v4는 매 30분(:07, :37 UTC)마다 확정 마감된 1H·4H·1D 캔들을 기준으로 비트코인을 평가합니다. 거래소 실측 피드(OKX, Kraken, Deribit, Hyperliquid, CoinMarketCap ETF 및 청산 맵)는 모델 추정치와 엄격히 분리되며 UTC+SGT 이중 타임스탬프와 65분 만료 경고를 적용합니다.
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. 마감 캔들 준수 원칙</h2>
+      <p>진행 중인 캔들은 장중 위아래 꼬리(윕소)를 만들며 흔히 오판을 유발합니다. 모듈 #1, #7, #8, #9는 오직 마감 확정된 1H, 4H, 1D 종가만을 기준으로 판단합니다.</p>
+      <h2>2. 실측(Measured) vs 모델(Modeled) 분리</h2>
+      <ul>
+        <li><b>실측 피드:</b> 마감 캔들, BTC 단위 미결제약정(OI), 확정 ETF 자금 유출입, 스테이블코인 시총 및 Hyperliquid 실청산 맵.</li>
+        <li><b>모델 추정치:</b> 최근 스윙 피벗/VPOC를 기반으로 산출한 10x–100x 청산 밴드. 실측과 추정 수치는 절대 합산하지 않습니다.</li>
+      </ul>
+      <h2>3. 신선도 검증 및 대체 거래소</h2>
+      <p>HTTP 451 지역 제한 발생 시 누락값을 추측하지 않고 OKX나 Kraken 대체 소스로 자동 전환하고 출처를 명시합니다. 65분 경과 데이터에는 Stale 경고가 표시됩니다.</p>
+      <h2>4. 독립적 의사결정 통제</h2>
+      <p>모든 계산 결과와 AI JSON 패킷은 정보 분석용이며 진입 크기와 시점은 전적으로 사용자가 결정합니다.</p>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../?lang=ko">실시간 워크스테이션</a> &middot; <a href="../guides/">가이드</a> &middot; <a href="../about.html">소개</a> &middot; <a href="../faq.html">FAQ</a> &middot; <a href="../disclaimer.html">위험 면책조항</a> &middot; <a href="../privacy.html">개인정보 처리방침</a></span>
+    </div>
+  </div>
+</body>
+</html>

@@ -8,6 +8,14 @@
   <meta name="robots" content="index, follow">
   <title>Bitcoin Market Structure &amp; Trading Glossary — BTC Desktop v4</title>
   <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/glossary.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/glossary.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/glossary.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/glossary.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/glossary.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/glossary.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/glossary.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/glossary.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/glossary.html">
   <link rel="manifest" href="../manifest.json">
   <link rel="icon" type="image/png" href="../assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
@@ -35,6 +43,7 @@
     .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
     .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
     .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
   </style>
   <script type="application/ld+json">
 {
@@ -174,6 +183,16 @@
       </div>
     </div>
 
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn active" href="../guides/glossary.html" data-lang="en" title="English (EN)" aria-current="page"><img src="../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../zh/guides/glossary.html" data-lang="zh" title="中文 (ZH)"><img src="../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../id/guides/glossary.html" data-lang="id" title="Indonesia (ID)"><img src="../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../ko/guides/glossary.html" data-lang="ko" title="한국어 (KO)"><img src="../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../ja/guides/glossary.html" data-lang="ja" title="日本語 (JA)"><img src="../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../fr/guides/glossary.html" data-lang="fr" title="Français (FR)"><img src="../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../es/guides/glossary.html" data-lang="es" title="Español (ES)"><img src="../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
     <header class="topbar">
       <div class="brand">
         <div class="page-head-row">
@@ -190,9 +209,10 @@
       <a class="btn" href="../guides/spot-traps/">[17 Market Traps]</a>
       <a class="btn" href="../guides/glossary.html">[Glossary]</a>
       <a class="btn" href="../guides/methodology.html">[Methodology]</a>
+      <a class="btn" href="../faq.html">[FAQ]</a>
     </div>
 
-    <div class="guide-grid">
+<div class="guide-grid">
 <div class="stat"><div class="k" style="font-size:13px;color:var(--acc);">Market Regime (R1–R5)</div><div class="hint" style="font-size:12px;color:var(--text);margin-top:4px;line-height:1.5;">A 5-state classification of Bitcoin&#x27;s current market structure using 4H and 1D closed candles: R1 Trend Bull, R2 Sideways Chop, R3 Compression Squeeze, R4 Cascade / Deleveraging, and R5 Distribution / Bear.</div></div>
 <div class="stat"><div class="k" style="font-size:13px;color:var(--acc);">Liquidation Magnet</div><div class="hint" style="font-size:12px;color:var(--text);margin-top:4px;line-height:1.5;">A price zone holding concentrated leveraged long or short stop/liquidation orders. Sharp moves often accelerate toward these pockets, though markets are never guaranteed to reach any cluster.</div></div>
 <div class="stat"><div class="k" style="font-size:13px;color:var(--acc);">Liquidity Sweep (Stop Run)</div><div class="hint" style="font-size:12px;color:var(--text);margin-top:4px;line-height:1.5;">When price briefly wicks past an obvious high or low to trigger resting stops, then closes back inside the prior range — often trapping late breakout buyers or panic sellers.</div></div>
@@ -208,7 +228,7 @@
     </div>
 
     <div class="hub-footer">
-      <span><a href="../">BTC Desktop v4 Live Workstation</a> &middot; <a href="../privacy.html">Privacy Policy &amp; Data Disclosure</a></span>
+      <span><a href="../">Workstation</a> &middot; <a href="../guides/">Guides</a> &middot; <a href="../about.html">About</a> &middot; <a href="../faq.html">FAQ</a> &middot; <a href="../disclaimer.html">Risk Disclaimer</a> &middot; <a href="../privacy.html">Privacy Policy</a></span>
     </div>
   </div>
 </body>

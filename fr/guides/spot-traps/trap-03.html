@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="Distinguer la Vraie Demande Spot de la Liquidité de Sortie">
+  <meta name="robots" content="index, follow">
+  <title>Piège #03 : Bull Trap vs Vrai Breakout-Retest — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/spot-traps/trap-03.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-traps/trap-03.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/spot-traps/trap-03.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/spot-traps/trap-03.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/spot-traps/trap-03.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/spot-traps/trap-03.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/spot-traps/trap-03.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/spot-traps/trap-03.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-traps/trap-03.html">
+  <link rel="manifest" href="../../../manifest.json">
+  <link rel="icon" type="image/png" href="../../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Piège #03 : Bull Trap vs Vrai Breakout-Retest — BTC Desktop v4">
+  <meta property="og:description" content="Distinguer la Vraie Demande Spot de la Liquidité de Sortie">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/spot-traps/trap-03.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Piège #03 : Bull Trap vs Vrai Breakout-Retest",
+  "description": "Distinguer la Vraie Demande Spot de la Liquidité de Sortie",
+  "inLanguage": "fr",
+  "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/spot-traps/trap-03.html",
+  "author": {
+    "@type": "Organization",
+    "name": "BTC Desktop v4"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../../?lang=fr" style="text-decoration:none;"><img class="ws-brand-icon" src="../../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../../?tab=srmap&amp;lang=fr" style="text-decoration:none;">#9 Décision</a>
+        <a class="ws-ctrl-btn" href="../../../salam.html?lang=fr" style="text-decoration:none;">#7 3 Stratégies</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../../guides/spot-traps/trap-03.html" data-lang="en" title="English (EN)"><img src="../../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../../../zh/guides/spot-traps/trap-03.html" data-lang="zh" title="中文 (ZH)"><img src="../../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../../id/guides/spot-traps/trap-03.html" data-lang="id" title="Indonesia (ID)"><img src="../../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../../../ko/guides/spot-traps/trap-03.html" data-lang="ko" title="한국어 (KO)"><img src="../../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../../../ja/guides/spot-traps/trap-03.html" data-lang="ja" title="日本語 (JA)"><img src="../../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn active" href="../../../fr/guides/spot-traps/trap-03.html" data-lang="fr" title="Français (FR)" aria-current="page"><img src="../../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../../es/guides/spot-traps/trap-03.html" data-lang="es" title="Español (ES)"><img src="../../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>Piège #03 : Bull Trap vs Vrai Breakout-Retest</h1>
+          <span class="badge">#03</span>
+        </div>
+        <div class="page-purpose">Distinguer la Vraie Demande Spot de la Liquidité de Sortie</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../../?lang=fr">[Accueil Hub]</a>
+      <a class="btn" href="../../guides/">[Tous les Guides]</a>
+      <a class="btn" href="../../guides/spot-traps/">[17 Pièges]</a>
+      <a class="btn" href="../../guides/glossary.html">[Glossaire]</a>
+      <a class="btn" href="../../guides/methodology.html">[Méthodologie]</a>
+      <a class="btn" href="../../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">SYNTHÈSE</span>
+          <h2 class="regime-part-title-dark">Piège #03 : Bull Trap vs Vrai Breakout-Retest</h2>
+        </div>
+        <p class="regime-part-sub">Pilier 1 : Pièges Graphiques &amp; Unités de Temps (1–4)</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">
+          <b>Erreur Principale :</b> Acheter des cassures à faible volume poussées par levier servant de sortie aux gros vendeurs.<br>
+          <b>Défense Clé :</b> Audit en 5 points ; attendre clôture 4H + retest de polarité.
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../../?tab=traps&lang=fr">[Tester le Marché dans #5 Détecteur de Pièges →]</a>
+          <a class="btn" href="trap-01.html">#01</a><a class="btn" href="trap-02.html">#02</a><a class="btn" href="trap-06.html">#06</a><a class="btn" href="trap-11.html">#11</a><a class="btn" href="trap-13.html">#13</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:10px;">
+      <h2 style="margin:0 0 6px;">Étude Détaillée &amp; Matrice Quantitative (Référence Anglaise Complète)</h2>
+      <p class="mut" style="margin:0;">Le résumé, l&#x27;erreur principale et la défense clé ci-dessus sont traduits ; l&#x27;étude chiffrée complète reste disponible ci-dessous pour consultation.</p>
+    </div>
+
+    <article class="card guide-article">
+      <p>Every horizontal resistance level on a Bitcoin chart attracts two opposing groups: breakout buyers waiting to pile in the second price clears the ceiling, and large sellers waiting to distribute supply into that exact surge of demand. Because Bitcoin trades with heavy derivatives leverage sitting right above obvious swing highs, <b>more initial breakouts fail than succeed—especially inside 🔴 RED or 🟡 AMBER macro regimes.</b></p>
+<p>Learning to distinguish a <b>Bull Trap (engineered exit liquidity)</b> from a <b>True Breakout-and-Retest (structural acceptance)</b> is one of the highest-impact skills in 1.0x spot swing trading. It stops you from buying the exact top of failed rallies and gives you a repeatable, high-R:R blueprint for entering real trend shifts.</p>
+<hr>
+<h2>1. Anatomy of the Trap: How a Bull Trap Is Built</h2>
+<p>Suppose Bitcoin has traded inside a visible 4H range between <b><code>$59,000</code> (support)</b> and <b><code>$64,000</code> (resistance)</b> for ten days. Everyone on X, YouTube, and TradingView sees the <code>$64,000</code> ceiling.</p>
+<p>Here is what piles up directly above <code>$64,000</code>—typically in the <code>$64,100–$64,900</code> pocket:</p>
+<ol><li><b>Leveraged Short Liquidation Orders:</b> Traders who shorted the <code>$64,000</code> ceiling placed their stops and liquidation levels just above it.</li><li><b>Retail Breakout Buy-Stops:</b> Momentum traders placed automated buy orders at <code>$64,200</code> to &quot;catch the breakout.&quot;</li><li><b>Emotional FOMO Market Buyers:</b> Spot holders sitting in USDT prepare to market-buy the second they see <code>$64,500</code> flash on their phone.</li></ol>
+<p>All three groups represent <b>forced or urgent market buying</b>.</p>
+<h3>What Happens in a Bull Trap</h3>
+<p>When price pushes over <code>$64,000</code> into <code>$64,800</code>, those short liquidations and retail buy-stops fire off in a single burst. Large institutional sellers use that sudden liquidity wave to unload millions of dollars of spot BTC passively without crashing the price. The moment the short stops finish clearing—often within 1 to 8 hours—there is no real spot buyer left to sustain prices above <code>$64,000</code>. Price rolls back under <code>$64,000</code> and closes back inside the old range. Now everyone who bought <code>$64,200–$64,900</code> is trapped underwater; as they lose patience and sell into the slide, they fuel the drop all the way back toward <code>$59,000</code>.</p>
+<h3>What Happens in a True Breakout-and-Retest</h3>
+<p>In a genuine breakout, the initial push above <code>$64,000</code> is backed by <b>persistent spot absorption and healthy Phase 1 flows</b> (such as multi-day US ETF inflows or easing macro stress). After the first burst cools off, price pulls back gently to test <code>$64,000</code> from <i>above</i>. Instead of collapsing back into the old box, buyers aggressively defend <code>$64,000</code>—turning the <b>old ceiling into a new floor</b> (a classic <b>polarity flip</b> or <b>S/R flip</b>). That retest proves demand is real even <i>after</i> the initial short-liquidation fireworks are over.</p>
+<hr>
+<h2>2. The Broken 1.0x Spot Math: Breakout Chaser vs. Retest Patient Trader</h2>
+<p>Compare two unleveraged 1.0x spot traders evaluating the exact same <code>$64,000</code> resistance shelf, with the next major 4H resistance target sitting at <b><code>$67,200</code></b>:</p>
+<ul><li><b>Trader A (Chases the Initial Breakout Push at <code>$64,900</code>):</b></li><li>Enters right as the breakout bar surges to <code>$64,900</code>.</li><li>Because price hasn&#x27;t built any new support above <code>$64,000</code>, true structural invalidation still sits below the recent higher low inside the range at <b><code>$61,800</code></b>.</li><li><b>Upside to next wall (<code>$67,200</code>):</b> <code>+3.54%</code></li><li><b>Downside to invalidation (<code>$61,800</code>):</b> <code>-4.78%</code></li><li><b>Reward-to-Risk Ratio:</b> <b><code>0.74 : 1</code></b> (negative expectancy from the start).</li><li><i>If it turns out to be a Bull Trap:</i> Price snaps back to <code>$60,500</code>, leaving Trader A stuck in a <b><code>-6.78%</code></b> drawdown with tactical USDT paralyzed.</li></ul>
+<ul><li><b>Trader B (Waits for 4H Close Above <code>$64,000</code> + Confirmed Retest at <code>$64,150</code>):</b></li><li>Lets the initial breakout close cleanly on the 4H chart at <code>$64,700</code>, then waits patiently for the pullback into <code>$64,000–$64,200</code>.</li><li>Enters at <b><code>$64,150</code></b> only after a 1H/4H candle shows buyers defending <code>$64,000</code> and closing green above the shelf.</li><li>Now invalidation is razor-sharp: a completed 4H close back inside the old range below <b><code>$63,300</code></b> (<code>$64,000</code> minus volatility buffer).</li><li><b>Upside to next wall (<code>$67,200</code>):</b> <code>+4.75%</code></li><li><b>Downside to invalidation (<code>$63,300</code>):</b> <code>-1.33%</code></li><li><b>Reward-to-Risk Ratio:</b> <b><code>3.57 : 1</code></b> (nearly <b>5x better</b> than Trader A on the exact same move).</li><li><i>If it turns out to be a Bull Trap:</i> Price never holds <code>$64,000</code> on the retest—it slices straight back to <code>$63,100</code>. Trader B&#x27;s entry trigger <b>never fires</b>, preserving <b>100% of tactical USDT</b> untouched.</li></ul>
+<div style="overflow-x:auto;margin:10px 0;"><table><thead><tr><th>Trader Profile</th><th>Entry Price</th><th>Invalidation Level</th><th>Upside (<code>$67,200</code>)</th><th>Downside Risk</th><th>R:R Ratio</th><th>Cost When Breakout Is a Trap</th></tr></thead><tbody><tr><td><b>Trader A (Chaser)</b></td><td><code>$64,900</code></td><td><code>$61,800</code></td><td><code>+3.54%</code></td><td><code>-4.78%</code></td><td><b><code>0.74 : 1</code></b></td><td><b><code>-4.78%</code> to <code>-6.78%</code> real loss / trapped capital</b></td></tr><tr><td><b>Trader B (Retest)</b></td><td><code>$64,150</code></td><td><code>$63,300</code> (4H close)</td><td><code>+4.75%</code></td><td><code>-1.33%</code></td><td><b><code>3.57 : 1</code></b></td><td><b><code>0.00%</code> (trigger never fires; cash intact)</b></td></tr></tbody></table></div>
+<hr>
+<h2>3. Real-World Pattern &amp; Warning Clues: The 5-Point Bull Trap Forensics Checklist</h2>
+<p>Before deploying tactical USDT above a broken ceiling, run these five checks across your <b>Phase 1 telemetry</b> and <b>Phase 2 screenshots</b>:</p>
+<ol><li><b>Phase 1 Regime &amp; ETF Flow Mismatch:</b> Is the breakout happening while US Spot Bitcoin ETFs are posting multi-day net outflows (<code>🔴 RED</code> regime) or while US 10Y yields and DXY are surging? Breakouts without institutional spot flow permission fail at an extraordinarily high rate.</li><li><b>Derivatives Crowding vs. Clean Reset:</b><br>- <i>Bull Trap Signal A (Crowded Late Longs):</i> Perpetual funding jumps aggressively above the <code>+0.01%/8h</code> baseline while BTC-unit Open Interest spikes vertically—meaning leverage is chasing, not spot.<br>- <i>Bull Trap Signal B (Hollow Short Squeeze):</i> Price jumps sharply above resistance while <b>BTC-unit Open Interest falls</b>—meaning the entire breakout was just shorts closing out, leaving zero fresh buyers behind once covering ends.</li><li><b>Volume Climax Followed by Vacuum:</b> A real breakout expands on strong volume and then <i>retracts on noticeably lighter volume</i> during the retest (showing few sellers remain). A bull trap prints one loud spike bar directly into an overhead CoinGlass liquidation band, immediately followed by heavy red selling volume pushing back under the shelf.</li><li><b>The Deviation / Swing Failure Pattern (SFP):</b> The single clearest chart confession of a bull trap is <b>re-acceptance back inside the range</b>. If a 4H candle breaks above <code>$64,000</code> and within 1 to 3 bars another 4H candle closes decisively back <i>below</i> <code>$64,000</code>, the breakout is dead. Never stay married to a breakout that has re-entered its old box.</li><li><b>Session &amp; Calendar Context:</b> Breakouts triggered during weekend thin liquidity, US market holidays, or the first 15 minutes of a CPI/PCE release carry massive bull-trap risk until normal London/New York spot liquidity validates the new floor.</li></ol>
+<hr>
+<h2>4. Illusion vs. Structure Reference Matrix</h2>
+<div style="overflow-x:auto;margin:10px 0;"><table><thead><tr><th>Diagnostic Lens</th><th>Bull Trap (Exit Liquidity)</th><th>True Breakout-and-Retest (Real Acceptance)</th></tr></thead><tbody><tr><td><b>4H Candle Behavior</b></td><td>Long upper wick above resistance, or quick 1–2 bar poke followed by a 4H close back inside the old range.</td><td>Full-body 4H close firmly above resistance; subsequent candles hold above the broken shelf.</td></tr><tr><td><b>Volume Signature</b></td><td>Loud spike right at the liquidity pocket, followed by heavy red volume reversing back below the shelf.</td><td>Expanding green volume on the break; noticeably quieter, shrinking red volume on the pullback retest.</td></tr><tr><td><b>Phase 1 ETF &amp; Macro Flow</b></td><td>Active ETF outflows (<b>🔴 RED</b>), rising yields/DXY, or T+1 flow divergence.</td><td>Stabilizing or positive multi-day ETF inflows (<b>🟡 AMBER → 🟢 GREEN</b>) and calm macro backdrop.</td></tr><tr><td><b>Derivatives Positioning</b></td><td>Extreme positive funding + surging BTC OI (crowded longs), OR falling BTC OI (short-covering only).</td><td>Subdued/healthy funding (near or below baseline) with spot leading futures rather than frothy leverage chasing.</td></tr><tr><td><b>Retest Action at Old Ceiling</b></td><td>Price slices straight back through the old ceiling with zero bounce or weak dead-cat hesitation.</td><td>Old ceiling catches price cleanly on a retest, printing higher lows and a firm green 1H/4H close off the flipped floor.</td></tr><tr><td><b>1.0x Spot Action</b></td><td><b>Stand aside</b> (or treat failed breakout re-entry as a tactical BTC-to-USDT trim warning).</td><td><b>Deploy staged tactical USDT</b> on the confirmed retest with tight 4H-close invalidation back inside the old range.</td></tr></tbody></table></div>
+<hr>
+<h2>5. The 4-Step Breakout-and-Retest Verification Protocol</h2>
+<p>Use this four-step gate whenever Bitcoin attempts to clear a major 4H or 1D resistance ceiling:</p>
+<ol><li><b>Demand a Completed 4H Body Close Above Resistance</b> <i>(Eliminates 80% of fakeouts immediately)</i><br>Do not buy while price is merely crossing the line. Wait for a full 4H candle to close decisively above the ceiling—with minimal upper rejection wick—proving the breakout survived at least one institutional closing stamp.</li><li><b>Verify Phase 1 Flow Permission Before Planning an Entry</b> <i>(Flows over lines)</i><br>Check your Phase 1 verdict. If macro and ETF flows are <b>🔴 RED</b>, treat any initial breakout with extreme skepticism—either stay completely in cash or require a full <b>1D close + multi-day retest hold</b> before even upgrading to <b>🟡 AMBER</b>. Only treat standard 4H breakout-and-retests as constructive setups in <b>🟡 AMBER</b> (staged/small) or <b>🟢 GREEN</b> regimes.</li><li><b>Wait for the Polarity Flip (Retest) or Accept Missing the Move</b> <i>(Protect your R:R math)</i><br>Place your buy alert—not a blind market order—at the broken ceiling. Wait for price to revisit that shelf on lighter selling volume and print a completed 1H or 4H higher-low close confirming that old resistance is now acting as support. If Bitcoin blasts straight up +8% without ever retesting, smile and let it go—your USDT stays safe, and another clean structure always arrives.</li><li><b>Enforce Hard Range-Re-Entry Invalidation</b> <i>(Never hold a confirmed bull trap)</i><br>Once entered on a confirmed retest, your thesis has one binary rule: the broken shelf must hold on a <b>4H closing basis</b> (plus a modest volatility buffer to survive routine wicks). If a 4H candle closes decisively back inside the old range, the polarity flip has failed—respect your stop/protection rule cleanly rather than letting a failed breakout turn into a multi-week underwater bag.</li></ol>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../../?lang=fr">Poste Live</a> &middot; <a href="../../guides/">Guides</a> &middot; <a href="../../about.html">À propos</a> &middot; <a href="../../faq.html">FAQ</a> &middot; <a href="../../disclaimer.html">Avertissement</a> &middot; <a href="../../privacy.html">Confidentialité</a></span>
+    </div>
+  </div>
+</body>
+</html>

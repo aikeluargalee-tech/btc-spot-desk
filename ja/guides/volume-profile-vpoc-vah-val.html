@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="ビットコインの 4H・7D・30D 足における価格帯別最大出来高（VPOC）と 70% バリューエリア上限 (VAH)・下限 (VAL) の読み方。">
+  <meta name="robots" content="index, follow">
+  <title>出来高プロファイル入門：4H・7D・30D の VPOC・VAH・VAL — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" href="../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="出来高プロファイル入門：4H・7D・30D の VPOC・VAH・VAL — BTC Desktop v4">
+  <meta property="og:description" content="ビットコインの 4H・7D・30D 足における価格帯別最大出来高（VPOC）と 70% バリューエリア上限 (VAH)・下限 (VAL) の読み方。">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/volume-profile-vpoc-vah-val.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "出来高プロファイル入門：4H・7D・30D の VPOC・VAH・VAL",
+      "description": "ビットコインの 4H・7D・30D 足における価格帯別最大出来高（VPOC）と 70% バリューエリア上限 (VAH)・下限 (VAL) の読み方。",
+      "inLanguage": "ja",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/volume-profile-vpoc-vah-val.html",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "BTC Desktop v4"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "なぜ価格は VPOC 付近で止まりやすいのですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "VPOC は買い手と売り手が最も多く合意した均衡水準であり、新たな大口資金がレンジ外で受け入れを作るまで再び引き寄せられやすいためです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "30D VAL を下回って推移する意味は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "過去30日間の中心価格帯より割安・弱気領域にあることを意味し、30D VAL 奪還が回復への重要ハードルとなります。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../?lang=ja" style="text-decoration:none;"><img class="ws-brand-icon" src="../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../?tab=srmap&amp;lang=ja" style="text-decoration:none;">#9 最終判定</a>
+        <a class="ws-ctrl-btn" href="../../salam.html?lang=ja" style="text-decoration:none;">#7 3戦略</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../guides/volume-profile-vpoc-vah-val.html" data-lang="en" title="English (EN)"><img src="../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../../zh/guides/volume-profile-vpoc-vah-val.html" data-lang="zh" title="中文 (ZH)"><img src="../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../id/guides/volume-profile-vpoc-vah-val.html" data-lang="id" title="Indonesia (ID)"><img src="../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../../ko/guides/volume-profile-vpoc-vah-val.html" data-lang="ko" title="한국어 (KO)"><img src="../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn active" href="../../ja/guides/volume-profile-vpoc-vah-val.html" data-lang="ja" title="日本語 (JA)" aria-current="page"><img src="../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../../fr/guides/volume-profile-vpoc-vah-val.html" data-lang="fr" title="Français (FR)"><img src="../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../es/guides/volume-profile-vpoc-vah-val.html" data-lang="es" title="Español (ES)"><img src="../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>出来高プロファイル入門：4H・7D・30D の VPOC・VAH・VAL</h1>
+          <span class="badge">ガイド · #1 &amp; #7</span>
+        </div>
+        <div class="page-purpose">ビットコインの 4H・7D・30D 足における価格帯別最大出来高（VPOC）と 70% バリューエリア上限 (VAH)・下限 (VAL) の読み方。</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../?lang=ja">[ホームハブ]</a>
+      <a class="btn" href="../guides/">[ガイド一覧]</a>
+      <a class="btn" href="../guides/spot-traps/">[17の市場の罠]</a>
+      <a class="btn" href="../guides/glossary.html">[用語集]</a>
+      <a class="btn" href="../guides/methodology.html">[分析手法]</a>
+      <a class="btn" href="../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">50語要約</span>
+          <h2 class="regime-part-title-dark">出来高プロファイル入門：4H・7D・30D の VPOC・VAH・VAL</h2>
+        </div>
+        <p class="regime-part-sub">要点の即答と BTC Desktop v4 ライブデータへのショートカット。</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">出来高プロファイルは時間ではなく「どの価格帯で多く取引されたか」を可視化します。VPOC は最も売買が集中した公正価格、VAH・VAL は出来高 70% 帯の上下限です。価格が VPOC の ±0.25% 以内に張り付くときは揉み合い均衡が優勢になりやすいです。</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../salam.html?lang=ja">[#7 で現在の VPOC 価格を確認 →]</a>
+          <a class="btn" href="./">[ガイド一覧]</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. VPOC・VAH・VAL が測るもの</h2>
+      <ul>
+        <li><b>VPOC:</b> 対象期間（4H・7D・30D）で累計出来高が最大の単一価格帯。均衡相場では磁石のように価格を引き寄せます。</li>
+        <li><b>VAH:</b> 全出来高の 70% が収まる価値領域の上限。明確な終値上抜けまでは上値抵抗として機能しやすいです。</li>
+        <li><b>VAL:</b> 価値領域 70% の下限。レンジ内の下支え、あるいは終値割れによる弱気加速の目安になります。</li>
+      </ul>
+      <h2>2. 4H・7D・30D の組み合わせ比較</h2>
+      <p>短期的な売買境目は <b>7D・4H</b> で把握しつつ、現在地が中期の割高圏か割安圏かは <b>30D VAH/POC/VAL</b> で確認します。両境界から 1% 超離れた中間帯では無理な取引を避けるのが定石です。</p>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../?lang=ja">ライブ端末</a> &middot; <a href="../guides/">ガイド</a> &middot; <a href="../about.html">概要</a> &middot; <a href="../faq.html">FAQ</a> &middot; <a href="../disclaimer.html">リスク免責事項</a> &middot; <a href="../privacy.html">プライバシーポリシー</a></span>
+    </div>
+  </div>
+</body>
+</html>

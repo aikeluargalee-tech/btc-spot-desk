@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="了解 BTC Desktop v4 如何采集实时数据、强制执行 65 分钟过期门控，并严格区分交易所实测数据与数学估算区间。">
+  <meta name="robots" content="index, follow">
+  <title>研究方法论与数据透明度 — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/methodology.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/methodology.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/methodology.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/methodology.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/methodology.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/methodology.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/methodology.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/methodology.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/methodology.html">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" href="../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="研究方法论与数据透明度 — BTC Desktop v4">
+  <meta property="og:description" content="了解 BTC Desktop v4 如何采集实时数据、强制执行 65 分钟过期门控，并严格区分交易所实测数据与数学估算区间。">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/methodology.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "研究方法论与数据透明度",
+  "inLanguage": "zh",
+  "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/methodology.html",
+  "description": "了解 BTC Desktop v4 如何采集实时数据、强制执行 65 分钟过期门控，并严格区分交易所实测数据与数学估算区间。"
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../?lang=zh" style="text-decoration:none;"><img class="ws-brand-icon" src="../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../?tab=srmap&amp;lang=zh" style="text-decoration:none;">#9 决策台</a>
+        <a class="ws-ctrl-btn" href="../../salam.html?lang=zh" style="text-decoration:none;">#7 三策略</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../guides/methodology.html" data-lang="en" title="English (EN)"><img src="../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn active" href="../../zh/guides/methodology.html" data-lang="zh" title="中文 (ZH)" aria-current="page"><img src="../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../id/guides/methodology.html" data-lang="id" title="Indonesia (ID)"><img src="../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../../ko/guides/methodology.html" data-lang="ko" title="한국어 (KO)"><img src="../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../../ja/guides/methodology.html" data-lang="ja" title="日本語 (JA)"><img src="../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../../fr/guides/methodology.html" data-lang="fr" title="Français (FR)"><img src="../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../es/guides/methodology.html" data-lang="es" title="Español (ES)"><img src="../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>研究方法论与数据透明度</h1>
+          <span class="badge">数据完整性 · 可验证</span>
+        </div>
+        <div class="page-purpose">BTC Desktop v4 如何采集实时行情、验证K线收盘完整性，并将真实数据与估算模型严格隔离。</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../?lang=zh">[返回主页]</a>
+      <a class="btn" href="../guides/">[全部指南]</a>
+      <a class="btn" href="../guides/spot-traps/">[17大陷阱]</a>
+      <a class="btn" href="../guides/glossary.html">[术语表]</a>
+      <a class="btn" href="../guides/methodology.html">[方法论]</a>
+      <a class="btn" href="../faq.html">[常见问题]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head"><span class="badge part-a-badge">核心摘要</span><h2 class="regime-part-title-dark">50 字方法论概览</h2></div>
+        <p class="regime-part-sub">纯教育与信息研究终端 —— 绝不构成财务投资建议。</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="font-size:12px;">
+          BTC Desktop v4 每 30 分钟（UTC :07 与 :37）完全基于已收盘的 1H、4H、1D K线评估比特币。交易所实测源（OKX、Kraken、Deribit、Hyperliquid、CoinMarketCap ETF 与清算热力图）始终与数学估算值严格隔离，配备双时区时间戳与 65 分钟过期强制警示。
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. 已收盘K线铁律（拒绝盘中假插针）</h2>
+      <p>未收盘K线在盘中反复剧烈跳动，极易形成诱多/诱空的长上下影线。模块 #1（状态与K线）、#7（三策略研判）、#8（合约信号）以及 #9（最终决策台）均严格只读取已收盘确认的 1H、4H 与 1D 柱体。</p>
+      <h2>2. 实测数据与模型估算严格分离</h2>
+      <ul>
+        <li><b>实测数据源 (Measured)：</b>已收盘现货/永续 OHLCV K线、以 BTC 计价的真实未平仓合约量 (OI)、已结算 CoinMarketCap/Farside ETF 资金流、稳定币总市值及 Hyperliquid 实盘强平热力图。</li>
+        <li><b>模型估算值 (Modeled)：</b>按波段高低点、筹码峰与持仓权重推导的 10x–100x 强平区间。实测簇与估算区间在所有计算和显示中绝不混加。</li>
+      </ul>
+      <h2>3. 过期门控与备用数据源机制</h2>
+      <p>当部分云服务器触发区域限制 (HTTP 451) 时，引擎会透明标注异常原因（绝不用 0 值填补），并自动回退至 OKX 或 Kraken 冗余节点。任何超过 65 分钟的快照都会立即点亮过期警示。</p>
+      <h2>4. 保持用户 100% 独立判断控制权</h2>
+      <p>BTC Desktop v4 只提供客观规则检视与标准化 JSON 数据包（支持 ChatGPT、Gemini、Claude、Grok、DeepSeek 与 Kimi），仓位大小与买卖时机完全由您自主决定。</p>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../?lang=zh">实时工作台</a> &middot; <a href="../guides/">指南中心</a> &middot; <a href="../about.html">关于我们</a> &middot; <a href="../faq.html">常见问题</a> &middot; <a href="../disclaimer.html">风险免责声明</a> &middot; <a href="../privacy.html">隐私政策</a></span>
+    </div>
+  </div>
+</body>
+</html>

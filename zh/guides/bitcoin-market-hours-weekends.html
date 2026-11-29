@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="为什么比特币虽然 7×24 小时交易，但周末与节假日薄膜行情极易假突破、并在周一 CME/美股重开后剧烈反转？">
+  <meta name="robots" content="index, follow">
+  <title>周末效应、美股 ETF 交易时段与比特币流动性时间规律 — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/bitcoin-market-hours-weekends.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/bitcoin-market-hours-weekends.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/bitcoin-market-hours-weekends.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/bitcoin-market-hours-weekends.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/bitcoin-market-hours-weekends.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/bitcoin-market-hours-weekends.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/bitcoin-market-hours-weekends.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/bitcoin-market-hours-weekends.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/bitcoin-market-hours-weekends.html">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" href="../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="周末效应、美股 ETF 交易时段与比特币流动性时间规律 — BTC Desktop v4">
+  <meta property="og:description" content="为什么比特币虽然 7×24 小时交易，但周末与节假日薄膜行情极易假突破、并在周一 CME/美股重开后剧烈反转？">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/bitcoin-market-hours-weekends.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "周末效应、美股 ETF 交易时段与比特币流动性时间规律",
+      "description": "为什么比特币虽然 7×24 小时交易，但周末与节假日薄膜行情极易假突破、并在周一 CME/美股重开后剧烈反转？",
+      "inLanguage": "zh",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/bitcoin-market-hours-weekends.html",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "BTC Desktop v4"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "为什么周六晚上凌厉的突破经常到了周一原形毕露？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "周末缺少 CME 期货与美国现货 ETF 流动性做市承接，盘口深度变浅、滑点放大，极易被小股资金打出虚高，等周一正规军回场便向周五收盘中枢回落。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "顶部保留 UTC + SGT 双时钟有什么作用？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "全球流动性最充沛时段集中于伦敦/纽约重叠时段（约 13:00–17:00 UTC / 北京与新加坡晚间 21:00–01:00），方便随时确认当前处于主流资金活跃期还是周末低深时段。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../?lang=zh" style="text-decoration:none;"><img class="ws-brand-icon" src="../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../?tab=srmap&amp;lang=zh" style="text-decoration:none;">#9 决策台</a>
+        <a class="ws-ctrl-btn" href="../../salam.html?lang=zh" style="text-decoration:none;">#7 三策略</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../guides/bitcoin-market-hours-weekends.html" data-lang="en" title="English (EN)"><img src="../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn active" href="../../zh/guides/bitcoin-market-hours-weekends.html" data-lang="zh" title="中文 (ZH)" aria-current="page"><img src="../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../id/guides/bitcoin-market-hours-weekends.html" data-lang="id" title="Indonesia (ID)"><img src="../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../../ko/guides/bitcoin-market-hours-weekends.html" data-lang="ko" title="한국어 (KO)"><img src="../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../../ja/guides/bitcoin-market-hours-weekends.html" data-lang="ja" title="日本語 (JA)"><img src="../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../../fr/guides/bitcoin-market-hours-weekends.html" data-lang="fr" title="Français (FR)"><img src="../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../es/guides/bitcoin-market-hours-weekends.html" data-lang="es" title="Español (ES)"><img src="../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>周末效应、美股 ETF 交易时段与比特币流动性时间规律</h1>
+          <span class="badge">新手基础 · 交易时段</span>
+        </div>
+        <div class="page-purpose">为什么比特币虽然 7×24 小时交易，但周末与节假日薄膜行情极易假突破、并在周一 CME/美股重开后剧烈反转？</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../?lang=zh">[返回主页]</a>
+      <a class="btn" href="../guides/">[全部指南]</a>
+      <a class="btn" href="../guides/spot-traps/">[17大陷阱]</a>
+      <a class="btn" href="../guides/glossary.html">[术语表]</a>
+      <a class="btn" href="../guides/methodology.html">[方法论]</a>
+      <a class="btn" href="../faq.html">[常见问题]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">核心速览</span>
+          <h2 class="regime-part-title-dark">周末效应、美股 ETF 交易时段与比特币流动性时间规律</h2>
+        </div>
+        <p class="regime-part-sub">直白结论与 BTC Desktop v4 实时页面快捷入口。</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">比特币虽全年无休，但华尔街现货 ETF 与 CME 期货机构流动性会在周五美股收盘后休市直至美东周日晚间重启。周末订单簿明显变薄，少量急单即可制造看似汹涌的假突破，往往在机构复工后快速回吐均值。</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../?tab=news&amp;lang=zh">[前往 #2 查看实时宏观与时段状态 →]</a>
+          <a class="btn" href="./">[全部指南]</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. 全球主力资金接力时段（UTC vs SGT/北京时间）</h2>
+      <div style="overflow-x:auto;margin:10px 0;">
+        <table>
+          <thead><tr><th>UTC 时间</th><th>北京时间 / SGT (UTC+8)</th><th>流动性特征</th></tr></thead>
+          <tbody>
+            <tr><td><b>00:00 – 07:00 UTC</b></td><td>08:00 – 15:00</td><td>亚洲时段：常消化并震荡修正前一晚美盘波动，若无亚太重大消息偏温和。</td></tr>
+            <tr><td><b>07:00 – 13:00 UTC</b></td><td>15:00 – 21:00</td><td>欧洲/伦敦开盘：欧资交投放大，常见早盘关键高低点流动性测试。</td></tr>
+            <tr><td><b>13:00 – 21:00 UTC</b></td><td>21:00 – 05:00</td><td>美股与现货 ETF 正盘时段：成交量峰值、CPI/FOMC 数据密集释放期。</td></tr>
+            <tr><td><b>Fri 21:00 – Sun 22:00 UTC</b></td><td>周六 05:00 – 周一 06:00</td><td>周末薄膜期：CME 与 ETF 休市，假突破与周一开盘缺口回补概率明显偏高。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>2. 工作台内的时段自动风控标注</h2>
+      <p>工作台内的 Market Time (L) 档案会在 <b>#1 市场状态</b>、<b>#4 清算磁吸位</b> 与 <b>#8 合约信号</b> 自动提示周末缩减风险与当日预期波幅，避免把低深度脉冲误判成机构真共识。</p>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../?lang=zh">实时工作台</a> &middot; <a href="../guides/">指南中心</a> &middot; <a href="../about.html">关于我们</a> &middot; <a href="../faq.html">常见问题</a> &middot; <a href="../disclaimer.html">风险免责声明</a> &middot; <a href="../privacy.html">隐私政策</a></span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="BTC Desktop v4 업데이트 주기, R1–R5 국면 의미, 실측 vs 모델링 청산 차이, OKX 대체 수집, PWA 설치 및 AI 프롬프트 안내 12가지.">
+  <meta name="robots" content="index, follow">
+  <title>자주 묻는 질문 (FAQ) — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/faq.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/faq.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/faq.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/faq.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/faq.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/faq.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/faq.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/faq.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/faq.html">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/png" href="../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="자주 묻는 질문 (FAQ) — BTC Desktop v4">
+  <meta property="og:description" content="BTC Desktop v4 업데이트 주기, R1–R5 국면 의미, 실측 vs 모델링 청산 차이, OKX 대체 수집, PWA 설치 및 AI 프롬프트 안내 12가지.">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/faq.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "BTC Desktop v4 시장 데이터는 얼마나 자주 업데이트되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "백엔드 엔진은 GitHub Actions를 통해 매시 :07분 및 :37분(UTC 기준 30분 간격)마다 state.json과 SALAM_DATA_HUB.json을 갱신하며, 브라우저는 5~15초마다 실시간 현물 시세를 반영합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "시장 국면 R1부터 R5는 각각 무엇을 뜻하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "R1 추세 상승(Trend Bull), R2 박스권 혼조(Sideways Chop), R3 압축 수축(Compression Squeeze), R4 급락 디레버리징(Cascade), R5 분배·하락(Bear)이며 모두 4H·1D 마감 캔들로 계산됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "#8 선물 시그널 모델이 자주 FLAT(관망)을 유지하는 이유는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "노이즈 장세를 피하기 위해 엄격한 9단계 자격 체크리스트를 적용하기 때문입니다. 조건 중 하나라도 미달되면 자본 보호를 위해 의도적으로 FLAT을 유지합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "시간이 없을 때 가장 먼저 확인해야 할 페이지는 어디인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전체 요약을 한 번에 보려면 #9 최종 의사결정 데스크를, 3가지 기계적 전략 판독만 빠르게 보려면 #7 3대 전략 종합 판단 페이지를 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "실측(Measured) 청산 데이터와 모델(Modeled) 래더의 차이는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "실측 데이터는 거래소 API 및 CoinMarketCap Hyperliquid 실포지션 맵에서 가져오며, 모델 래더는 최근 스윙 피벗 대비 10x–100x 추정 구간을 산출한 값입니다. 두 수치는 엄격히 분리됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "시스템 로그에 OKX fallback 또는 Binance HTTP 451이 뜨는 이유는?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "클라우드 서버 위치에 따라 바이낸스 선물 API가 지역 차단(HTTP 451)을 반환할 수 있습니다. 이때 엔진은 임의 추정 없이 OKX/Kraken으로 자동 전환해 출처를 명시합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "프롬프트 + JSON 복사 버튼은 어떻게 활용하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "클릭 한 번으로 구조화된 감사 프롬프트와 최신 JSON(또는 #7 마크다운 패킷)이 클립보드에 복사되므로 ChatGPT, Gemini, Claude, Grok, DeepSeek, Kimi에 붙여넣기만 하면 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "모바일이나 PC 앱(PWA)처럼 설치할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. Web App Manifest 및 live 데이터 비캐시 Service Worker가 탑재되어 Chrome, Edge, Safari, Android에서 홈 화면 추가가 가능합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "왜 화면을 PART A, PART B, PART C로 나누나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PART A는 자동 규칙 핵심 요약, PART B는 AI 심층 질의용 복사, PART C는 전문가용 차트와 상세 테이블을 배치해 초보자도 부담 없이 사용할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "65분 데이터 신선도(Stale) 가드레일이란?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "updated_at_utc 타임스탬프가 65분을 초과하면 UI와 AI 패킷 모두 명확히 STALE 경고를 표시하여 오래된 수치에 의존하지 않도록 막아줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "개인 계정이나 지갑 정보를 수집하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 완전한 읽기 전용 웹 도구이며 로그인, API 키, 지갑 연결을 요구하지 않습니다. 계산기 입력값도 사용자 브라우저 내에만 보관됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "보너스 함정 B1(예언 vs 시장 구조)은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "현재 시장 국면, 청산 스윕, 구조적 무효화 기준을 무시한 채 단순 추세선만으로 '금요일까지 $X 간다'고 단정하는 소셜 미디어 함정을 분별하는 가이드입니다."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../?lang=ko" style="text-decoration:none;"><img class="ws-brand-icon" src="../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../?tab=srmap&amp;lang=ko" style="text-decoration:none;">#9 최종결정</a>
+        <a class="ws-ctrl-btn" href="../salam.html?lang=ko" style="text-decoration:none;">#7 3대전략</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../faq.html" data-lang="en" title="English (EN)"><img src="../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../zh/faq.html" data-lang="zh" title="中文 (ZH)"><img src="../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../id/faq.html" data-lang="id" title="Indonesia (ID)"><img src="../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn active" href="../ko/faq.html" data-lang="ko" title="한국어 (KO)" aria-current="page"><img src="../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../ja/faq.html" data-lang="ja" title="日本語 (JA)"><img src="../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../fr/faq.html" data-lang="fr" title="Français (FR)"><img src="../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../es/faq.html" data-lang="es" title="Español (ES)"><img src="../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>자주 묻는 질문 (FAQ)</h1>
+          <span class="badge">12개 Q&amp;A · AEO</span>
+        </div>
+        <div class="page-purpose">BTC Desktop v4의 작동 방식, 갱신 주기 및 데이터 무결성 원칙에 대한 명쾌한 답변입니다.</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../?lang=ko">[홈 허브]</a>
+      <a class="btn" href="guides/">[전체 가이드]</a>
+      <a class="btn" href="guides/spot-traps/">[17대 함정]</a>
+      <a class="btn" href="guides/glossary.html">[용어집]</a>
+      <a class="btn" href="guides/methodology.html">[방법론]</a>
+      <a class="btn" href="faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">BTC Desktop v4 시장 데이터는 얼마나 자주 업데이트되나요?</h2><p style="margin:0;font-size:12px;line-height:1.55;">백엔드 엔진은 GitHub Actions를 통해 매시 :07분 및 :37분(UTC 기준 30분 간격)마다 state.json과 SALAM_DATA_HUB.json을 갱신하며, 브라우저는 5~15초마다 실시간 현물 시세를 반영합니다.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">시장 국면 R1부터 R5는 각각 무엇을 뜻하나요?</h2><p style="margin:0;font-size:12px;line-height:1.55;">R1 추세 상승(Trend Bull), R2 박스권 혼조(Sideways Chop), R3 압축 수축(Compression Squeeze), R4 급락 디레버리징(Cascade), R5 분배·하락(Bear)이며 모두 4H·1D 마감 캔들로 계산됩니다.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">#8 선물 시그널 모델이 자주 FLAT(관망)을 유지하는 이유는 무엇인가요?</h2><p style="margin:0;font-size:12px;line-height:1.55;">노이즈 장세를 피하기 위해 엄격한 9단계 자격 체크리스트를 적용하기 때문입니다. 조건 중 하나라도 미달되면 자본 보호를 위해 의도적으로 FLAT을 유지합니다.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">시간이 없을 때 가장 먼저 확인해야 할 페이지는 어디인가요?</h2><p style="margin:0;font-size:12px;line-height:1.55;">전체 요약을 한 번에 보려면 #9 최종 의사결정 데스크를, 3가지 기계적 전략 판독만 빠르게 보려면 #7 3대 전략 종합 판단 페이지를 확인하세요.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">실측(Measured) 청산 데이터와 모델(Modeled) 래더의 차이는 무엇인가요?</h2><p style="margin:0;font-size:12px;line-height:1.55;">실측 데이터는 거래소 API 및 CoinMarketCap Hyperliquid 실포지션 맵에서 가져오며, 모델 래더는 최근 스윙 피벗 대비 10x–100x 추정 구간을 산출한 값입니다. 두 수치는 엄격히 분리됩니다.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">시스템 로그에 OKX fallback 또는 Binance HTTP 451이 뜨는 이유는?</h2><p style="margin:0;font-size:12px;line-height:1.55;">클라우드 서버 위치에 따라 바이낸스 선물 API가 지역 차단(HTTP 451)을 반환할 수 있습니다. 이때 엔진은 임의 추정 없이 OKX/Kraken으로 자동 전환해 출처를 명시합니다.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">프롬프트 + JSON 복사 버튼은 어떻게 활용하나요?</h2><p style="margin:0;font-size:12px;line-height:1.55;">클릭 한 번으로 구조화된 감사 프롬프트와 최신 JSON(또는 #7 마크다운 패킷)이 클립보드에 복사되므로 ChatGPT, Gemini, Claude, Grok, DeepSeek, Kimi에 붙여넣기만 하면 됩니다.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">모바일이나 PC 앱(PWA)처럼 설치할 수 있나요?</h2><p style="margin:0;font-size:12px;line-height:1.55;">네. Web App Manifest 및 live 데이터 비캐시 Service Worker가 탑재되어 Chrome, Edge, Safari, Android에서 홈 화면 추가가 가능합니다.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">왜 화면을 PART A, PART B, PART C로 나누나요?</h2><p style="margin:0;font-size:12px;line-height:1.55;">PART A는 자동 규칙 핵심 요약, PART B는 AI 심층 질의용 복사, PART C는 전문가용 차트와 상세 테이블을 배치해 초보자도 부담 없이 사용할 수 있습니다.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">65분 데이터 신선도(Stale) 가드레일이란?</h2><p style="margin:0;font-size:12px;line-height:1.55;">updated_at_utc 타임스탬프가 65분을 초과하면 UI와 AI 패킷 모두 명확히 STALE 경고를 표시하여 오래된 수치에 의존하지 않도록 막아줍니다.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">개인 계정이나 지갑 정보를 수집하나요?</h2><p style="margin:0;font-size:12px;line-height:1.55;">아니요. 완전한 읽기 전용 웹 도구이며 로그인, API 키, 지갑 연결을 요구하지 않습니다. 계산기 입력값도 사용자 브라우저 내에만 보관됩니다.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">보너스 함정 B1(예언 vs 시장 구조)은 무엇인가요?</h2><p style="margin:0;font-size:12px;line-height:1.55;">현재 시장 국면, 청산 스윕, 구조적 무효화 기준을 무시한 채 단순 추세선만으로 &#x27;금요일까지 $X 간다&#x27;고 단정하는 소셜 미디어 함정을 분별하는 가이드입니다.</p></div>
+
+    <div class="hub-footer">
+      <span><a href="../?lang=ko">실시간 워크스테이션</a> &middot; <a href="guides/">가이드</a> &middot; <a href="about.html">소개</a> &middot; <a href="faq.html">FAQ</a> &middot; <a href="disclaimer.html">위험 면책조항</a> &middot; <a href="privacy.html">개인정보 처리방침</a></span>
+    </div>
+  </div>
+</body>
+</html>

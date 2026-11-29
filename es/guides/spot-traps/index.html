@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="Guía práctica de las 17 trampas comunes en Bitcoin: perseguir velas de 1H, ilusiones de mechas, trampas alcistas, imanes sin barrer, error de funding, retraso ETF T+1 y datos macro.">
+  <meta name="robots" content="index, follow">
+  <title>Las 17 Trampas del Mercado Bitcoin (Guía 16+1) — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/spot-traps/">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-traps/">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/spot-traps/">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/spot-traps/">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/spot-traps/">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/spot-traps/">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/spot-traps/">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/spot-traps/">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-traps/">
+  <link rel="manifest" href="../../../manifest.json">
+  <link rel="icon" type="image/png" href="../../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Las 17 Trampas del Mercado Bitcoin (Guía 16+1) — BTC Desktop v4">
+  <meta property="og:description" content="Guía práctica de las 17 trampas comunes en Bitcoin: perseguir velas de 1H, ilusiones de mechas, trampas alcistas, imanes sin barrer, error de funding, retraso ETF T+1 y datos macro.">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/spot-traps/">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "17 Trampas del Mercado Bitcoin (16+1)",
+  "inLanguage": "es",
+  "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/spot-traps/",
+  "description": "Guía práctica de las 17 trampas comunes en Bitcoin: perseguir velas de 1H, ilusiones de mechas, trampas alcistas, imanes sin barrer, error de funding, retraso ETF T+1 y datos macro."
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../../?lang=es" style="text-decoration:none;"><img class="ws-brand-icon" src="../../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../../?tab=srmap&amp;lang=es" style="text-decoration:none;">#9 Decisión</a>
+        <a class="ws-ctrl-btn" href="../../../salam.html?lang=es" style="text-decoration:none;">#7 3 Estrategias</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../../guides/spot-traps/" data-lang="en" title="English (EN)"><img src="../../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../../../zh/guides/spot-traps/" data-lang="zh" title="中文 (ZH)"><img src="../../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../../id/guides/spot-traps/" data-lang="id" title="Indonesia (ID)"><img src="../../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../../../ko/guides/spot-traps/" data-lang="ko" title="한국어 (KO)"><img src="../../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../../../ja/guides/spot-traps/" data-lang="ja" title="日本語 (JA)"><img src="../../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../../../fr/guides/spot-traps/" data-lang="fr" title="Français (FR)"><img src="../../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn active" href="../../../es/guides/spot-traps/" data-lang="es" title="Español (ES)" aria-current="page"><img src="../../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>17 Trampas del Mercado Bitcoin (16+1)</h1>
+          <span class="badge">GUÍA PRÁCTICA · MÓDULO #5</span>
+        </div>
+        <div class="page-purpose">7 reglas clave, 4 pilares de riesgo y 17 fichas con error central y defensa principal conectadas al escáner #5.</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../../?lang=es">[Inicio Hub]</a>
+      <a class="btn" href="../../guides/">[Todas las Guías]</a>
+      <a class="btn" href="../../guides/spot-traps/">[17 Trampas]</a>
+      <a class="btn" href="../../guides/glossary.html">[Glosario]</a>
+      <a class="btn" href="../../guides/methodology.html">[Metodología]</a>
+      <a class="btn" href="../../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <h2 style="margin:0;">7 Reglas de Oro de Protección Spot</h2>
+        <a class="btn btn-primary" href="../../../?tab=traps&lang=es">[Comprobar Mercado en #5 Detector de Trampas →]</a>
+      </div>
+      <ol style="margin:0;padding-left:18px;font-size:12px;line-height:1.55;">
+      <li style="margin-bottom:6px;"><b>#1 Separar Tenencia Central de Efectivo Táctico:</b> Nunca vendas en pánico tu Bitcoin de largo plazo ante volatilidad intradía, ni gastes efectivo táctico en régimen 🔴 ROJO solo porque el precio parezca &#x27;barato&#x27;.</li>
+      <li style="margin-bottom:6px;"><b>#2 Cierres de Vela Antes que Mechas:</b> Las mechas intravela suelen ser barridos de stops o ruido; los cambios estructurales exigen cierres completos de 1H/4H/1D.</li>
+      <li style="margin-bottom:6px;"><b>#3 Disciplina Tras el Barrido (Post-Sweep):</b> Deja que se limpien primero las bolsas cercanas sin barrer y actúa solo tras recuperación confirmada al cierre.</li>
+      <li style="margin-bottom:6px;"><b>#4 Flujo Ejecutado Sobre Intención en el Libro:</b> Los mapas de liquidación son estimaciones y los muros L2 desaparecen en milisegundos; solo el volumen ejecutado demuestra demanda real.</li>
+      <li style="margin-bottom:6px;"><b>#5 Higiene en Derivados en Unidades BTC:</b> Verifica siempre el Interés Abierto en BTC (no en USD) y evalúa el funding solo en extremos reales fuera del +0,01%/8h.</li>
+      <li style="margin-bottom:6px;"><b>#6 Respetar Sesiones y Eventos Macro:</b> Aplica cautela a rupturas del fin de semana y quédate al margen los primeros 15 minutos tras IPC, PCE, FOMC o grandes vencimientos.</li>
+      <li style="margin-bottom:6px;"><b>#7 Tratar la Liquidez en Efectivo Como Posición Activa:</b> Perderse una subida vertical cuesta $0; atrapar tus USDT bajo el agua paraliza tu capital y daña tus tres decisiones siguientes.</li>
+      </ol>
+    </div>
+    <div class="hub-section-lbl">Pilar 1: Trampas de Gráficos y Temporalidades (1–4)</div>
+    <div class="guide-grid" style="margin-bottom:12px;">
+        <a class="guide-link-card" href="trap-01.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#01</span><span class="hub-title">Trampa #01: La Trampa Fractal</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">Por Qué Perseguir una Vela Verde de 1H Contra Resistencia 4H Cuesta Dinero</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>Error Central:</b> Perseguir una vela verde 1H justo frente a una resistencia superior de 4H.</div>
+        </a>
+        <a class="guide-link-card" href="trap-02.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#02</span><span class="hub-title">Trampa #02: La Ilusión a Mitad de Vela</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">Por Qué Mienten las Mechas y Solo Cuentan los Cierres</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>Error Central:</b> Entrar a mitad de vela al superar un nivel y quedar atrapado por una mecha de rechazo.</div>
+        </a>
+        <a class="guide-link-card" href="trap-03.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#03</span><span class="hub-title">Trampa #03: Bull Trap vs. Ruptura y Retest Real</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">Cómo Distinguir Demanda Spot Genuina de Liquidez de Salida</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>Error Central:</b> Comprar rupturas con poco volumen e impulso apalancado diseñadas para salida de grandes vendedores.</div>
+        </a>
+        <a class="guide-link-card" href="trap-04.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#04</span><span class="hub-title">Trampa #04: Bear Trap y Capitulación por Pánico</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">Por Qué Vender en Pánico Sobre Demanda 4H/1D Alimenta a las Ballenas</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>Error Central:</b> Vender en pánico en una vela roja violenta 1H justo sobre demanda 4H/1D antes del rebote.</div>
+        </a>
+    </div>
+    <div class="hub-section-lbl">Pilar 2: Trampas de Liquidez, Mapas y Libro de Órdenes (5–8)</div>
+    <div class="guide-grid" style="margin-bottom:12px;">
+        <a class="guide-link-card" href="trap-05.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#05</span><span class="hub-title">Trampa #05: El Imán Sin Barrer</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">Por Qué Adelantarse al Soporte Sobre un Cúmulo Brillante Termina Barrido</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>Error Central:</b> Comprar un soporte limpio justo encima de una bolsa de liquidaciones intacta.</div>
+        </a>
+        <a class="guide-link-card" href="trap-06.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#06</span><span class="hub-title">Trampa #06: La Banda Fantasma</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">Por Qué Viejos Cúmulos Short Arriba No Garantizan un Short Squeeze</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>Error Central:</b> Tratar viejos cúmulos de cortos lejanos como &#x27;combustible asegurado&#x27; de subida.</div>
+        </a>
+        <a class="guide-link-card" href="trap-07.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#07</span><span class="hub-title">Trampa #07: El Stop-Loss Demasiado Obvio</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">Cómo los Stops Ajustados en 1H Alimentan Cazas Rutinarias</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>Error Central:</b> Colocar stops ajustados justo bajo mínimos limpios de 1H donde se agolpa el minorista.</div>
+        </a>
+        <a class="guide-link-card" href="trap-08.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#08</span><span class="hub-title">Trampa #08: Spoofing y Muros Espejismo</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">Por Qué los Muros Gigantes del Libro Desaparecen al Tocarlos</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>Error Central:</b> Confiar en enormes muros L2 que se cancelan justo antes de ejecutarse.</div>
+        </a>
+    </div>
+    <div class="hub-section-lbl">Pilar 3: Trampas de Derivados e Ilusiones de Flujo (9–12)</div>
+    <div class="guide-grid" style="margin-bottom:12px;">
+        <a class="guide-link-card" href="trap-09.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#09</span><span class="hub-title">Trampa #09: Falso Desapalancamiento</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">Por Qué Caídas en OI de USD Ocultan Apalancamiento Vivo en BTC</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>Error Central:</b> Creer que el mercado se limpió solo porque bajó el OI en dólares mientras caía el precio.</div>
+        </a>
+        <a class="guide-link-card" href="trap-10.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#10</span><span class="hub-title">Trampa #10: Confundir el Funding Base +0,01%/8h</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">Por Qué +0,01%/8h Significa Neutralidad y No Sobrecalentamiento</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>Error Central:</b> Interpretar la tasa base estándar de +0,01%/8h como euforia alcista extrema.</div>
+        </a>
+        <a class="guide-link-card" href="trap-11.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#11</span><span class="hub-title">Trampa #11: El Rally Hueco</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">Detectar Rebotes por Cierre de Cortos Antes de que Se Agoten</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>Error Central:</b> Perseguir rebotes en V impulsados por cortos cerrando con flujos spot/ETF negativos.</div>
+        </a>
+        <a class="guide-link-card" href="trap-12.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#12</span><span class="hub-title">Trampa #12: Desarme de Basis-Trade y Retraso ETF T+1</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">Por Qué el &#x27;Arbitraje Inofensivo&#x27; También Vende Bitcoin Spot Real</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>Error Central:</b> Ignorar el rezago T+1 en reportes ETF o restar importancia a grandes reembolsos.</div>
+        </a>
+    </div>
+    <div class="hub-section-lbl">Pilar 4: Trampas de Sesiones, Calendario y Conducta (13–16)</div>
+    <div class="guide-grid" style="margin-bottom:12px;">
+        <a class="guide-link-card" href="trap-13.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#13</span><span class="hub-title">Trampa #13: Espejismo de Fin de Semana y Festivos</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">Por Qué las Rupturas con Libros Finos Suelen Borrarse el Lunes</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>Error Central:</b> Operar rupturas 1H cuando futuros CME y ETF de EE. UU. están cerrados.</div>
+        </a>
+        <a class="guide-link-card" href="trap-14.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#14</span><span class="hub-title">Trampa #14: Latigazos en Datos Macro</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">Por Qué Operar los Primeros 15 Minutos de IPC, FOMC o Vencimientos Quema Capital</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>Error Central:</b> Entrar en los primeros 15 minutos con spreads ampliados y velas erráticas.</div>
+        </a>
+        <a class="guide-link-card" href="trap-15.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#15</span><span class="hub-title">Trampa #15: La Trampa del &#x27;Precio Barato&#x27; y Parálisis</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">Por Qué Comprar Caídas a Ciegas en Régimen ROJO Atrapa tu Efectivo</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>Error Central:</b> Gastar liquidez táctica en régimen 🔴 ROJO solo por ver un descuento porcentual.</div>
+        </a>
+        <a class="guide-link-card" href="trap-16.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#16</span><span class="hub-title">Trampa #16: FOMO de Indicadores Retrasados</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">Por Qué Esperar Cinco Osciladores en Verde Te Hace Comprar el Techo</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>Error Central:</b> Esperar RSI, MACD y cruces de medias al alza cuando el precio ya chocó en resistencia 4H.</div>
+        </a>
+    </div>
+    <div class="hub-section-lbl">Ensayo Extra B1: Proyecciones Clásicas vs. Regímenes de Mercado</div>
+    <div class="guide-grid" style="margin-bottom:12px;">
+        <a class="guide-link-card" href="bonus-b1.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#B1</span><span class="hub-title">Extra B1: Por Qué Fallan las Proyecciones Clásicas en Bitcoin</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">Cambios de Régimen, Extrapolación Lineal y Pensamiento &#x27;Si-Entonces&#x27;</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>Error Central:</b> Tratar objetivos geométricos ($19k / $150k) como profecías garantizadas.</div>
+        </a>
+    </div>
+
+    <div class="hub-footer">
+      <span><a href="../../../?lang=es">Estación Live</a> &middot; <a href="../../guides/">Guías</a> &middot; <a href="../../about.html">Acerca de</a> &middot; <a href="../../faq.html">FAQ</a> &middot; <a href="../../disclaimer.html">Aviso de Riesgo</a> &middot; <a href="../../privacy.html">Privacidad</a></span>
+    </div>
+  </div>
+</body>
+</html>

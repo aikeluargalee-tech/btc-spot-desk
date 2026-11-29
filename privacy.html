@@ -1,96 +1,123 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="description" content="Privacy Policy and Data Disclosure for BTC Desktop v4." />
-  <meta name="robots" content="index, follow" />
-  <title>Privacy Policy — BTC Desktop v4</title>
-  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/privacy.html" />
-  <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
-  <link rel="stylesheet" href="style.css?v=9" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="Privacy policy for BTC Desktop v4: read-only telemetry monitor with zero accounts, no exchange API keys, and optional local storage.">
+  <meta name="robots" content="index, follow">
+  <title>Privacy Policy &amp; Data Disclosure — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/privacy.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/privacy.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/privacy.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/privacy.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/privacy.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/privacy.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/privacy.html">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Privacy Policy &amp; Data Disclosure — BTC Desktop v4">
+  <meta property="og:description" content="Privacy policy for BTC Desktop v4: read-only telemetry monitor with zero accounts, no exchange API keys, and optional local storage.">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/privacy.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Privacy Policy — BTC Desktop v4",
+  "inLanguage": "en",
+  "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/privacy.html"
+}
+  </script>
 </head>
 <body>
   <div class="wrap">
     <div class="ws-titlebar">
-      <span>&#9632; QUANT-WORKSTATION // PRIVACY &amp; STORE DISCLOSURE</span>
-      <span class="ws-sysmeta">BTC-PROTOCOL REV 4.0 &middot; ANDROID &amp; IOS</span>
+      <a class="ws-brand-btn" href="./" style="text-decoration:none;"><img class="ws-brand-icon" src="assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="?tab=srmap" style="text-decoration:none;">#9 Desk</a>
+        <a class="ws-ctrl-btn" href="salam.html" style="text-decoration:none;">#7 Strategies</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn active" href="privacy.html" data-lang="en" title="English (EN)" aria-current="page"><img src="assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="zh/privacy.html" data-lang="zh" title="中文 (ZH)"><img src="assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="id/privacy.html" data-lang="id" title="Indonesia (ID)"><img src="assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="ko/privacy.html" data-lang="ko" title="한국어 (KO)"><img src="assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="ja/privacy.html" data-lang="ja" title="日本語 (JA)"><img src="assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="fr/privacy.html" data-lang="fr" title="Français (FR)"><img src="assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="es/privacy.html" data-lang="es" title="Español (ES)"><img src="assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
     </div>
 
     <header class="topbar">
       <div class="brand">
-        <h1>PRIVACY POLICY &amp; DATA DISCLOSURE</h1>
-        <div class="sub">BTC Short-Term Futures Protocol v4.0 &middot; Last updated: 2026-11-14</div>
-      </div>
-      <div>
-        <a class="btn" href="./">[BACK TO TERMINAL]</a>
+        <div class="page-head-row">
+          <h1>Privacy Policy &amp; Data Disclosure</h1>
+          <span class="badge">PRIVACY</span>
+        </div>
+        <div class="page-purpose">Read-only market telemetry workstation: zero accounts, zero exchange API keys, zero custody.</div>
       </div>
     </header>
 
-    <section class="panel" style="margin-bottom: 10px;">
-      <h2>1. OVERVIEW &amp; SCOPE</h2>
-      <p>
-        This Privacy Policy applies to the <strong>BTC Short-Term Futures Protocol v4.0</strong> mobile application
-        (Android and iOS) and its companion web dashboard hosted at
-        <a href="https://aikeluargalee-tech.github.io/btc-futures-protocol/">https://aikeluargalee-tech.github.io/btc-futures-protocol/</a>.
-      </p>
-      <p>
-        This software is strictly a <strong>read-only market telemetry monitor, 4H regime viewer, position-sizing calculator,
-        and AI prompt formatter</strong>. It does not require user registration, does not connect to brokerage or exchange API keys,
-        and does not execute real-money trades or custody funds.
-      </p>
-    </section>
+    <div class="guide-nav">
+      <a class="btn" href="./">[Home Hub]</a>
+      <a class="btn" href="guides/">[All Guides]</a>
+      <a class="btn" href="guides/spot-traps/">[17 Market Traps]</a>
+      <a class="btn" href="guides/glossary.html">[Glossary]</a>
+      <a class="btn" href="guides/methodology.html">[Methodology]</a>
+      <a class="btn" href="faq.html">[FAQ]</a>
+    </div>
 
-    <section class="panel" style="margin-bottom: 10px;">
-      <h2>2. INFORMATION WE DO NOT COLLECT</h2>
+    <article class="card guide-article">
+      <h2>1. Overview &amp; Scope</h2>
+      <p>This Privacy Policy applies to the <strong>BTC Desktop v4</strong> web workstation hosted at <a href="https://aikeluargalee-tech.github.io/btc-spot-desk/">https://aikeluargalee-tech.github.io/btc-spot-desk/</a> and its companion mobile applications. This software is strictly a <strong>read-only market telemetry monitor, 4H regime viewer, position-sizing calculator, and AI prompt formatter</strong>. It requires zero registration, connects no brokerage or exchange API keys, and never executes real-money trades or custodies funds.</p>
+      <h2>2. Information We Do Not Collect</h2>
       <ul>
         <li>No account registration, name, email address, phone number, or KYC identity documents.</li>
         <li>No exchange API keys, wallet seed phrases, payment card details, or financial transaction histories.</li>
         <li>No precise GPS location, contacts, microphone, or camera access.</li>
       </ul>
-    </section>
-
-    <section class="panel" style="margin-bottom: 10px;">
-      <h2>3. TELEMETRY, NETWORK REQUESTS &amp; CLIPBOARD USAGE</h2>
+      <h2>3. Telemetry, Network Requests &amp; Clipboard Usage</h2>
       <ul>
-        <li><strong>Market Telemetry:</strong> The app fetches public, non-personalized BTC market snapshots (<code>data/state.json</code>) and public spot price tickers directly over HTTPS.</li>
-        <li><strong>Local Video Asset:</strong> The briefing clip (<code>vGUZF.mp4</code>) is bundled inside the application package and plays locally without tracking pixels.</li>
-        <li><strong>Clipboard Export:</strong> Tapping <em>[COPY AI ANALYSIS PROMPT + JSON]</em> or <em>[COPY RAW JSON ONLY]</em> writes formatted market telemetry solely to your device clipboard on demand. Nothing is transmitted externally unless you paste it into an AI assistant of your choice.</li>
+        <li><strong>Market Telemetry:</strong> The app fetches public, non-personalized BTC market snapshots (<code>data/state.json</code> and <code>data/SALAM_DATA_HUB.json</code>) and public spot tickers directly over HTTPS.</li>
+        <li><strong>Local Video Asset:</strong> The briefing clip (<code>vGUZF.mp4</code>) plays locally without tracking pixels.</li>
+        <li><strong>Clipboard Export:</strong> Tapping any Copy AI Prompt or Raw JSON button writes formatted market telemetry solely to your device clipboard on demand.</li>
       </ul>
-    </section>
+      <h2>4. Mobile App Advertising (Google AdMob)</h2>
+      <p>Standalone Android/iOS mobile builds may display Google AdMob advertisements according to your device consent settings. Review Google's advertising practices at <a href="https://policies.google.com/technologies/ads" rel="noopener noreferrer" target="_blank">https://policies.google.com/technologies/ads</a>.</p>
+      <h2>5. Educational Disclaimer &amp; Contact</h2>
+      <p>All outputs are informational only. Questions may be submitted via <a href="https://github.com/aikeluargalee-tech/btc-spot-desk/issues" rel="noopener noreferrer" target="_blank">GitHub Issues</a>.</p>
+    </article>
 
-    <section class="panel" style="margin-bottom: 10px;">
-      <h2>4. ADVERTISING &amp; GOOGLE ADMOB (MOBILE APP)</h2>
-      <p>
-        The Android and iOS mobile applications display Banner and Native Advanced advertisements powered by
-        <strong>Google AdMob</strong>. Depending on your region and device consent settings, Google AdMob may collect and process:
-      </p>
-      <ul>
-        <li>Mobile Advertising Identifiers (Android Advertising ID / <code>AD_ID</code>, or Apple IDFA if you grant permission via Apple's App Tracking Transparency prompt).</li>
-        <li>Device metadata, IP-derived approximate region, app diagnostics, ad impressions, and interaction events for ad delivery, frequency capping, and fraud prevention.</li>
-      </ul>
-      <p>
-        Review Google's advertising privacy practices at
-        <a href="https://policies.google.com/technologies/ads" rel="noopener noreferrer" target="_blank">https://policies.google.com/technologies/ads</a>.
-        You can reset or limit personalized advertising anytime in Android Settings (&ldquo;Ads&rdquo;) or iOS Settings (&ldquo;Privacy &amp; Security &rarr; Tracking&rdquo;).
-      </p>
-    </section>
-
-    <section class="panel" style="margin-bottom: 10px;">
-      <h2>5. EDUCATIONAL DISCLAIMER</h2>
-      <p>
-        All signals, regime scores, risk calculations, and paper-execution metrics are provided solely for informational
-        and educational purposes. Nothing displayed in the app constitutes investment advice or a solicitation to buy or sell any financial instrument.
-      </p>
-    </section>
-
-    <section class="panel">
-      <h2>6. CONTACT</h2>
-      <p>
-        Questions or privacy requests may be submitted through the project repository at
-        <a href="https://github.com/aikeluargalee-tech/btc-futures-protocol/issues" rel="noopener noreferrer" target="_blank">https://github.com/aikeluargalee-tech/btc-futures-protocol/issues</a>.
-      </p>
-    </section>
+    <div class="hub-footer">
+      <span><a href="./">Workstation</a> &middot; <a href="guides/">Guides</a> &middot; <a href="about.html">About</a> &middot; <a href="faq.html">FAQ</a> &middot; <a href="disclaimer.html">Risk Disclaimer</a> &middot; <a href="privacy.html">Privacy Policy</a></span>
+    </div>
   </div>
 </body>
 </html>

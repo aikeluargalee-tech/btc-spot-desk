@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="Jawaban 12 pertanyaan umum tentang BTC Desktop v4: jadwal pembaruan, arti Regime R1-R5, data terukur vs model, cadangan OKX, PWA &amp; prompt AI.">
+  <meta name="robots" content="index, follow">
+  <title>Pertanyaan Umum (FAQ) — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/faq.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/faq.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/faq.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/faq.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/faq.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/faq.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/faq.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/faq.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/faq.html">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/png" href="../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Pertanyaan Umum (FAQ) — BTC Desktop v4">
+  <meta property="og:description" content="Jawaban 12 pertanyaan umum tentang BTC Desktop v4: jadwal pembaruan, arti Regime R1-R5, data terukur vs model, cadangan OKX, PWA &amp; prompt AI.">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/id/faq.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "id",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Seberapa sering data pasar BTC Desktop v4 diperbarui?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mesin backend berjalan setiap 30 menit pada :07 dan :37 UTC melalui GitHub Actions untuk menyegarkan data/state.json dan data/SALAM_DATA_HUB.json. Browser juga memperbarui harga spot langsung BTC/USDT tiap 5–15 detik."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Apa arti Regime R1 sampai R5?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "R1 adalah Tren Bull, R2 adalah Chop Mendatar, R3 adalah Kompresi Squeeze, R4 adalah Kaskade / Deleveraging, dan R5 adalah Distribusi / Bear — semuanya dihitung mekanis dari penutupan lilin 4H dan 1D."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mengapa Halaman #8 (Sinyal Futures) sangat sering berada di posisi FLAT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Halaman #8 memberlakukan 9 syarat kualifikasi ketat agar terhindar dari pasar sideways berisiko tinggi. Bila skor regime 4H berada di zona netral atau konfirmasi kurang, ia sengaja tetap FLAT."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Halaman mana yang sebaiknya dicek terlebih dahulu saat waktu terbatas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Untuk ringkasan lengkap satu layar, mulai dari #9 Meja Keputusan Akhir. Jika menginginkan pembacaan aturan murni dari 3 strategi, buka #7 Putusan 3 Strategi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Apa perbedaan data likuidasi Terukur (Measured) dan Model (Modeled)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Data terukur berasal langsung dari API bursa dan peta Hyperliquid CoinMarketCap. Tangga model memperkirakan area 10x–100x secara matematis relatif terhadap pivot terbaru. Keduanya dipisah ketat dan tak pernah dijumlahkan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mengapa log sistem kadang menyebut fallback OKX atau Binance HTTP 451?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Runner cloud di wilayah tertentu mengalami pembatasan geografis (HTTP 451) dari Binance Futures. Alih-alih menebak angka kosong, mesin beralih ke OKX/Kraken dan mencatat sumber secara transparan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bagaimana cara kerja tombol Salin Prompt + JSON?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mengklik tombol Salin akan menyalin kerangka analisis beserta data JSON langsung (atau Markdown di #7) ke papan klip untuk diaudit di ChatGPT, Gemini, Claude, Grok, DeepSeek, atau Kimi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bisakah BTC Desktop v4 dipasang sebagai aplikasi desktop atau seluler (PWA)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ya. Situs ini memiliki Web App Manifest dan Service Worker yang menjaga data pasar langsung selalu segar tanpa cache lama."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mengapa tampilan memisahkan PART A, PART B, dan PART C?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PART A menampilkan kesimpulan aturan otomatis yang ringkas, PART B menyediakan tombol salin ke AI, dan PART C menyajikan grafik serta tabel teknis lengkap."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Apa itu batas pengaman data kedaluwarsa 65 menit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Jika stempel waktu updated_at_utc berumur lebih dari 65 menit, UI dan paket AI langsung menampilkan peringatan STALE agar pengguna tidak memakai data usang."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Apakah BTC Desktop v4 mengumpulkan data akun atau dompet pribadi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tidak. Situs ini 100% baca-saja tanpa login, kunci API, maupun koneksi dompet. Catatan kalkulator tersimpan murni di browser lokal Anda."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Apa itu Jebakan Bonus B1 (Ramalan vs Struktur)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bonus B1 mengajari cara mengenali target harga sensasional di media sosial yang mengabaikan regime aktif, klaster likuidasi, dan level pembatalan struktural."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../?lang=id" style="text-decoration:none;"><img class="ws-brand-icon" src="../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../?tab=srmap&amp;lang=id" style="text-decoration:none;">#9 Keputusan</a>
+        <a class="ws-ctrl-btn" href="../salam.html?lang=id" style="text-decoration:none;">#7 3 Strategi</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../faq.html" data-lang="en" title="English (EN)"><img src="../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../zh/faq.html" data-lang="zh" title="中文 (ZH)"><img src="../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn active" href="../id/faq.html" data-lang="id" title="Indonesia (ID)" aria-current="page"><img src="../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../ko/faq.html" data-lang="ko" title="한국어 (KO)"><img src="../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../ja/faq.html" data-lang="ja" title="日本語 (JA)"><img src="../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../fr/faq.html" data-lang="fr" title="Français (FR)"><img src="../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../es/faq.html" data-lang="es" title="Español (ES)"><img src="../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>Pertanyaan yang Sering Diajukan (FAQ)</h1>
+          <span class="badge">12 TANYA JAWAB</span>
+        </div>
+        <div class="page-purpose">Jawaban langsung dalam bahasa sederhana tentang cara kerja, jadwal pembaruan, dan perlindungan integritas data BTC Desktop v4.</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../?lang=id">[Beranda Hub]</a>
+      <a class="btn" href="guides/">[Semua Panduan]</a>
+      <a class="btn" href="guides/spot-traps/">[17 Jebakan Pasar]</a>
+      <a class="btn" href="guides/glossary.html">[Glosarium]</a>
+      <a class="btn" href="guides/methodology.html">[Metodologi]</a>
+      <a class="btn" href="faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">Seberapa sering data pasar BTC Desktop v4 diperbarui?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Mesin backend berjalan setiap 30 menit pada :07 dan :37 UTC melalui GitHub Actions untuk menyegarkan data/state.json dan data/SALAM_DATA_HUB.json. Browser juga memperbarui harga spot langsung BTC/USDT tiap 5–15 detik.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">Apa arti Regime R1 sampai R5?</h2><p style="margin:0;font-size:12px;line-height:1.55;">R1 adalah Tren Bull, R2 adalah Chop Mendatar, R3 adalah Kompresi Squeeze, R4 adalah Kaskade / Deleveraging, dan R5 adalah Distribusi / Bear — semuanya dihitung mekanis dari penutupan lilin 4H dan 1D.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">Mengapa Halaman #8 (Sinyal Futures) sangat sering berada di posisi FLAT?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Halaman #8 memberlakukan 9 syarat kualifikasi ketat agar terhindar dari pasar sideways berisiko tinggi. Bila skor regime 4H berada di zona netral atau konfirmasi kurang, ia sengaja tetap FLAT.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">Halaman mana yang sebaiknya dicek terlebih dahulu saat waktu terbatas?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Untuk ringkasan lengkap satu layar, mulai dari #9 Meja Keputusan Akhir. Jika menginginkan pembacaan aturan murni dari 3 strategi, buka #7 Putusan 3 Strategi.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">Apa perbedaan data likuidasi Terukur (Measured) dan Model (Modeled)?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Data terukur berasal langsung dari API bursa dan peta Hyperliquid CoinMarketCap. Tangga model memperkirakan area 10x–100x secara matematis relatif terhadap pivot terbaru. Keduanya dipisah ketat dan tak pernah dijumlahkan.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">Mengapa log sistem kadang menyebut fallback OKX atau Binance HTTP 451?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Runner cloud di wilayah tertentu mengalami pembatasan geografis (HTTP 451) dari Binance Futures. Alih-alih menebak angka kosong, mesin beralih ke OKX/Kraken dan mencatat sumber secara transparan.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">Bagaimana cara kerja tombol Salin Prompt + JSON?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Mengklik tombol Salin akan menyalin kerangka analisis beserta data JSON langsung (atau Markdown di #7) ke papan klip untuk diaudit di ChatGPT, Gemini, Claude, Grok, DeepSeek, atau Kimi.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">Bisakah BTC Desktop v4 dipasang sebagai aplikasi desktop atau seluler (PWA)?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Ya. Situs ini memiliki Web App Manifest dan Service Worker yang menjaga data pasar langsung selalu segar tanpa cache lama.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">Mengapa tampilan memisahkan PART A, PART B, dan PART C?</h2><p style="margin:0;font-size:12px;line-height:1.55;">PART A menampilkan kesimpulan aturan otomatis yang ringkas, PART B menyediakan tombol salin ke AI, dan PART C menyajikan grafik serta tabel teknis lengkap.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">Apa itu batas pengaman data kedaluwarsa 65 menit?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Jika stempel waktu updated_at_utc berumur lebih dari 65 menit, UI dan paket AI langsung menampilkan peringatan STALE agar pengguna tidak memakai data usang.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">Apakah BTC Desktop v4 mengumpulkan data akun atau dompet pribadi?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Tidak. Situs ini 100% baca-saja tanpa login, kunci API, maupun koneksi dompet. Catatan kalkulator tersimpan murni di browser lokal Anda.</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">Apa itu Jebakan Bonus B1 (Ramalan vs Struktur)?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Bonus B1 mengajari cara mengenali target harga sensasional di media sosial yang mengabaikan regime aktif, klaster likuidasi, dan level pembatalan struktural.</p></div>
+
+    <div class="hub-footer">
+      <span><a href="../?lang=id">Workstation Live</a> &middot; <a href="guides/">Panduan</a> &middot; <a href="about.html">Tentang</a> &middot; <a href="faq.html">FAQ</a> &middot; <a href="disclaimer.html">Penafian Risiko</a> &middot; <a href="privacy.html">Kebijakan Privasi</a></span>
+    </div>
+  </div>
+</body>
+</html>

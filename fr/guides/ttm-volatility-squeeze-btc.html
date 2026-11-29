@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="Détection des compressions de bandes de Bollinger dans les canaux de Keltner et libérations haussières sur clôtures journalières.">
+  <meta name="robots" content="index, follow">
+  <title>Expansion de Volatilité Bitcoin : Squeeze TTM 1J (Stratégie 3) — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/ttm-volatility-squeeze-btc.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/ttm-volatility-squeeze-btc.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/ttm-volatility-squeeze-btc.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/ttm-volatility-squeeze-btc.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/ttm-volatility-squeeze-btc.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/ttm-volatility-squeeze-btc.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/ttm-volatility-squeeze-btc.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/ttm-volatility-squeeze-btc.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/ttm-volatility-squeeze-btc.html">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" href="../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Expansion de Volatilité Bitcoin : Squeeze TTM 1J (Stratégie 3) — BTC Desktop v4">
+  <meta property="og:description" content="Détection des compressions de bandes de Bollinger dans les canaux de Keltner et libérations haussières sur clôtures journalières.">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/ttm-volatility-squeeze-btc.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Expansion de Volatilité Bitcoin : Squeeze TTM 1J (Stratégie 3)",
+      "description": "Détection des compressions de bandes de Bollinger dans les canaux de Keltner et libérations haussières sur clôtures journalières.",
+      "inLanguage": "fr",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/ttm-volatility-squeeze-btc.html",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "BTC Desktop v4"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Pourquoi exiger au moins 3 jours consécutifs de compression ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Une pause d'un jour est souvent du bruit ; ≥3 jours prouvent une vraie accumulation d'énergie."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi ne pas appliquer le filtre EMA 120J ici ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pour capter les rebonds initiaux rapides avant même que la moyenne lente 120J ne se retourne, en complément de la Stratégie 2."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../?lang=fr" style="text-decoration:none;"><img class="ws-brand-icon" src="../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../?tab=srmap&amp;lang=fr" style="text-decoration:none;">#9 Décision</a>
+        <a class="ws-ctrl-btn" href="../../salam.html?lang=fr" style="text-decoration:none;">#7 3 Stratégies</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../guides/ttm-volatility-squeeze-btc.html" data-lang="en" title="English (EN)"><img src="../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../../zh/guides/ttm-volatility-squeeze-btc.html" data-lang="zh" title="中文 (ZH)"><img src="../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../id/guides/ttm-volatility-squeeze-btc.html" data-lang="id" title="Indonesia (ID)"><img src="../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../../ko/guides/ttm-volatility-squeeze-btc.html" data-lang="ko" title="한국어 (KO)"><img src="../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../../ja/guides/ttm-volatility-squeeze-btc.html" data-lang="ja" title="日本語 (JA)"><img src="../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn active" href="../../fr/guides/ttm-volatility-squeeze-btc.html" data-lang="fr" title="Français (FR)" aria-current="page"><img src="../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../es/guides/ttm-volatility-squeeze-btc.html" data-lang="es" title="Español (ES)"><img src="../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>Expansion de Volatilité Bitcoin : Squeeze TTM 1J (Stratégie 3)</h1>
+          <span class="badge">GUIDE · STRATÉGIE 3</span>
+        </div>
+        <div class="page-purpose">Détection des compressions de bandes de Bollinger dans les canaux de Keltner et libérations haussières sur clôtures journalières.</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../?lang=fr">[Accueil Hub]</a>
+      <a class="btn" href="../guides/">[Tous les Guides]</a>
+      <a class="btn" href="../guides/spot-traps/">[17 Pièges]</a>
+      <a class="btn" href="../guides/glossary.html">[Glossaire]</a>
+      <a class="btn" href="../guides/methodology.html">[Méthodologie]</a>
+      <a class="btn" href="../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">SYNTHÈSE</span>
+          <h2 class="regime-part-title-dark">Expansion de Volatilité Bitcoin : Squeeze TTM 1J (Stratégie 3)</h2>
+        </div>
+        <p class="regime-part-sub">Réponse directe et lien rapide vers les données en direct BTC Desktop v4.</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">La Stratégie 3 détecte lorsque les bandes de Bollinger journalières se resserrent dans Keltner pendant ≥3 jours. Lors d&#x27;une libération avec momentum OLS positif montant et clôture au-dessus de KC Mid, elle signale l&#x27;expansion — avec sortie sous SMA(21).</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../salam.html?lang=fr">[Voir Compression Stratégie 3 sur #7 →]</a>
+          <a class="btn" href="./">[Tous les Guides]</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. Mesure de Compression</h2>
+      <p>Le ratio <b>BB(20, 2.0) / KC(20, 1.5)</b> indique objectivement quand le marché est comprimé (&lt; 1,0x) versus déjà étendu.</p>
+      <h2>2. Les 5 Validations</h2>
+      <ul>
+        <li><b>Libération Squeeze 3J :</b> ≥3 barres comprimées suivies d'ouverture.</li>
+        <li><b>Momentum Positif et Haussier :</b> Régression OLS positive en hausse.</li>
+        <li><b>Clôture au-dessus de KC Mid :</b> Victoire acheteuse sur la médiane.</li>
+        <li><b>Discipline de Sortie :</b> Sortie sous SMA(21) ou bascule négative, avec stop repère 2,0x ATR 1J.</li>
+      </ul>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../?lang=fr">Poste Live</a> &middot; <a href="../guides/">Guides</a> &middot; <a href="../about.html">À propos</a> &middot; <a href="../faq.html">FAQ</a> &middot; <a href="../disclaimer.html">Avertissement</a> &middot; <a href="../privacy.html">Confidentialité</a></span>
+    </div>
+  </div>
+</body>
+</html>

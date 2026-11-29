@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="Pourquoi l&#x27;Open Interest en USD trompe lors des hausses et comment distinguer l&#x27;accumulation spot réelle du simple rachat de shorts.">
+  <meta name="robots" content="index, follow">
+  <title>Lire CVD Spot vs Perpétuels &amp; Open Interest en Unités BTC — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-vs-perp-cvd-open-interest.html">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" href="../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Lire CVD Spot vs Perpétuels &amp; Open Interest en Unités BTC — BTC Desktop v4">
+  <meta property="og:description" content="Pourquoi l&#x27;Open Interest en USD trompe lors des hausses et comment distinguer l&#x27;accumulation spot réelle du simple rachat de shorts.">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/spot-vs-perp-cvd-open-interest.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Lire CVD Spot vs Perpétuels & Open Interest en Unités BTC",
+      "description": "Pourquoi l'Open Interest en USD trompe lors des hausses et comment distinguer l'accumulation spot réelle du simple rachat de shorts.",
+      "inLanguage": "fr",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/spot-vs-perp-cvd-open-interest.html",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "BTC Desktop v4"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Pourquoi compter l'Open Interest en BTC plutôt qu'en USD ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Si le BTC monte de 5 %, la valeur USD de l'OI augmente de 5 % sans aucun nouveau contrat ; les unités BTC révèlent la vraie exposition."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Que signifie un ratio Perp/Spot supérieur à 3x ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le prix est piloté par les dérivés à levier, accroissant le risque de retournement rapide."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../?lang=fr" style="text-decoration:none;"><img class="ws-brand-icon" src="../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../?tab=srmap&amp;lang=fr" style="text-decoration:none;">#9 Décision</a>
+        <a class="ws-ctrl-btn" href="../../salam.html?lang=fr" style="text-decoration:none;">#7 3 Stratégies</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../guides/spot-vs-perp-cvd-open-interest.html" data-lang="en" title="English (EN)"><img src="../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../../zh/guides/spot-vs-perp-cvd-open-interest.html" data-lang="zh" title="中文 (ZH)"><img src="../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../id/guides/spot-vs-perp-cvd-open-interest.html" data-lang="id" title="Indonesia (ID)"><img src="../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../../ko/guides/spot-vs-perp-cvd-open-interest.html" data-lang="ko" title="한국어 (KO)"><img src="../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../../ja/guides/spot-vs-perp-cvd-open-interest.html" data-lang="ja" title="日本語 (JA)"><img src="../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn active" href="../../fr/guides/spot-vs-perp-cvd-open-interest.html" data-lang="fr" title="Français (FR)" aria-current="page"><img src="../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../es/guides/spot-vs-perp-cvd-open-interest.html" data-lang="es" title="Español (ES)"><img src="../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>Lire CVD Spot vs Perpétuels &amp; Open Interest en Unités BTC</h1>
+          <span class="badge">GUIDE · FLUX D&#x27;ORDRES</span>
+        </div>
+        <div class="page-purpose">Pourquoi l&#x27;Open Interest en USD trompe lors des hausses et comment distinguer l&#x27;accumulation spot réelle du simple rachat de shorts.</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../?lang=fr">[Accueil Hub]</a>
+      <a class="btn" href="../guides/">[Tous les Guides]</a>
+      <a class="btn" href="../guides/spot-traps/">[17 Pièges]</a>
+      <a class="btn" href="../guides/glossary.html">[Glossaire]</a>
+      <a class="btn" href="../guides/methodology.html">[Méthodologie]</a>
+      <a class="btn" href="../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">SYNTHÈSE</span>
+          <h2 class="regime-part-title-dark">Lire CVD Spot vs Perpétuels &amp; Open Interest en Unités BTC</h2>
+        </div>
+        <p class="regime-part-sub">Réponse directe et lien rapide vers les données en direct BTC Desktop v4.</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">Le CVD Spot suit les achats/ventes réels tandis que le CVD Perp reflète l&#x27;effet de levier. Un rebond brutal porté par le Perp CVD alors que le Spot CVD stagne et que l&#x27;OI en BTC recule signale surtout une couverture de shorts fragile.</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../salam.html?lang=fr">[Vérifier Flux en Direct sur #7 →]</a>
+          <a class="btn" href="./">[Tous les Guides]</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. Accumulation Réelle vs Short Squeeze</h2>
+      <div style="overflow-x:auto;margin:10px 0;">
+        <table>
+          <thead><tr><th>Prix</th><th>CVD Spot</th><th>OI en BTC</th><th>Diagnostic Probable</th></tr></thead>
+          <tbody>
+            <tr><td>Hausse</td><td>Hausse</td><td>Stable / Hausse modérée</td><td>Accumulation saine soutenue par le spot.</td></tr>
+            <tr><td>Hausse rapide</td><td>Plat / Négatif</td><td>Baisse</td><td>Rebond de couverture de shorts sans vrais acheteurs.</td></tr>
+            <tr><td>Plat / Bloqué</td><td>Négatif</td><td>Hausse</td><td>Distribution face à des acheteurs à levier tardifs.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>2. Transparence des Bourses</h2>
+      <p>En cas de blocage HTTP 451, la source de secours OKX (`rubik`) est affichée explicitement sans jamais masquer l'origine.</p>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../?lang=fr">Poste Live</a> &middot; <a href="../guides/">Guides</a> &middot; <a href="../about.html">À propos</a> &middot; <a href="../faq.html">FAQ</a> &middot; <a href="../disclaimer.html">Avertissement</a> &middot; <a href="../privacy.html">Confidentialité</a></span>
+    </div>
+  </div>
+</body>
+</html>

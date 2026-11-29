@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="完整拆解 17 个比特币常见现货与衍生品市场陷阱：1H 追高、影线诱捕、假突破、未扫强平磁吸位、资金费率误判、T+1 ETF 滞后与宏观插针。">
+  <meta name="robots" content="index, follow">
+  <title>17 大比特币市场陷阱实战手册 (16+1) — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/spot-traps/">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-traps/">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/spot-traps/">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/spot-traps/">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/spot-traps/">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/spot-traps/">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/spot-traps/">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/spot-traps/">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-traps/">
+  <link rel="manifest" href="../../../manifest.json">
+  <link rel="icon" type="image/png" href="../../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="17 大比特币市场陷阱实战手册 (16+1) — BTC Desktop v4">
+  <meta property="og:description" content="完整拆解 17 个比特币常见现货与衍生品市场陷阱：1H 追高、影线诱捕、假突破、未扫强平磁吸位、资金费率误判、T+1 ETF 滞后与宏观插针。">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/spot-traps/">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "17 大比特币市场陷阱 (16+1)",
+  "inLanguage": "zh",
+  "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/spot-traps/",
+  "description": "完整拆解 17 个比特币常见现货与衍生品市场陷阱：1H 追高、影线诱捕、假突破、未扫强平磁吸位、资金费率误判、T+1 ETF 滞后与宏观插针。"
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../../?lang=zh" style="text-decoration:none;"><img class="ws-brand-icon" src="../../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../../?tab=srmap&amp;lang=zh" style="text-decoration:none;">#9 决策台</a>
+        <a class="ws-ctrl-btn" href="../../../salam.html?lang=zh" style="text-decoration:none;">#7 三策略</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../../guides/spot-traps/" data-lang="en" title="English (EN)"><img src="../../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn active" href="../../../zh/guides/spot-traps/" data-lang="zh" title="中文 (ZH)" aria-current="page"><img src="../../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../../id/guides/spot-traps/" data-lang="id" title="Indonesia (ID)"><img src="../../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../../../ko/guides/spot-traps/" data-lang="ko" title="한국어 (KO)"><img src="../../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../../../ja/guides/spot-traps/" data-lang="ja" title="日本語 (JA)"><img src="../../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../../../fr/guides/spot-traps/" data-lang="fr" title="Français (FR)"><img src="../../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../../es/guides/spot-traps/" data-lang="es" title="Español (ES)"><img src="../../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>17 大比特币市场陷阱 (16+1)</h1>
+          <span class="badge">实战防坑手册 · 模块 #5</span>
+        </div>
+        <div class="page-purpose">7 大交易铁律、4 大分类体系与 17 篇实战陷阱攻略——附带核心误区、防御法则及 #5 在线排查入口。</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../../?lang=zh">[返回主页]</a>
+      <a class="btn" href="../../guides/">[全部指南]</a>
+      <a class="btn" href="../../guides/spot-traps/">[17大陷阱]</a>
+      <a class="btn" href="../../guides/glossary.html">[术语表]</a>
+      <a class="btn" href="../../guides/methodology.html">[方法论]</a>
+      <a class="btn" href="../../faq.html">[常见问题]</a>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <h2 style="margin:0;">7 大交易核心铁律 (Spot Trading Guardrails)</h2>
+        <a class="btn btn-primary" href="../../../?tab=traps&lang=zh">[前往 #5 在线陷阱检查器 →]</a>
+      </div>
+      <ol style="margin:0;padding-left:18px;font-size:12px;line-height:1.55;">
+      <li style="margin-bottom:6px;"><b>#1 核心持仓与战术现金严格分离:</b> 绝不在盘中急跌波动中恐慌抛售长线核心比特币，也绝不在 🔴 红灯宏观下跌态只因‘价格便宜’就急忙打光战术现金。</li>
+      <li style="margin-bottom:6px;"><b>#2 收盘确认永远优于盘中插针:</b> 盘中刺破关键位多为噪音或扫流动性动作；真正的结构转换必须等待完整的 1H/4H/1D 实体收盘。</li>
+      <li style="margin-bottom:6px;"><b>#3 先让附近未扫强平池清理再行动:</b> 等待近端尚未被测试的清算池先完成扫损释放，再依托收盘收回支撑或回踩确认出手。</li>
+      <li style="margin-bottom:6px;"><b>#4 真金白银成交量远胜表面挂单意图:</b> 清算热力图属模型推算，盘口大挂单墙可在毫秒间撤单——只有真实成交量与结算资金流能证明需求。</li>
+      <li style="margin-bottom:6px;"><b>#5 衍生品数据必须使用 BTC 本位校准:</b> 未平仓合约 (OI) 务必看 BTC 枚数而非美元名义值；资金费率仅在显著偏离 +0.01%/8h 基准的极端尾部才有意义。</li>
+      <li style="margin-bottom:6px;"><b>#6 尊重交易时段深度与重磅数据窗口:</b> 周末/节假日薄盘口突破必须打折，并在 CPI、PCE、FOMC 与大额期权到期前 15 分钟彻底空仓回避双向插针。</li>
+      <li style="margin-bottom:6px;"><b>#7 将手中备用现金视作主动防御仓位:</b> 踏空单边急拉成本为 $0；把战术 USDT 套死在亏损山腰会引发资金瘫痪并摧毁接下来连续三笔判断。</li>
+      </ol>
+    </div>
+    <div class="hub-section-lbl">第一支柱：图表与周期陷阱 (1–4)</div>
+    <div class="guide-grid" style="margin-bottom:12px;">
+        <a class="guide-link-card" href="trap-01.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#01</span><span class="hub-title">陷阱 #01：分形视角陷阱</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">为什么紧贴 4H 阻力墙下方追涨 1H 大阳线总会亏钱</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>核心误区：</b> 在头顶紧挨 4H 阻力位下方追高 1H 放量阳线。</div>
+        </a>
+        <a class="guide-link-card" href="trap-02.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#02</span><span class="hub-title">陷阱 #02：盘中未收盘错觉</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">为什么长影线常常说谎、唯有完整收盘才算数</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>核心误区：</b> 仅见盘中短暂刺破边界就提前进场，结果被长上/下影线反杀套牢。</div>
+        </a>
+        <a class="guide-link-card" href="trap-03.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#03</span><span class="hub-title">陷阱 #03：多头陷阱 vs 真突破回踩</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">如何区分真实买盘突破与大资金借机派发离场</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>核心误区：</b> 追入无量或高杠杆推动的假突破，恰好充当机构抛售的对手盘。</div>
+        </a>
+        <a class="guide-link-card" href="trap-04.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#04</span><span class="hub-title">陷阱 #04：空头陷阱与恐慌割肉潮</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">为什么在 4H/1D 需求区恐慌卖出恰恰把低价筹码送给大资金</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>核心误区：</b> 面对砸进 4H/1D 强需求区的凶狠 1H 大阴线恐慌割肉，恰好卖在弹起前夜。</div>
+        </a>
+    </div>
+    <div class="hub-section-lbl">第二支柱：流动性、热力图与盘口陷阱 (5–8)</div>
+    <div class="guide-grid" style="margin-bottom:12px;">
+        <a class="guide-link-card" href="trap-05.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#05</span><span class="hub-title">陷阱 #05：未扫清算磁吸陷阱</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">为什么抢跑蹲守在亮眼强平簇上方的支撑总会被扫</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>核心误区：</b> 无视下方紧贴着的未扫强平密集区而在表面支撑位提前接飞刀。</div>
+        </a>
+        <a class="guide-link-card" href="trap-06.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#06</span><span class="hub-title">陷阱 #06：幽灵远端磁吸簇陷阱</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">为什么数周前的老旧上方空单簇并不保证一定会轧空</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>核心误区：</b> 把清算图上距离遥远且过时的上方空头密集带当成‘必涨燃料’。</div>
+        </a>
+        <a class="guide-link-card" href="trap-07.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#07</span><span class="hub-title">陷阱 #07：显眼止损聚集陷阱</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">为什么紧贴 1H 小低点放紧止损会变成市场常年猎杀燃料</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>核心误区：</b> 把现货止损或 OCO 单卡在散户扎堆的 1H 显眼低点正下方。</div>
+        </a>
+        <a class="guide-link-card" href="trap-08.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#08</span><span class="hub-title">陷阱 #08：盘口虚假墙与诱导单陷阱</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">为什么盘口巨额托单/压单在价格一碰触时就瞬间蒸发</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>核心误区：</b> 盲信盘口实时挂出的巨额买墙或卖墙，陷入大户挂撤单心理诱导。</div>
+        </a>
+    </div>
+    <div class="hub-section-lbl">第三支柱：衍生品与资金流错觉陷阱 (9–12)</div>
+    <div class="guide-grid" style="margin-bottom:12px;">
+        <a class="guide-link-card" href="trap-09.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#09</span><span class="hub-title">陷阱 #09：伪去杠杆错觉陷阱</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">为什么美元计价 OI 下降会掩盖依然居高不下的 BTC 本位杠杆</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>核心误区：</b> 只看美元计价未平仓量暴跌就以为杠杆已清空，忽略币本位杠杆未降反升。</div>
+        </a>
+        <a class="guide-link-card" href="trap-10.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#10</span><span class="hub-title">陷阱 #10：资金费率基准误读陷阱</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">为什么 +0.01%/8h 只代表中性正常而非多头过热</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>核心误区：</b> 把各大交易所永续默认的 +0.01%/8h 固定基准误认为多头拥挤信号。</div>
+        </a>
+        <a class="guide-link-card" href="trap-11.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#11</span><span class="hub-title">陷阱 #11：空心反弹陷阱</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">如何在熄火前识破纯靠空头回补拉起的伪反弹</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>核心误区：</b> 在现货 ETF 仍连续净流出时追买V型猛弹（本质仅为空头平仓回补）。</div>
+        </a>
+        <a class="guide-link-card" href="trap-12.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#12</span><span class="hub-title">陷阱 #12：基差套利平仓与 ETF T+1 滞后陷阱</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">为什么‘无害套利平仓’一样会在现货市场砸出真实卖压</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>核心误区：</b> 忽视美国 ETF 资金流 T+1 披露滞后，或轻信巨额赎回‘只是套利不影响行情’。</div>
+        </a>
+    </div>
+    <div class="hub-section-lbl">第四支柱：交易时段、日历与行为陷阱 (13–16)</div>
+    <div class="guide-grid" style="margin-bottom:12px;">
+        <a class="guide-link-card" href="trap-13.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#13</span><span class="hub-title">陷阱 #13：周末与节假日海市蜃楼陷阱</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">为什么薄膜流动性时段走出的漂亮突破常在周一被打回原形</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>核心误区：</b> 在 CME 与美国 ETF 休市的周末低深度时段追逐 1H 突破信号。</div>
+        </a>
+        <a class="guide-link-card" href="trap-14.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#14</span><span class="hub-title">陷阱 #14：宏观重磅数据双边扫损陷阱</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">为什么在 CPI、PCE、FOMC 或大额期权交割前 15 分钟交易最烧钱</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>核心误区：</b> 在重大宏观数据公布后的前 15 分钟点差剧烈扩大时冲动进场。</div>
+        </a>
+        <a class="guide-link-card" href="trap-15.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#15</span><span class="hub-title">陷阱 #15：‘看起来很便宜’导致的资金瘫痪陷阱</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">为什么在红灯下跌态盲目分批接飞刀会把现金锁死在半山腰</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>核心误区：</b> 只因价格回撤了 15% 就无视趋势逆风提前耗尽全部战术 USDT。</div>
+        </a>
+        <a class="guide-link-card" href="trap-16.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#16</span><span class="hub-title">陷阱 #16：滞后指标共振 FOMO 陷阱</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">为什么等 RSI/MACD/均线五个指标全绿才出手恰恰买在阶段顶部</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>核心误区：</b> 等五六个滞后震荡指标全部转强时，价格往往早已拉升撞上 4H 阻力。</div>
+        </a>
+    </div>
+    <div class="hub-section-lbl">附加专题：经典形态预期 vs 市场状态思维 (B1)</div>
+    <div class="guide-grid" style="margin-bottom:12px;">
+        <a class="guide-link-card" href="bonus-b1.html">
+          <div class="hub-card-top"><div class="hub-card-left"><span class="hub-num">#B1</span><span class="hub-title">附加专题 B1：传统画线预测为什么在比特币经常失灵</span></div></div>
+          <div class="hub-desc" style="margin-top:4px;">市场状态切换、线性外推谬误与‘如果-那么’条件应对思维</div>
+          <div style="margin-top:6px;font-size:11px;color:#475569;"><b>核心误区：</b> 把传统三角形或斜线推算（例如‘周五跌到 $19K’）当成必然预言。</div>
+        </a>
+    </div>
+
+    <div class="hub-footer">
+      <span><a href="../../../?lang=zh">实时工作台</a> &middot; <a href="../../guides/">指南中心</a> &middot; <a href="../../about.html">关于我们</a> &middot; <a href="../../faq.html">常见问题</a> &middot; <a href="../../disclaimer.html">风险免责声明</a> &middot; <a href="../../privacy.html">隐私政策</a></span>
+    </div>
+  </div>
+</body>
+</html>

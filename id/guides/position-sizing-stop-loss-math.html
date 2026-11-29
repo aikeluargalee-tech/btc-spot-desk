@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="Cara menghitung ukuran posisi dari anggaran risiko dan jarak stop-loss (serta rasio Reward-to-Risk) memakai aritmatika dasar atau kalkulator #A1.">
+  <meta name="robots" content="index, follow">
+  <title>Matematika Ukuran Posisi &amp; Stop-Loss Secara Sederhana — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/position-sizing-stop-loss-math.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/position-sizing-stop-loss-math.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/position-sizing-stop-loss-math.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/position-sizing-stop-loss-math.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/position-sizing-stop-loss-math.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/position-sizing-stop-loss-math.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/position-sizing-stop-loss-math.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/position-sizing-stop-loss-math.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/position-sizing-stop-loss-math.html">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" href="../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Matematika Ukuran Posisi &amp; Stop-Loss Secara Sederhana — BTC Desktop v4">
+  <meta property="og:description" content="Cara menghitung ukuran posisi dari anggaran risiko dan jarak stop-loss (serta rasio Reward-to-Risk) memakai aritmatika dasar atau kalkulator #A1.">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/position-sizing-stop-loss-math.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Matematika Ukuran Posisi & Stop-Loss Secara Sederhana",
+      "description": "Cara menghitung ukuran posisi dari anggaran risiko dan jarak stop-loss (serta rasio Reward-to-Risk) memakai aritmatika dasar atau kalkulator #A1.",
+      "inLanguage": "id",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/position-sizing-stop-loss-math.html",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "BTC Desktop v4"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Apa arti rasio Reward-to-Risk (R:R)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jika potensi untung ke Target 1 adalah $300 dan potensi rugi ke Stop-Loss adalah $100, rasio R:R-nya 3,0 : 1. Menghindari setup di bawah 1,6 : 1 menjaga ekspektansi jangka panjang tetap sehat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apa yang dilakukan bila jarak stop struktural lebih lebar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jangan pernah mempersempit stop-loss sembarangan ke posisi rawan sapuan! Kecilkan ukuran posisi secara proporsional agar total dolar risiko tetap sama persis."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../?lang=id" style="text-decoration:none;"><img class="ws-brand-icon" src="../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../?tab=srmap&amp;lang=id" style="text-decoration:none;">#9 Keputusan</a>
+        <a class="ws-ctrl-btn" href="../../salam.html?lang=id" style="text-decoration:none;">#7 3 Strategi</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../guides/position-sizing-stop-loss-math.html" data-lang="en" title="English (EN)"><img src="../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../../zh/guides/position-sizing-stop-loss-math.html" data-lang="zh" title="中文 (ZH)"><img src="../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn active" href="../../id/guides/position-sizing-stop-loss-math.html" data-lang="id" title="Indonesia (ID)" aria-current="page"><img src="../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../../ko/guides/position-sizing-stop-loss-math.html" data-lang="ko" title="한국어 (KO)"><img src="../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../../ja/guides/position-sizing-stop-loss-math.html" data-lang="ja" title="日本語 (JA)"><img src="../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../../fr/guides/position-sizing-stop-loss-math.html" data-lang="fr" title="Français (FR)"><img src="../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../es/guides/position-sizing-stop-loss-math.html" data-lang="es" title="Español (ES)"><img src="../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>Matematika Ukuran Posisi &amp; Stop-Loss Secara Sederhana</h1>
+          <span class="badge">PEMULA · RISIKO #A1</span>
+        </div>
+        <div class="page-purpose">Cara menghitung ukuran posisi dari anggaran risiko dan jarak stop-loss (serta rasio Reward-to-Risk) memakai aritmatika dasar atau kalkulator #A1.</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../?lang=id">[Beranda Hub]</a>
+      <a class="btn" href="../guides/">[Semua Panduan]</a>
+      <a class="btn" href="../guides/spot-traps/">[17 Jebakan Pasar]</a>
+      <a class="btn" href="../guides/glossary.html">[Glosarium]</a>
+      <a class="btn" href="../guides/methodology.html">[Metodologi]</a>
+      <a class="btn" href="../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">RINGKASAN CEPAT</span>
+          <h2 class="regime-part-title-dark">Matematika Ukuran Posisi &amp; Stop-Loss Secara Sederhana</h2>
+        </div>
+        <p class="regime-part-sub">Jawaban langsung &amp; tautan cepat ke data live BTC Desktop v4.</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">Trader cerdas menentukan batas rugi dolar maksimum terlebih dulu, mengukur jarak antara entri dan stop-loss kedua, lalu menghitung ukuran posisi terakhir: Ukuran = Anggaran Risiko / (Entri - Stop). Menentukan ukuran berdasarkan emosi mengubah volatilitas biasa menjadi kerugian besar.</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../?tab=ledger&amp;lang=id">[Coba Kalkulator Risiko #A1 Interaktif →]</a>
+          <a class="btn" href="./">[Semua Panduan]</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. Rumus 3 Langkah Ukuran Posisi</h2>
+      <ol>
+        <li><b>Tetapkan Rugi Maksimal Dulu:</b> Misal modal $10.000 dengan batas risiko 0,50% = <b>$50</b>.</li>
+        <li><b>Ukur Jarak Stop:</b> Entri $60.000 − Stop $58.800 = <b>$1.200 (2,0%)</b>.</li>
+        <li><b>Hitung Ukuran BTC:</b> <code>$50 / $1.200 = 0,0416 BTC</code> (~$2.500 nilai posisi).</li>
+      </ol>
+      <h2>2. Contoh Perbandingan Stop Ketat vs Lebar</h2>
+      <div style="overflow-x:auto;margin:10px 0;">
+        <table>
+          <thead><tr><th>Setup</th><th>Modal</th><th>Batas Risiko</th><th>Jarak Stop</th><th>Ukuran BTC Tepat</th></tr></thead>
+          <tbody>
+            <tr><td>Retest Support Ketat</td><td>$10.000</td><td>$50 (0,5%)</td><td>$500 (0,83%)</td><td>0,1000 BTC ($6.000)</td></tr>
+            <tr><td>Invalidasi Swing 4H Lebar</td><td>$10.000</td><td>$50 (0,5%)</td><td>$1.500 (2,50%)</td><td>0,0333 BTC ($2.000)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Gunakan <b>Kalkulator Risiko #A1</b> di workstation untuk menyimulasikan angka apa saja sebelum bertindak.</p>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../?lang=id">Workstation Live</a> &middot; <a href="../guides/">Panduan</a> &middot; <a href="../about.html">Tentang</a> &middot; <a href="../faq.html">FAQ</a> &middot; <a href="../disclaimer.html">Penafian Risiko</a> &middot; <a href="../privacy.html">Kebijakan Privasi</a></span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="レバレッジ清算の密集帯が価格を引き寄せる仕組み、Hyperliquid 実測データと 10x–100x モデル推計の違い、FRESH と TESTED_24H の意味を解説。">
+  <meta name="robots" content="index, follow">
+  <title>ビットコイン清算マグネット：実測マップ vs モデル推計ラダー — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/bitcoin-liquidation-magnets.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/bitcoin-liquidation-magnets.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/bitcoin-liquidation-magnets.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/bitcoin-liquidation-magnets.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/bitcoin-liquidation-magnets.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/bitcoin-liquidation-magnets.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/bitcoin-liquidation-magnets.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/bitcoin-liquidation-magnets.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/bitcoin-liquidation-magnets.html">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" href="../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ビットコイン清算マグネット：実測マップ vs モデル推計ラダー — BTC Desktop v4">
+  <meta property="og:description" content="レバレッジ清算の密集帯が価格を引き寄せる仕組み、Hyperliquid 実測データと 10x–100x モデル推計の違い、FRESH と TESTED_24H の意味を解説。">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/bitcoin-liquidation-magnets.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ビットコイン清算マグネット：実測マップ vs モデル推計ラダー",
+      "description": "レバレッジ清算の密集帯が価格を引き寄せる仕組み、Hyperliquid 実測データと 10x–100x モデル推計の違い、FRESH と TESTED_24H の意味を解説。",
+      "inLanguage": "ja",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/bitcoin-liquidation-magnets.html",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "BTC Desktop v4"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ビットコインはすべての清算マグネットに必ず到達しますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ。接近した際に変動が加速しやすい燃料帯を示すものであり、必ずそこへ到達する保証はありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "FRESH と TESTED_24H を分ける理由は？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "FRESH は過去24時間にヒゲで掃かれておらず強制注文が温存されている帯、TESTED_24H は一度スウィープされて圧力が和らいだ帯です。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../?lang=ja" style="text-decoration:none;"><img class="ws-brand-icon" src="../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../?tab=srmap&amp;lang=ja" style="text-decoration:none;">#9 最終判定</a>
+        <a class="ws-ctrl-btn" href="../../salam.html?lang=ja" style="text-decoration:none;">#7 3戦略</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../guides/bitcoin-liquidation-magnets.html" data-lang="en" title="English (EN)"><img src="../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../../zh/guides/bitcoin-liquidation-magnets.html" data-lang="zh" title="中文 (ZH)"><img src="../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../id/guides/bitcoin-liquidation-magnets.html" data-lang="id" title="Indonesia (ID)"><img src="../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../../ko/guides/bitcoin-liquidation-magnets.html" data-lang="ko" title="한국어 (KO)"><img src="../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn active" href="../../ja/guides/bitcoin-liquidation-magnets.html" data-lang="ja" title="日本語 (JA)" aria-current="page"><img src="../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../../fr/guides/bitcoin-liquidation-magnets.html" data-lang="fr" title="Français (FR)"><img src="../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../es/guides/bitcoin-liquidation-magnets.html" data-lang="es" title="Español (ES)"><img src="../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>ビットコイン清算マグネット：実測マップ vs モデル推計ラダー</h1>
+          <span class="badge">ガイド · #4 &amp; #9</span>
+        </div>
+        <div class="page-purpose">レバレッジ清算の密集帯が価格を引き寄せる仕組み、Hyperliquid 実測データと 10x–100x モデル推計の違い、FRESH と TESTED_24H の意味を解説。</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../?lang=ja">[ホームハブ]</a>
+      <a class="btn" href="../guides/">[ガイド一覧]</a>
+      <a class="btn" href="../guides/spot-traps/">[17の市場の罠]</a>
+      <a class="btn" href="../guides/glossary.html">[用語集]</a>
+      <a class="btn" href="../guides/methodology.html">[分析手法]</a>
+      <a class="btn" href="../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">50語要約</span>
+          <h2 class="regime-part-title-dark">ビットコイン清算マグネット：実測マップ vs モデル推計ラダー</h2>
+        </div>
+        <p class="regime-part-sub">要点の即答と BTC Desktop v4 ライブデータへのショートカット。</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">清算マグネットとはレバレッジ建玉が強制ロスカットされる密集価格帯です。BTC Desktop v4 は CoinMarketCap Hyperliquid の実測データと 10x–100x 推計ラダーを厳密に分離し、未使用 (FRESH) と直近消化済み (TESTED_24H) を区別表示します。</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../?tab=spot&amp;lang=ja">[ライブ #4 清算マグネットレーダーを開く →]</a>
+          <a class="btn" href="./">[ガイド一覧]</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. 強制清算が値動きを加速させる理由</h2>
+      <p>ロングがサポート割れで強制清算されると<b>成行売り注文</b>が、ショートが抵抗突破で踏まれると<b>成行買い注文</b>が自動執行されるため、重要ライン突破時の勢いが一気に増します。</p>
+      <h2>2. 実測マップとモデル推計を絶対に混同しない</h2>
+      <div style="overflow-x:auto;margin:10px 0;">
+        <table>
+          <thead><tr><th>データ種別</th><th>示す内容</th><th>正しい扱い方</th></tr></thead>
+          <tbody>
+            <tr><td><b>CMC 実測（Hyperliquid + 実績）</b></td><td>実在するオープン建玉の清算集中帯と 4H/24H 清算実績。</td><td>現在価格 ±8% 圏内の主要な流動性指標として参照。</td></tr>
+            <tr><td><b>モデル推計 10x–100x ラダー</b></td><td>スイング高値安値とOIから数理的に概算した水準。</td><td>参考目安のみ。実測金額と合算することは厳禁です。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>3. サポート直下の未スウィープ罠（トラップ #05）</h2>
+      <p>目立つサポートのわずか 0.5% 下に大きな FRESH ロング清算クラスターがある場合、サポート上で先回り買いすると狩りの対象になります。下抜けて掃き出し終値復帰するのを待つ方が安全です。</p>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../?lang=ja">ライブ端末</a> &middot; <a href="../guides/">ガイド</a> &middot; <a href="../about.html">概要</a> &middot; <a href="../faq.html">FAQ</a> &middot; <a href="../disclaimer.html">リスク免責事項</a> &middot; <a href="../privacy.html">プライバシーポリシー</a></span>
+    </div>
+  </div>
+</body>
+</html>

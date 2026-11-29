@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="解析策略 3 如何捕捉日线级别布林带收窄进入肯特纳通道的波动率挤压，并在释放瞬间识别早期反弹机会。">
+  <meta name="robots" content="index, follow">
+  <title>比特币波动率爆发：1D TTM 挤压突破策略（策略 3） — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/ttm-volatility-squeeze-btc.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/ttm-volatility-squeeze-btc.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/ttm-volatility-squeeze-btc.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/ttm-volatility-squeeze-btc.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/ttm-volatility-squeeze-btc.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/ttm-volatility-squeeze-btc.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/ttm-volatility-squeeze-btc.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/ttm-volatility-squeeze-btc.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/ttm-volatility-squeeze-btc.html">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" href="../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="比特币波动率爆发：1D TTM 挤压突破策略（策略 3） — BTC Desktop v4">
+  <meta property="og:description" content="解析策略 3 如何捕捉日线级别布林带收窄进入肯特纳通道的波动率挤压，并在释放瞬间识别早期反弹机会。">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/ttm-volatility-squeeze-btc.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "比特币波动率爆发：1D TTM 挤压突破策略（策略 3）",
+      "description": "解析策略 3 如何捕捉日线级别布林带收窄进入肯特纳通道的波动率挤压，并在释放瞬间识别早期反弹机会。",
+      "inLanguage": "zh",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/ttm-volatility-squeeze-btc.html",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "BTC Desktop v4"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "为什么要强制要求至少连续 3 天处于挤压状态？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "单日窄幅震荡可能是短暂消息面停顿；连续 3 根以上日线处于挤压才能确认市场波动能量已高度聚集。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么策略 3 刻意不加 120D EMA 过滤门槛？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "部分爆发式熊市底部转折或大波段早期反弹往往发生在 120D 均线尚未走平之前，策略 3 恰可与策略 2 形成互补（并限制最高仓位上限）。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../?lang=zh" style="text-decoration:none;"><img class="ws-brand-icon" src="../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../?tab=srmap&amp;lang=zh" style="text-decoration:none;">#9 决策台</a>
+        <a class="ws-ctrl-btn" href="../../salam.html?lang=zh" style="text-decoration:none;">#7 三策略</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../guides/ttm-volatility-squeeze-btc.html" data-lang="en" title="English (EN)"><img src="../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn active" href="../../zh/guides/ttm-volatility-squeeze-btc.html" data-lang="zh" title="中文 (ZH)" aria-current="page"><img src="../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../id/guides/ttm-volatility-squeeze-btc.html" data-lang="id" title="Indonesia (ID)"><img src="../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../../ko/guides/ttm-volatility-squeeze-btc.html" data-lang="ko" title="한국어 (KO)"><img src="../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../../ja/guides/ttm-volatility-squeeze-btc.html" data-lang="ja" title="日本語 (JA)"><img src="../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../../fr/guides/ttm-volatility-squeeze-btc.html" data-lang="fr" title="Français (FR)"><img src="../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../es/guides/ttm-volatility-squeeze-btc.html" data-lang="es" title="Español (ES)"><img src="../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>比特币波动率爆发：1D TTM 挤压突破策略（策略 3）</h1>
+          <span class="badge">指南 · 策略 3</span>
+        </div>
+        <div class="page-purpose">解析策略 3 如何捕捉日线级别布林带收窄进入肯特纳通道的波动率挤压，并在释放瞬间识别早期反弹机会。</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../?lang=zh">[返回主页]</a>
+      <a class="btn" href="../guides/">[全部指南]</a>
+      <a class="btn" href="../guides/spot-traps/">[17大陷阱]</a>
+      <a class="btn" href="../guides/glossary.html">[术语表]</a>
+      <a class="btn" href="../guides/methodology.html">[方法论]</a>
+      <a class="btn" href="../faq.html">[常见问题]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">核心速览</span>
+          <h2 class="regime-part-title-dark">比特币波动率爆发：1D TTM 挤压突破策略（策略 3）</h2>
+        </div>
+        <p class="regime-part-sub">直白结论与 BTC Desktop v4 实时页面快捷入口。</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">策略 3（1D 突破挤压）专门追踪日线布林带连续至少 3 天收窄于肯特纳通道内部的极低波动期。当压缩解除释放、线性回归动量转正上行且收盘价站上肯特纳中轨时触发看涨，跌破 21 日均线或动量衰竭时果断退场。</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../salam.html?lang=zh">[前往 #7 查看策略 3 实时压缩率 →]</a>
+          <a class="btn" href="./">[全部指南]</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. 波动率压缩与扩张交替规律</h2>
+      <p>金融市场永远在“平静压缩蓄势”与“快速单边扩张”之间循环。监测 <b>BB(20, 2.0) / KC(20, 1.5) 压缩比率</b> 能用精确数值衡量当前究竟处于小于 1.0x 的蓄势区间，还是波动早已放大的追高区。</p>
+      <h2>2. 五重确认条件详解</h2>
+      <ul>
+        <li><b>3D 挤压释放：</b>连续 ≥3 天压缩后首次开口张开。</li>
+        <li><b>动量为正且回升：</b>线性回归 (OLS) 动量柱位于零轴上方并持续抬高。</li>
+        <li><b>日线收盘站上 KC 中轨：</b>证明买方已赢回短期均衡控制权。</li>
+        <li><b>严格退出纪律：</b>一旦日线收盘跌破 SMA(21) 或动量掉头转负即平仓，并附带 2.0x 1D ATR 止损参考尺度。</li>
+      </ul>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../?lang=zh">实时工作台</a> &middot; <a href="../guides/">指南中心</a> &middot; <a href="../about.html">关于我们</a> &middot; <a href="../faq.html">常见问题</a> &middot; <a href="../disclaimer.html">风险免责声明</a> &middot; <a href="../privacy.html">隐私政策</a></span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="4H抵抗線の真下で1H陽線に飛び乗ると損する理由">
+  <meta name="robots" content="index, follow">
+  <title>罠 #01：フラクタル時間軸の罠 — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/spot-traps/trap-01.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-traps/trap-01.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/spot-traps/trap-01.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/spot-traps/trap-01.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/spot-traps/trap-01.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/spot-traps/trap-01.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/spot-traps/trap-01.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/spot-traps/trap-01.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-traps/trap-01.html">
+  <link rel="manifest" href="../../../manifest.json">
+  <link rel="icon" type="image/png" href="../../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="罠 #01：フラクタル時間軸の罠 — BTC Desktop v4">
+  <meta property="og:description" content="4H抵抗線の真下で1H陽線に飛び乗ると損する理由">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/spot-traps/trap-01.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "罠 #01：フラクタル時間軸の罠",
+  "description": "4H抵抗線の真下で1H陽線に飛び乗ると損する理由",
+  "inLanguage": "ja",
+  "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/spot-traps/trap-01.html",
+  "author": {
+    "@type": "Organization",
+    "name": "BTC Desktop v4"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../../?lang=ja" style="text-decoration:none;"><img class="ws-brand-icon" src="../../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../../?tab=srmap&amp;lang=ja" style="text-decoration:none;">#9 最終判定</a>
+        <a class="ws-ctrl-btn" href="../../../salam.html?lang=ja" style="text-decoration:none;">#7 3戦略</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../../guides/spot-traps/trap-01.html" data-lang="en" title="English (EN)"><img src="../../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../../../zh/guides/spot-traps/trap-01.html" data-lang="zh" title="中文 (ZH)"><img src="../../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../../id/guides/spot-traps/trap-01.html" data-lang="id" title="Indonesia (ID)"><img src="../../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../../../ko/guides/spot-traps/trap-01.html" data-lang="ko" title="한국어 (KO)"><img src="../../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn active" href="../../../ja/guides/spot-traps/trap-01.html" data-lang="ja" title="日本語 (JA)" aria-current="page"><img src="../../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../../../fr/guides/spot-traps/trap-01.html" data-lang="fr" title="Français (FR)"><img src="../../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../../es/guides/spot-traps/trap-01.html" data-lang="es" title="Español (ES)"><img src="../../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>罠 #01：フラクタル時間軸の罠</h1>
+          <span class="badge">#01</span>
+        </div>
+        <div class="page-purpose">4H抵抗線の真下で1H陽線に飛び乗ると損する理由</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../../?lang=ja">[ホームハブ]</a>
+      <a class="btn" href="../../guides/">[ガイド一覧]</a>
+      <a class="btn" href="../../guides/spot-traps/">[17の市場の罠]</a>
+      <a class="btn" href="../../guides/glossary.html">[用語集]</a>
+      <a class="btn" href="../../guides/methodology.html">[分析手法]</a>
+      <a class="btn" href="../../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">50語要約</span>
+          <h2 class="regime-part-title-dark">罠 #01：フラクタル時間軸の罠</h2>
+        </div>
+        <p class="regime-part-sub">第1の柱：チャート＆時間軸の罠 (1–4)</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">
+          <b>典型的な失敗:</b> 上値の重い4H抵抗壁のすぐ手前で急騰1H陽線を成行追い買いすること。<br>
+          <b>核心の防御策:</b> 「値動きの速さ」ではなく「構造位置とフロー許可」を優先する4段階プロトコル。
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../../?tab=traps&lang=ja">[#5 ライブ罠チェッカーで照合する →]</a>
+          <a class="btn" href="trap-02.html">#02</a><a class="btn" href="trap-03.html">#03</a><a class="btn" href="trap-11.html">#11</a><a class="btn" href="trap-16.html">#16</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:10px;">
+      <h2 style="margin:0 0 6px;">詳細ケーススタディ＆定量比較マトリクス（英語原典リファレンス）</h2>
+      <p class="mut" style="margin:0;">上記の要点・典型的な失敗・防御手順は日本語化されています。詳細な価格事例表・定量分析の原典を以下に併記します。</p>
+    </div>
+
+    <article class="card guide-article">
+      <p>If you have ever bought Bitcoin right as a strong 1-hour green candle surged upward—only to watch price stall, print a long upper wick, and bleed 4% lower over the next 12 hours—you did not just suffer bad luck. You walked directly into one of the most common structural traps in financial markets: <b>mistaking lower-timeframe momentum for higher-timeframe permission.</b></p>
+<p>Almost every active spot trader has repeated this mistake multiple times because the human brain is wired to interpret speed as safety. When a 1H candle turns bright green and expands quickly, waiting feels dangerous and buying feels urgent. In reality, that sudden vertical burst right below a major 4H resistance shelf is often the exact moment risk is highest and reward is smallest.</p>
+<hr>
+<h2>1. Anatomy of the Core Trap: Chasing a 1H Green Candle into 4H Resistance</h2>
+<p>To break the habit permanently, you have to understand <i>why</i> a big 1H green candle often appears right underneath a 4H ceiling in the first place.</p>
+<h3>The Liquidity Delivery Mechanism</h3>
+<p>Small retail spot traders can buy or sell $1,000 or $10,000 of Bitcoin instantly with a single click. Large institutional players, ETF desks, and whales cannot. If a large seller dumps $50 million at market price into a thin order book, they crush the price against themselves and get terrible fills.</p>
+<p>To unload size efficiently at a major 4H resistance shelf (for example, a prior breakdown zone at $62,000), big sellers need a wave of eager market buyers running straight into their resting limit orders. A sharp 1H green candle rising from $60,200 to $61,700 creates that exact crowd:</p>
+<ul><li>Short-term momentum traders see the green bar and hit <b>Market Buy</b> out of fear of missing out (FOMO).</li><li>Late leveraged shorts panic-close their positions, which also generates forced market buys.</li><li>Sitting quietly at $61,800–$62,200, large sellers absorb the entire buying wave using passive limit walls or iceberg orders.</li></ul>
+<p>Once the final eager buyer clicks buy, there is nobody left to push price through the 4H wall. Price stalls, rolls over, and the late buyer is immediately trapped underwater—a classic example of <b>adverse selection</b>.</p>
+<hr>
+<h2>2. The Broken 1.0x Spot Math</h2>
+<p>Even without leverage, chasing a 1H green candle into 4H resistance destroys your risk-to-reward ratio before the trade even starts. Consider a standard swing setup:</p>
+<ul><li><b>Where you buy (chased 1H top):</b> <code>$61,700</code></li><li><b>Nearest 4H resistance ceiling:</b> <code>$62,200</code> (<b><code>+0.81%</code></b> immediate upside before hitting heavy supply)</li><li><b>True structural invalidation (below the 1H/4H floor):</b> <code>$58,900</code> (<b><code>-4.54%</code></b> structural downside)</li></ul>
+<p>Look at what that single impatient click does to your numbers:</p>
+<div style="overflow-x:auto;margin:10px 0;"><table><thead><tr><th>Metric</th><th>Chasing 1H Top (<code>$61,700</code>)</th><th>Waiting for 4H Pullback Shelf (<code>$59,600</code>)</th><th>Waiting for 4H Breakout + Retest (<code>$62,300</code> -&gt; <code>$65,000</code>)</th></tr></thead><tbody><tr><td><b>Immediate Upside to Wall</b></td><td><code>+0.81%</code> (<code>$62,200</code>)</td><td><code>+4.36%</code> (<code>$62,200</code>)</td><td><code>+4.33%</code> (<code>$65,000</code> next shelf)</td></tr><tr><td><b>Structural Downside Risk</b></td><td><code>-4.54%</code> (<code>$58,900</code>)</td><td><code>-1.17%</code> (<code>$58,900</code>)</td><td><code>-1.44%</code> (<code>$61,400</code> inside old range)</td></tr><tr><td><b>Reward-to-Risk Ratio</b></td><td><b><code>0.18 : 1</code> (Inverted)</b></td><td><b><code>3.73 : 1</code> (Asymmetric)</b></td><td><b><code>3.01 : 1</code> (Confirmed)</b></td></tr></tbody></table></div>
+<p>By clicking buy late in the 1H expansion, you accept roughly <b>5.6x more structural downside than immediate upside</b> just to avoid the emotional discomfort of waiting. In 1.0x spot trading, you cannot get liquidated, but you suffer <b>capital paralysis</b>—your tactical USDT is locked in an underwater position, preventing you from buying cleanly if price actually sweeps lower to a real discount shelf.</p>
+<hr>
+<h2>3. Five Sibling Traps Built on the Same Mistake</h2>
+<p>Chasing a 1H green candle into 4H resistance is only one expression of a broader principle: <b>lower-timeframe candles create emotional urgency right at higher-timeframe turning points.</b> Once you recognize the pattern, you will spot five closely related traps across the entire trading cycle (each explored in full depth in dedicated articles in this series):</p>
+<ol><li><b>Panic-Selling a 1H Red Candle into 4H/1D Support (The Mirror Image — see <a href="trap-04.html"><code>trap_04</code></a>):</b> Price drops violently through a recent intraday floor on a huge red 1H candle straight into a 4H/1D demand zone. Forced leveraged longs dump into resting institutional limit bids, and panic-selling spot holders donate discounted BTC right at the bottom wick.</li><li><b>Front-Running an Unswept Liquidation Band (see <a href="trap-05.html"><code>trap_05</code></a>):</b> Buying a clean support touch at <code>$58,500</code> when a bright CoinGlass long-liquidation cluster sits untouched at <code>$57,800</code>. Market structure often punches through the obvious shelf to clear the cluster before forming a durable bottom.</li><li><b>Trusting a 1H Breakout During Thin Liquidity (see <a href="trap-13.html"><code>trap_13</code></a>):</b> Buying a crisp Saturday-night or holiday 1H breakout while CME futures and US spot ETF desks are closed. When institutional sessions reopen, thin-book breakouts frequently fade back into the range.</li><li><b>Mistaking a Short-Covering Relief Bounce for Fresh Spot Demand (see <a href="trap-11.html"><code>trap_11</code></a>):</b> Chasing a violent +3.5% two-hour bounce while US ETF flows remain negative and <b>BTC-denominated Open Interest is falling</b>. Shorts closing for profit burn hot and die fast once covering finishes.</li><li><b>Placing Tactical Stops Inside the Obvious 1H Shelf (see <a href="trap-07.html"><code>trap_07</code></a>):</b> Setting a tight stop-limit directly beneath a neat 1H double-bottom where thousands of retail stops cluster, turning your tactical spot position into routine stop-run fuel on a normal intraday wick.</li></ol>
+<hr>
+<h2>4. Illusion vs. Structure Reference Matrix</h2>
+<div style="overflow-x:auto;margin:10px 0;"><table><thead><tr><th>Scenario / Trap</th><th>What Your Eyes See (The Illusion)</th><th>What Market Structure Is Doing</th><th>Disciplined 1.0x Spot Response</th></tr></thead><tbody><tr><td><b>1H Green Candle into 4H Resistance</b></td><td>Explosive upside momentum; &quot;it&#x27;s breaking out without me.&quot;</td><td>Retail FOMO delivering exit liquidity into resting 4H limit sellers.</td><td><b>Wait.</b> Either let price close 4H <i>above</i> resistance and retest it, or buy pullbacks near support—never at the ceiling.</td></tr><tr><td><b>1H Red Candle into 4H/1D Support</b></td><td>Vertical crash; &quot;everything is collapsing.&quot;</td><td>Forced long liquidations dumping into passive higher-timeframe bids.</td><td><b>Do not panic-sell into support.</b> Wait for a completed 4H close <i>below</i> the floor before acting defensively.</td></tr><tr><td><b>Front-Running an Unswept Band</b></td><td>Clean support touch right above a bright heatmap cluster.</td><td>Price pausing before punching through the obvious floor to clear leveraged longs.</td><td><b>Let the sweep happen first.</b> Require a post-sweep 1H/4H candle close back above the broken level.</td></tr><tr><td><b>Weekend / Holiday 1H Breakout</b></td><td>Textbook green breakout bar on Saturday or a US holiday.</td><td>Thin order books drifting without CME or US ETF desk participation.</td><td><b>Apply a liquidity discount.</b> Wait for normal US/London session volume and ETF confirmation before committing cash.</td></tr><tr><td><b>Hollow Short-Covering Bounce</b></td><td>Sharp 1H V-shaped surge during a broader downtrend.</td><td>Shorts closing for profit (falling BTC Open Interest) with no fresh spot/ETF inflows.</td><td><b>Respect Phase 1 flow status.</b> Treat bounces inside a 🔴 RED macro regime as caution or trim zones, not buy signals.</td></tr><tr><td><b>Stop-Limit Inside an Obvious 1H Floor</b></td><td>&quot;Safe, tight stop&quot; just beneath a neat 1H swing low.</td><td>Concentrated retail stop pocket waiting to be swept by normal intraday volatility.</td><td><b>Anchor invalidation to 4H structure + buffer</b> (or rely on 4H closed-candle invalidation rather than tight wick triggers).</td></tr></tbody></table></div>
+<hr>
+<h2>5. The Core Mental Shift &amp; 4-Step Anti-Chase Pre-Entry Protocol</h2>
+<p>Every trap above weakens the moment you replace a <b>velocity-first</b> mindset with a <b>location-and-permission</b> mindset:</p>
+<ul><li><b>Velocity-First (The Reflex Trap):</b> Judges a trade by the <i>size and color of the current candle</i>. Big green = buy now; big red = sell now. This reflex mathematically guarantees you buy near resistance and sell near support.</li><li><b>Location-First (The Structural Filter):</b> Judges a trade by <i>where the candle is printing relative to the higher-timeframe map and Phase 1 live flows</i>. A massive 1H green candle printing right <i>below</i> 4H resistance in a 🔴 RED ETF-outflow regime is a warning or trim window—never a buy signal.</li></ul>
+<p>Whenever you feel the sudden urge to market-buy a green candle—or panic-sell a red one—run through these four checks in exact order before touching the order button:</p>
+<ol><li><b>Zoom Out and Measure Distance to the 4H Wall</b> <i>(Mandatory before evaluating any 1H setup)</i><br>Switch immediately from the 1H chart to the 4H and 1D charts. Mark the nearest overhead 4H resistance shelf and the nearest 4H structural floor. If current price is within 1% to 2% of overhead 4H resistance while structural invalidation sits 4% or more below you, the risk-to-reward math is broken—stand down immediately.</li><li><b>Check Flow Permission and Heatmap Clearance</b> <i>(Phase 1 verdict always holds veto power)</i><br>Confirm whether your Phase 1 telemetry (ETF flows, funding, macro backdrop) is <b>🔴 RED</b>, <b>🟡 AMBER</b>, or <b>🟢 GREEN</b>, and inspect the CoinGlass liquidation heatmap. Ask two questions: <i>Are real spot flows supporting this move, or is it just short covering?</i> and <i>Has the nearby liquidity pool already been swept, or am I stepping directly in front of an unswept trap?</i></li><li><b>Wait for a Completed Candle Close at Structure</b> <i>(Never trade mid-candle emotional wicks)</i><br>Refuse to enter in the middle of a moving bar. To buy a breakout, require a completed 4H candle to close decisively <i>above</i> the 4H resistance shelf and hold on a retest. To buy a pullback, require price to sweep support and print a completed 1H/4H close back <i>above</i> the shelf—proving buyers actually absorbed the selling.</li><li><b>Accept the &quot;Missed Trade&quot; Tax Without Regret</b> <i>(Protects tactical USDT for high-probability setups)</i><br>Occasionally, price will blast straight through 4H resistance without giving you a pullback or retest, and you will miss the move. Treat that as a zero-dollar operating cost of disciplined spot trading. Missing a vertical rally leaves your USDT intact for the next clean setup; chasing into resistance traps your capital in drawdown and ruins your decision-making on the next three trades.</li></ol>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../../?lang=ja">ライブ端末</a> &middot; <a href="../../guides/">ガイド</a> &middot; <a href="../../about.html">概要</a> &middot; <a href="../../faq.html">FAQ</a> &middot; <a href="../../disclaimer.html">リスク免責事項</a> &middot; <a href="../../privacy.html">プライバシーポリシー</a></span>
+    </div>
+  </div>
+</body>
+</html>

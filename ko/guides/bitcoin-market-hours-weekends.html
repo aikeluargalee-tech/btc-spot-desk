@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="비트코인은 24시간 열려 있지만 주말에 CME 선물과 미국 ETF가 휴장하면서 얇은 호가창이 가짜 돌파와 월요일 되돌림을 만드는 원리.">
+  <meta name="robots" content="index, follow">
+  <title>주말 장세, 미국 ETF 시간대 및 비트코인 유동성 타이밍 — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/bitcoin-market-hours-weekends.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/bitcoin-market-hours-weekends.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/bitcoin-market-hours-weekends.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/bitcoin-market-hours-weekends.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/bitcoin-market-hours-weekends.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/bitcoin-market-hours-weekends.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/bitcoin-market-hours-weekends.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/bitcoin-market-hours-weekends.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/bitcoin-market-hours-weekends.html">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" href="../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="주말 장세, 미국 ETF 시간대 및 비트코인 유동성 타이밍 — BTC Desktop v4">
+  <meta property="og:description" content="비트코인은 24시간 열려 있지만 주말에 CME 선물과 미국 ETF가 휴장하면서 얇은 호가창이 가짜 돌파와 월요일 되돌림을 만드는 원리.">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/bitcoin-market-hours-weekends.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "주말 장세, 미국 ETF 시간대 및 비트코인 유동성 타이밍",
+      "description": "비트코인은 24시간 열려 있지만 주말에 CME 선물과 미국 ETF가 휴장하면서 얇은 호가창이 가짜 돌파와 월요일 되돌림을 만드는 원리.",
+      "inLanguage": "ko",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/bitcoin-market-hours-weekends.html",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "BTC Desktop v4"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "왜 토요일 밤 돌파 움직임이 월요일에 다시 제자리로 돌아오는 일이 잦나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주말에는 기관 유동성 호가가 얇아 작은 체결에도 가격이 멀리 튀었다가, 월요일 정규 기관 장이 열리면 금요일 CME 종가 균형대로 회귀하기 쉽기 때문입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "상단 UTC + SGT(KST-1h) 이중 시계는 왜 유용한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "런던/뉴욕 중첩(약 13:00–17:00 UTC / 밤 10시–새벽 2시 KST) 최대 유동성 구간과 주말 한산 구간을 한눈에 가늠할 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../?lang=ko" style="text-decoration:none;"><img class="ws-brand-icon" src="../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../?tab=srmap&amp;lang=ko" style="text-decoration:none;">#9 최종결정</a>
+        <a class="ws-ctrl-btn" href="../../salam.html?lang=ko" style="text-decoration:none;">#7 3대전략</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../guides/bitcoin-market-hours-weekends.html" data-lang="en" title="English (EN)"><img src="../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../../zh/guides/bitcoin-market-hours-weekends.html" data-lang="zh" title="中文 (ZH)"><img src="../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../id/guides/bitcoin-market-hours-weekends.html" data-lang="id" title="Indonesia (ID)"><img src="../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn active" href="../../ko/guides/bitcoin-market-hours-weekends.html" data-lang="ko" title="한국어 (KO)" aria-current="page"><img src="../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../../ja/guides/bitcoin-market-hours-weekends.html" data-lang="ja" title="日本語 (JA)"><img src="../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../../fr/guides/bitcoin-market-hours-weekends.html" data-lang="fr" title="Français (FR)"><img src="../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../es/guides/bitcoin-market-hours-weekends.html" data-lang="es" title="Español (ES)"><img src="../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>주말 장세, 미국 ETF 시간대 및 비트코인 유동성 타이밍</h1>
+          <span class="badge">입문 기초 · 시간대 리스크</span>
+        </div>
+        <div class="page-purpose">비트코인은 24시간 열려 있지만 주말에 CME 선물과 미국 ETF가 휴장하면서 얇은 호가창이 가짜 돌파와 월요일 되돌림을 만드는 원리.</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../?lang=ko">[홈 허브]</a>
+      <a class="btn" href="../guides/">[전체 가이드]</a>
+      <a class="btn" href="../guides/spot-traps/">[17대 함정]</a>
+      <a class="btn" href="../guides/glossary.html">[용어집]</a>
+      <a class="btn" href="../guides/methodology.html">[방법론]</a>
+      <a class="btn" href="../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">핵심 요약</span>
+          <h2 class="regime-part-title-dark">주말 장세, 미국 ETF 시간대 및 비트코인 유동성 타이밍</h2>
+        </div>
+        <p class="regime-part-sub">명쾌한 요약 답변 및 BTC Desktop v4 실시간 데이터 바로가기.</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">비트코인은 365일 멈추지 않지만 미국 현물 ETF와 CME 선물의 거대 기관 유동성은 금요일 오후 마감 후 일요일 저녁(미 동부 기준)까지 멈춥니다. 주말 얇은 호가창에서는 적은 자금으로도 급등락 가짜 돌파가 쉽게 일어나며 기관 복귀 후 되돌리기 쉽습니다.</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../?tab=news&amp;lang=ko">[#2에서 현재 세션·거시 타이밍 확인 →]</a>
+          <a class="btn" href="./">[전체 가이드]</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. 글로벌 유동성 순환 시간표 (UTC vs SGT)</h2>
+      <div style="overflow-x:auto;margin:10px 0;">
+        <table>
+          <thead><tr><th>UTC 시간대</th><th>SGT (UTC+8, KST -1h)</th><th>유동성 특징</th></tr></thead>
+          <tbody>
+            <tr><td><b>00:00 – 07:00 UTC</b></td><td>08:00 – 15:00</td><td>아시아 세션: 직전 미장 흐름을 소화·횡보하는 경우가 많음.</td></tr>
+            <tr><td><b>07:00 – 13:00 UTC</b></td><td>15:00 – 21:00</td><td>런던 개장: 유럽 기관 유동성 유입 및 초기 고저점 스윕 발생.</td></tr>
+            <tr><td><b>13:00 – 21:00 UTC</b></td><td>21:00 – 05:00</td><td>미국 현물·ETF 세션: 최대 거래량, CPI/FOMC 발표 및 실제 ETF 수급 집중.</td></tr>
+            <tr><td><b>금 21:00 – 일 22:00 UTC</b></td><td>토 05:00 – 월 06:00</td><td>주말 얇은 호가: CME·ETF 휴장으로 가짜 돌파 확률 상승.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>2. 워크스테이션 내 자동 세션 경보</h2>
+      <p><b>#1 국면</b>, <b>#4 청산 자석</b>, <b>#8 시그널</b>의 Market Time(L) 지표가 주말 및 일일 예상 변동폭을 자동 표시해 얇은 장세의 착시를 걸러줍니다.</p>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../?lang=ko">실시간 워크스테이션</a> &middot; <a href="../guides/">가이드</a> &middot; <a href="../about.html">소개</a> &middot; <a href="../faq.html">FAQ</a> &middot; <a href="../disclaimer.html">위험 면책조항</a> &middot; <a href="../privacy.html">개인정보 처리방침</a></span>
+    </div>
+  </div>
+</body>
+</html>

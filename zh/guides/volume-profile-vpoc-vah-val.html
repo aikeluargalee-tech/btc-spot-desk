@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="学习如何在比特币行情中阅读 4H、7D 与 30D 的筹码控制点 (VPOC) 以及 70% 价值区间上沿 (VAH) 与下沿 (VAL)。">
+  <meta name="robots" content="index, follow">
+  <title>筹码分布实战指南：4H、7D 与 30D VPOC、VAH 和 VAL — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" href="../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="筹码分布实战指南：4H、7D 与 30D VPOC、VAH 和 VAL — BTC Desktop v4">
+  <meta property="og:description" content="学习如何在比特币行情中阅读 4H、7D 与 30D 的筹码控制点 (VPOC) 以及 70% 价值区间上沿 (VAH) 与下沿 (VAL)。">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/volume-profile-vpoc-vah-val.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "筹码分布实战指南：4H、7D 与 30D VPOC、VAH 和 VAL",
+      "description": "学习如何在比特币行情中阅读 4H、7D 与 30D 的筹码控制点 (VPOC) 以及 70% 价值区间上沿 (VAH) 与下沿 (VAL)。",
+      "inLanguage": "zh",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/volume-profile-vpoc-vah-val.html",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "BTC Desktop v4"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "为什么价格经常在 VPOC 附近停滞甚至反复横盘？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "VPOC 是买卖双方达成最大成交共识的均衡价格。除非有新增大资金推动有效突破并远离该中枢，否则价格极易被拉回其附近反复争夺。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "跌破 30D VAL 意味着什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "价格跌破 30 日价值区下沿说明中期筹码处于折价弱势区，此后重新站回 30D VAL 上方往往成为多头修复价值面的首要门槛。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../?lang=zh" style="text-decoration:none;"><img class="ws-brand-icon" src="../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../?tab=srmap&amp;lang=zh" style="text-decoration:none;">#9 决策台</a>
+        <a class="ws-ctrl-btn" href="../../salam.html?lang=zh" style="text-decoration:none;">#7 三策略</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../guides/volume-profile-vpoc-vah-val.html" data-lang="en" title="English (EN)"><img src="../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn active" href="../../zh/guides/volume-profile-vpoc-vah-val.html" data-lang="zh" title="中文 (ZH)" aria-current="page"><img src="../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../id/guides/volume-profile-vpoc-vah-val.html" data-lang="id" title="Indonesia (ID)"><img src="../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../../ko/guides/volume-profile-vpoc-vah-val.html" data-lang="ko" title="한국어 (KO)"><img src="../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../../ja/guides/volume-profile-vpoc-vah-val.html" data-lang="ja" title="日本語 (JA)"><img src="../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../../fr/guides/volume-profile-vpoc-vah-val.html" data-lang="fr" title="Français (FR)"><img src="../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../es/guides/volume-profile-vpoc-vah-val.html" data-lang="es" title="Español (ES)"><img src="../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>筹码分布实战指南：4H、7D 与 30D VPOC、VAH 和 VAL</h1>
+          <span class="badge">指南 · #1 &amp; #7</span>
+        </div>
+        <div class="page-purpose">学习如何在比特币行情中阅读 4H、7D 与 30D 的筹码控制点 (VPOC) 以及 70% 价值区间上沿 (VAH) 与下沿 (VAL)。</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../?lang=zh">[返回主页]</a>
+      <a class="btn" href="../guides/">[全部指南]</a>
+      <a class="btn" href="../guides/spot-traps/">[17大陷阱]</a>
+      <a class="btn" href="../guides/glossary.html">[术语表]</a>
+      <a class="btn" href="../guides/methodology.html">[方法论]</a>
+      <a class="btn" href="../faq.html">[常见问题]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">核心速览</span>
+          <h2 class="regime-part-title-dark">筹码分布实战指南：4H、7D 与 30D VPOC、VAH 和 VAL</h2>
+        </div>
+        <p class="regime-part-sub">直白结论与 BTC Desktop v4 实时页面快捷入口。</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">筹码分布按价位统计累计成交量而非按时间统计。VPOC 代表成交最密集的公允中枢，VAH 与 VAL 则框定 70% 成交分布边界。当 BTC 价格紧贴 VPOC 上下 0.25% 内波动时，市场往往处于平衡震荡期，不宜强行追逐单边突破。</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../salam.html?lang=zh">[前往 #7 查看实时筹码水位 →]</a>
+          <a class="btn" href="./">[全部指南]</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. VPOC、VAH 与 VAL 分别衡量什么</h2>
+      <ul>
+        <li><b>VPOC（筹码控制点）：</b>统计窗口（4H、7D 或 30D）内累计成交最密集的单一价位，在平衡市中具备极强的均值回归“磁吸效应”。</li>
+        <li><b>VAH（价值区上沿）：</b>包含 70% 总成交量区域的顶部边界——未见收盘放量站稳前常表现为短线阻力抛压区。</li>
+        <li><b>VAL（价值区下沿）：</b>70% 成交价值区底部边界——在区间震荡中提供支撑，一旦实体收盘跌破则触发向下寻底风险。</li>
+      </ul>
+      <h2>2. 协同对比 4H、7D 与 30D 多周期价值区</h2>
+      <p>短线交易重点看 <b>7D</b> 与 <b>4H</b> 价值边界把握眼前支撑阻力，同时参考 <b>30D VAH/POC/VAL</b> 判断当前身处宏观溢价区还是折价区。若价格处在中轴且距上下沿均超 1%，规则会提示谨慎操作。</p>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../?lang=zh">实时工作台</a> &middot; <a href="../guides/">指南中心</a> &middot; <a href="../about.html">关于我们</a> &middot; <a href="../faq.html">常见问题</a> &middot; <a href="../disclaimer.html">风险免责声明</a> &middot; <a href="../privacy.html">隐私政策</a></span>
+    </div>
+  </div>
+</body>
+</html>

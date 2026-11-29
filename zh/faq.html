@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="关于 BTC Desktop v4 更新频率、R1–R5 状态含义、实测与估算清算区别、OKX 备用源、PWA 安装与 AI 提示词的 12 个常见问题解答。">
+  <meta name="robots" content="index, follow">
+  <title>常见问题解答 (FAQ) — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/faq.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/faq.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/faq.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/faq.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/faq.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/faq.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/faq.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/faq.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/faq.html">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/png" href="../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="常见问题解答 (FAQ) — BTC Desktop v4">
+  <meta property="og:description" content="关于 BTC Desktop v4 更新频率、R1–R5 状态含义、实测与估算清算区别、OKX 备用源、PWA 安装与 AI 提示词的 12 个常见问题解答。">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/faq.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "zh",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "BTC Desktop v4 的行情数据多久更新一次？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "后台引擎每 30 分钟于 UTC 每小时 :07 与 :37 通过 GitHub Actions 刷新一次，同步更新 data/state.json 与 data/SALAM_DATA_HUB.json。浏览器端同时每 5–15 秒自动轮询现货实时价格。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "市场状态 R1 到 R5 分别代表什么含义？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "R1 为多头趋势 (Trend Bull)，R2 为区间震荡 (Sideways Chop)，R3 为压缩蓄势 (Compression Squeeze)，R4 为急跌去杠杆 (Cascade / Deleveraging)，R5 为派发下行 (Distribution / Bear)，全部依据已收盘 4H/1D K线机械计算。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么 #8（合约信号模型）经常显示 FLAT（空仓观望）？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "#8 严格执行 9 项入场资格审查，旨在避开低质量的震荡噪音。当 4H 评分处于中性区间、量能未确认或盈亏比不达标时，模型会故意保持 FLAT 保护资金。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "如果时间有限，最先应该查看哪一页？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "想快速看全盘结论可优先进入 #9 最终决策台（整合市场状态、宏观、资金流、支撑阻力阶梯与双边磁吸位）；若偏好纯规则系统可直达 #7 三策略综合研判。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "“实测清算数据”和“估算清算阶梯”有什么区别？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "实测数据直接来自交易所 API 与 CoinMarketCap Hyperliquid 真实持仓热力图；估算阶梯则基于近期高低点与持仓量按 10x–100x 杠杆距离数学推算。系统严格分离展示，绝不把两者直接相加。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么系统日志偶尔会提到 OKX 备用源或 Binance HTTP 451？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "部分海外云服务器所在区域会受 Binance Futures 接口限制 (HTTP 451)。系统不猜测缺失数据，而是自动切换至 OKX / Kraken 获取衍生品数据并如实标注具体来源。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "各页面的 [复制提示词 + JSON] 按钮有什么作用？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "点击复制会将预设的专业分析框架连同当前实时 JSON（或 #7 的 Markdown 数据包）一并写入剪贴板，方便直接粘贴进 ChatGPT、Gemini、Claude、Grok、DeepSeek 或 Kimi 进行白话复核。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "可以把 BTC Desktop v4 安装成手机或电脑桌面应用吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。站点配有完整的 Web App Manifest 与 Service Worker，支持 Chrome、Edge、Safari 与 Android 直接添加到桌面或主屏幕，同时保证实时 BTC 行情永不被离线缓存误导。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么每个模块都严格划分为 PART A、PART B 和 PART C？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PART A 用最浅显的语言给出自动规则结论，PART B 提供一键复制给 AI 深度答疑，PART C 则收纳专业图表与原始数据明细——既照顾新手可读性，也保留高阶专业深度。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "什么是 65 分钟数据过期安全门控？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "市场瞬息万变，若后端快照的 updated_at_utc 时间戳距今超过 65 分钟，界面和 AI 提示词都会触发醒目的 Stale（过期）警示，防止用户依据陈旧数据作判断。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "BTC Desktop v4 会收集个人账户或钱包隐私信息吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不会。本站纯属只读分析工作台，不需要注册登录、无需 API Key 或钱包授权；仓位计算器与本地演练记录仅保存在您的浏览器本地存储中。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "什么是附加陷阱 B1（预言 vs. 市场结构）？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "附加陷阱 B1 专门拆解社交媒体上无视当前市场状态、强平磁吸位与证伪边界、仅靠随意画直线就喊“周五必到 $X”的伪精确预测陷阱。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../?lang=zh" style="text-decoration:none;"><img class="ws-brand-icon" src="../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../?tab=srmap&amp;lang=zh" style="text-decoration:none;">#9 决策台</a>
+        <a class="ws-ctrl-btn" href="../salam.html?lang=zh" style="text-decoration:none;">#7 三策略</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../faq.html" data-lang="en" title="English (EN)"><img src="../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn active" href="../zh/faq.html" data-lang="zh" title="中文 (ZH)" aria-current="page"><img src="../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../id/faq.html" data-lang="id" title="Indonesia (ID)"><img src="../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../ko/faq.html" data-lang="ko" title="한국어 (KO)"><img src="../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../ja/faq.html" data-lang="ja" title="日本語 (JA)"><img src="../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../fr/faq.html" data-lang="fr" title="Français (FR)"><img src="../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../es/faq.html" data-lang="es" title="Español (ES)"><img src="../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>常见问题解答 (FAQ)</h1>
+          <span class="badge">12 组问答 · 快速指南</span>
+        </div>
+        <div class="page-purpose">用直白语言直接回答 BTC Desktop v4 如何运转、何时刷新以及如何保障数据可靠性。</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../?lang=zh">[返回主页]</a>
+      <a class="btn" href="guides/">[全部指南]</a>
+      <a class="btn" href="guides/spot-traps/">[17大陷阱]</a>
+      <a class="btn" href="guides/glossary.html">[术语表]</a>
+      <a class="btn" href="guides/methodology.html">[方法论]</a>
+      <a class="btn" href="faq.html">[常见问题]</a>
+    </div>
+
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">BTC Desktop v4 的行情数据多久更新一次？</h2><p style="margin:0;font-size:12px;line-height:1.55;">后台引擎每 30 分钟于 UTC 每小时 :07 与 :37 通过 GitHub Actions 刷新一次，同步更新 data/state.json 与 data/SALAM_DATA_HUB.json。浏览器端同时每 5–15 秒自动轮询现货实时价格。</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">市场状态 R1 到 R5 分别代表什么含义？</h2><p style="margin:0;font-size:12px;line-height:1.55;">R1 为多头趋势 (Trend Bull)，R2 为区间震荡 (Sideways Chop)，R3 为压缩蓄势 (Compression Squeeze)，R4 为急跌去杠杆 (Cascade / Deleveraging)，R5 为派发下行 (Distribution / Bear)，全部依据已收盘 4H/1D K线机械计算。</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">为什么 #8（合约信号模型）经常显示 FLAT（空仓观望）？</h2><p style="margin:0;font-size:12px;line-height:1.55;">#8 严格执行 9 项入场资格审查，旨在避开低质量的震荡噪音。当 4H 评分处于中性区间、量能未确认或盈亏比不达标时，模型会故意保持 FLAT 保护资金。</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">如果时间有限，最先应该查看哪一页？</h2><p style="margin:0;font-size:12px;line-height:1.55;">想快速看全盘结论可优先进入 #9 最终决策台（整合市场状态、宏观、资金流、支撑阻力阶梯与双边磁吸位）；若偏好纯规则系统可直达 #7 三策略综合研判。</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">“实测清算数据”和“估算清算阶梯”有什么区别？</h2><p style="margin:0;font-size:12px;line-height:1.55;">实测数据直接来自交易所 API 与 CoinMarketCap Hyperliquid 真实持仓热力图；估算阶梯则基于近期高低点与持仓量按 10x–100x 杠杆距离数学推算。系统严格分离展示，绝不把两者直接相加。</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">为什么系统日志偶尔会提到 OKX 备用源或 Binance HTTP 451？</h2><p style="margin:0;font-size:12px;line-height:1.55;">部分海外云服务器所在区域会受 Binance Futures 接口限制 (HTTP 451)。系统不猜测缺失数据，而是自动切换至 OKX / Kraken 获取衍生品数据并如实标注具体来源。</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">各页面的 [复制提示词 + JSON] 按钮有什么作用？</h2><p style="margin:0;font-size:12px;line-height:1.55;">点击复制会将预设的专业分析框架连同当前实时 JSON（或 #7 的 Markdown 数据包）一并写入剪贴板，方便直接粘贴进 ChatGPT、Gemini、Claude、Grok、DeepSeek 或 Kimi 进行白话复核。</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">可以把 BTC Desktop v4 安装成手机或电脑桌面应用吗？</h2><p style="margin:0;font-size:12px;line-height:1.55;">可以。站点配有完整的 Web App Manifest 与 Service Worker，支持 Chrome、Edge、Safari 与 Android 直接添加到桌面或主屏幕，同时保证实时 BTC 行情永不被离线缓存误导。</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">为什么每个模块都严格划分为 PART A、PART B 和 PART C？</h2><p style="margin:0;font-size:12px;line-height:1.55;">PART A 用最浅显的语言给出自动规则结论，PART B 提供一键复制给 AI 深度答疑，PART C 则收纳专业图表与原始数据明细——既照顾新手可读性，也保留高阶专业深度。</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">什么是 65 分钟数据过期安全门控？</h2><p style="margin:0;font-size:12px;line-height:1.55;">市场瞬息万变，若后端快照的 updated_at_utc 时间戳距今超过 65 分钟，界面和 AI 提示词都会触发醒目的 Stale（过期）警示，防止用户依据陈旧数据作判断。</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">BTC Desktop v4 会收集个人账户或钱包隐私信息吗？</h2><p style="margin:0;font-size:12px;line-height:1.55;">不会。本站纯属只读分析工作台，不需要注册登录、无需 API Key 或钱包授权；仓位计算器与本地演练记录仅保存在您的浏览器本地存储中。</p></div>
+    <div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">什么是附加陷阱 B1（预言 vs. 市场结构）？</h2><p style="margin:0;font-size:12px;line-height:1.55;">附加陷阱 B1 专门拆解社交媒体上无视当前市场状态、强平磁吸位与证伪边界、仅靠随意画直线就喊“周五必到 $X”的伪精确预测陷阱。</p></div>
+
+    <div class="hub-footer">
+      <span><a href="../?lang=zh">实时工作台</a> &middot; <a href="guides/">指南中心</a> &middot; <a href="about.html">关于我们</a> &middot; <a href="faq.html">常见问题</a> &middot; <a href="disclaimer.html">风险免责声明</a> &middot; <a href="privacy.html">隐私政策</a></span>
+    </div>
+  </div>
+</body>
+</html>

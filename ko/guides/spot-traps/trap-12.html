@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="&#x27;무해한 차익거래 청산&#x27;도 실제 현물 매도 압력을 낳는 메커니즘">
+  <meta name="robots" content="index, follow">
+  <title>함정 #12: 베이시스 청산 및 ETF T+1 시차 — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/spot-traps/trap-12.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-traps/trap-12.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/spot-traps/trap-12.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/spot-traps/trap-12.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/spot-traps/trap-12.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/spot-traps/trap-12.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/spot-traps/trap-12.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/spot-traps/trap-12.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-traps/trap-12.html">
+  <link rel="manifest" href="../../../manifest.json">
+  <link rel="icon" type="image/png" href="../../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="함정 #12: 베이시스 청산 및 ETF T+1 시차 — BTC Desktop v4">
+  <meta property="og:description" content="&#x27;무해한 차익거래 청산&#x27;도 실제 현물 매도 압력을 낳는 메커니즘">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/spot-traps/trap-12.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "함정 #12: 베이시스 청산 및 ETF T+1 시차",
+  "description": "'무해한 차익거래 청산'도 실제 현물 매도 압력을 낳는 메커니즘",
+  "inLanguage": "ko",
+  "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/spot-traps/trap-12.html",
+  "author": {
+    "@type": "Organization",
+    "name": "BTC Desktop v4"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../../?lang=ko" style="text-decoration:none;"><img class="ws-brand-icon" src="../../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../../?tab=srmap&amp;lang=ko" style="text-decoration:none;">#9 최종결정</a>
+        <a class="ws-ctrl-btn" href="../../../salam.html?lang=ko" style="text-decoration:none;">#7 3대전략</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../../guides/spot-traps/trap-12.html" data-lang="en" title="English (EN)"><img src="../../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../../../zh/guides/spot-traps/trap-12.html" data-lang="zh" title="中文 (ZH)"><img src="../../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../../id/guides/spot-traps/trap-12.html" data-lang="id" title="Indonesia (ID)"><img src="../../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn active" href="../../../ko/guides/spot-traps/trap-12.html" data-lang="ko" title="한국어 (KO)" aria-current="page"><img src="../../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../../../ja/guides/spot-traps/trap-12.html" data-lang="ja" title="日本語 (JA)"><img src="../../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../../../fr/guides/spot-traps/trap-12.html" data-lang="fr" title="Français (FR)"><img src="../../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../../es/guides/spot-traps/trap-12.html" data-lang="es" title="Español (ES)"><img src="../../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>함정 #12: 베이시스 청산 및 ETF T+1 시차</h1>
+          <span class="badge">#12</span>
+        </div>
+        <div class="page-purpose">&#x27;무해한 차익거래 청산&#x27;도 실제 현물 매도 압력을 낳는 메커니즘</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../../?lang=ko">[홈 허브]</a>
+      <a class="btn" href="../../guides/">[전체 가이드]</a>
+      <a class="btn" href="../../guides/spot-traps/">[17대 함정]</a>
+      <a class="btn" href="../../guides/glossary.html">[용어집]</a>
+      <a class="btn" href="../../guides/methodology.html">[방법론]</a>
+      <a class="btn" href="../../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">핵심 요약</span>
+          <h2 class="regime-part-title-dark">함정 #12: 베이시스 청산 및 ETF T+1 시차</h2>
+        </div>
+        <p class="regime-part-sub">제3기둥: 파생상품 및 수급 착시 함정 (9–12)</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">
+          <b>핵심 실수:</b> 미국 ETF T+1 보고 지연을 간과하거나 대규모 환매를 단순 차익 청산으로 가볍게 봄.<br>
+          <b>핵심 방어:</b> CME 베이시스 vs 국채 금리 및 순수 현물 공급 물량 존중.
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../../?tab=traps&lang=ko">[#5 실시간 트랩 체커에서 점검하기 →]</a>
+          <a class="btn" href="trap-06.html">#06</a><a class="btn" href="trap-09.html">#09</a><a class="btn" href="trap-11.html">#11</a><a class="btn" href="trap-14.html">#14</a><a class="btn" href="trap-15.html">#15</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:10px;">
+      <h2 style="margin:0 0 6px;">상세 사례 분석 및 수치 비교 매트릭스 (영문 원문 레퍼런스)</h2>
+      <p class="mut" style="margin:0;">상단 핵심 실수·방어 요약과 체크리스트 핵심은 한국어로 현지화되었으며, 상세 정량 사례 표와 원문 분석은 아래에 그대로 제공됩니다.</p>
+    </div>
+
+    <article class="card guide-article">
+      <p>Since the launch of US Spot Bitcoin ETFs (led by BlackRock&#x27;s IBIT and Fidelity&#x27;s FBTC), institutional ETF flows have become one of the strongest gravitational forces in the spot Bitcoin market. Yet two subtle misunderstandings around ETF data routinely ambush unleveraged 1.0x spot traders:</p>
+<ol><li><b>The &quot;Harmless Arbitrage&quot; Excuse:</b> When US ETFs bleed <code>-$500 million</code> in a single session, commentators rush onto X and YouTube to reassure viewers: <i>&quot;Don&#x27;t worry—institutions aren&#x27;t bearish on Bitcoin! That&#x27;s just hedge funds unwinding their CME basis trade!&quot;</i> Reassured, spot traders buy the dip—and get steamrolled as Bitcoin grinds lower for another two weeks.</li><li><b>The T+1 Reporting Lag Blind Spot:</b> On Tuesday evening (or Wednesday morning in Asia), a trader checks Farside Investors or SoSoValue, sees Monday&#x27;s settled flow or an empty Tuesday column, and assumes selling pressure has stopped—forgetting that <b>today&#x27;s ETF redemptions haven&#x27;t settled into the public table yet.</b></li></ol>
+<p>Together, these two blind spots form <b>The Basis-Trade Unwind &amp; T+1 ETF Lag Trap</b>.</p>
+<hr>
+<h2>1. Anatomy of the Trap: How the CME Basis Trade &amp; T+1 Settlement Actually Work</h2>
+<p>To navigate institutional ETF flows cleanly, you need a crystal-clear picture of both mechanisms—no Wall Street jargon required.</p>
+<h3>Mechanism 1: The Cash-and-Carry (Basis) Trade &amp; The US Treasury Hurdle</h3>
+<p>Large multi-strategy hedge funds run billions of dollars in <b>delta-neutral basis trades</b> on Bitcoin:</p>
+<ul><li><b>Leg 1:</b> Buy physical US Spot Bitcoin ETF shares (e.g., <code>$100M</code> of BlackRock IBIT).</li><li><b>Leg 2:</b> Simultaneously <b>Short</b> <code>$100M</code> of CME Bitcoin Futures trading at a higher price (premium) than spot.</li></ul>
+<p>Because futures converge to spot at expiration, the hedge fund locks in that annualized spread—known as the <b>CME Basis</b>—with zero directional bet on whether Bitcoin goes up or down.</p>
+<p>Now compare that spread against the <b>Risk-Free Hurdle Rate</b> (US Treasury Bills / US 10Y Treasury yields, e.g., <b><code>~4.8%–5.0%</code></b>):</p>
+<ul><li><b>When CME Annualized Basis is <code>10%–15%</code> (Above Treasury Hurdle):</b> Hedge funds pile in, <b>buying billions of Spot ETFs</b> to harvest the juicy carry spread. Spot Bitcoin enjoys a massive structural tailwind.</li><li><b>When CME Annualized Basis compresses to <code>1%–4.5%</code> (At or Below Treasury Hurdle):</b> Why lock up margin capital in crypto futures for <code>3%</code> when risk-free US Treasuries pay <code>4.9%</code>? Hedge funds systematically <b>unwind the trade</b>: they <b>BUY back their CME futures shorts</b> and <b>SELL their US Spot Bitcoin ETF shares</b>.</li></ul>
+<h3>Why &quot;Just an Arbitrage Unwind&quot; Is Still Real Spot Selling</h3>
+<p>Here is where the narrative trap springs shut. Even though the hedge fund isn&#x27;t emotionally &quot;bearish on Bitcoin&#x27;s long-term future,&quot; look at the mechanical plumbing when they redeem <code>$500M</code> of IBIT shares:</p>
+<ol><li>The Authorized Participant (AP) receives the redeemed ETF shares and <b>sells real physical spot Bitcoin</b> on institutional spot venues to deliver cash back to the fund.</li><li><b>Spot order books are completely blind to seller motives.</b> Whether <code>$500M</code> of physical Bitcoin is sold by a terrified bear, a bankrupt miner, or a calm PhD hedge-fund arbitrageur, <b>that <code>$500M</code> of real spot supply still requires <code>$500M</code> of genuine new spot buyers to absorb it.</b></li><li>Worse, if directional spot buyers are sidelined by macro stress (high yields, strong DXY, weak equities), those &quot;harmless&quot; basis-trade unwinds slam straight through thin spot bids—pushing price lower, which compresses futures basis <i>even further</i>, triggering <b>more</b> unwinds in a self-reinforcing loop.</li></ol>
+<h3>Mechanism 2: The T+1 Reporting Lag</h3>
+<p>US Spot Bitcoin ETFs trade during New York market hours (<code>09:30–16:00 ET</code>, with heavy institutional creation/redemption benchmarking concentrated in the <b><code>15:00–16:00 ET</code> ETF fixing window</b>). However, final verified daily net flows on public trackers (Farside Investors, SoSoValue) are only reported <b>after US market settlement—often late US evening (<code>01:00–05:00 UTC</code>) or the next trading morning (T+1)</b>.</p>
+<p>If Bitcoin drops -3% during Tuesday&#x27;s US session while Tuesday&#x27;s ETF cell is still blank (<code>pending</code>), assuming &quot;ETF outflows stopped today&quot; is flying completely blind into an unverified session.</p>
+<hr>
+<h2>2. The Broken 1.0x Spot Math: Supply Weight &amp; Unwind Drag</h2>
+<p>Numbers expose immediately why dismissing basis-trade unwinds is dangerous for tactical 1.0x spot cash.</p>
+<p>Consider a realistic 5-day basis-compression week where US 10Y / Treasury yields sit at <b><code>4.9%</code></b> while CME annualized BTC futures basis compresses to <b><code>3.0%</code></b> (<code>-1.9%</code> negative carry spread vs. Treasuries):</p>
+<ul><li><b>Daily New Bitcoin Mined (Post-Halving Supply):</b> <code>~450 BTC / day</code> (<code>2,250 BTC</code> over 5 trading days, or <b><code>~$135M</code></b> at <code>$60,000</code> BTC).</li><li><b>5-Day Settled US Spot ETF Net Outflows (Basis Unwinds + Directional Sales):</b> <b><code>-$2.10 Billion</code></b> — equivalent to <b><code>~35,000 BTC</code></b> of real physical spot supply hitting the market in one week.</li><li><b>Supply Shock Ratio:</b> ETF redemptions alone inject <b><code>15.6x</code> the entire global newly mined Bitcoin supply</b> over those five sessions—on top of normal exchange trading!</li></ul>
+<p>Now compare two unleveraged 1.0x spot traders on Day 2 of that unwind streak (BTC at <b><code>$62,500</code></b>, after <code>-$420M</code> Day 1 outflow and <code>-$510M</code> Day 2 pending T+1):</p>
+<div style="overflow-x:auto;margin:10px 0;"><table><thead><tr><th>Decision Path</th><th>Reasoning Used</th><th>Spot Entry / Posture</th><th>5-Day Outcome (BTC Grinds to <code>$57,500</code>)</th></tr></thead><tbody><tr><td><b>Trader A (Buys the &quot;Harmless Basis Unwind&quot; Narrative)</b></td><td>&quot;It&#x27;s only arb funds unwinding IBIT, not real bearishness—and today&#x27;s ETF column is still blank!&quot;</td><td>Bought <code>$10,000</code> BTC at <b><code>$62,500</code></b></td><td><b><code>-8.00%</code> (<code>-$800</code>) trapped drawdown</b> as 3 more days of real spot supply overwhelm thin bids</td></tr><tr><td><b>Trader B (Motive-Agnostic Supply + T+1 Discipline)</b></td><td>&quot;Basis (<code>3.0%</code>) &lt; Treasuries (<code>4.9%</code>); pending session is <code>UNAVAILABLE — unverified</code>; real spot supply needs real spot buyers.&quot;</td><td>Stays in <b>🔴 RED / Defensive USDT</b></td><td><b><code>0.00%</code> loss</b> — waits until settled T+1 outflows actually halt (<code>🟡 AMBER</code>) and structure reclaims</td></tr></tbody></table></div>
+<p>Notice also a sneaky secondary trap during basis unwinds: because unwinding hedge funds are <b>buying back CME shorts</b> at the same time they sell spot ETFs, CME Open Interest drops and futures temporarily look &quot;less bearish&quot;—tricking traders who ignore the spot ETF leg into thinking institutional selling is over while spot redemptions are still pounding the tape!</p>
+<hr>
+<h2>3. Real-World Pattern &amp; Warning Clues (Phase 1 + Phase 2 Diagnostics)</h2>
+<p>Use these five Phase 1 and Phase 2 checks to track ETF plumbing accurately without getting fooled by narratives or reporting lags:</p>
+<ol><li><b>Always Compare CME Annualized Basis Against the US Treasury Hurdle (Phase 1 Macro):</b> Track two numbers side-by-side: <b>CME Annualized BTC Basis</b> vs. <b>US 10Y / Short-Term Treasury Yield (~4.5%–5.0%)</b>.<br>- <b>Basis Comfortably Above Treasuries (<code>&gt; +3%</code> spread):</b> Arbitrage tailwind active (basis traders <i>add</i> spot ETF bids).<br>- <b>Basis Compressed Near or Below Treasuries:</b> Arbitrage headwind active (expect persistent, mechanical IBIT/FBTC redemptions until basis widens back out or unwinds finish).</li><li><b>Track BlackRock IBIT Share &amp; Multi-Day Streak (Not Just One Day):</b> A single <code>-$80M</code> outflow day inside a bullish month is routine noise. A <b>3-to-5+ day consecutive outflow streak</b> dominated heavily by <b>IBIT (<code>60%–90%</code> of outflows)</b> signals deep institutional allocation or basis-book rotation that does not reverse on a single 1H green candle.</li><li><b>Flag Every Unsettled Session as <code>T+1 Pending — unverified</code>:</b> Never treat an empty cell on Farside Investors as <code>$0</code> flow. Check the timestamp: during the US trading day (<code>14:30–21:00 UTC</code>) and early Asia morning (<code>21:00–04:00 UTC</code>), <b>that day&#x27;s ETF flow is pending.</b> Wait for verified settled figures before upgrading a <b>🔴 RED</b> regime to <b>🟡 AMBER</b>.</li><li><b>Watch the <code>15:00–16:00 ET</code> US ETF Fixing Window (<code>20:00–21:00 UTC</code> EST / <code>19:00–20:00 UTC</code> EDT):</b> Heavy institutional ETF creation/redemption hedging frequently creates sharp, directional spot pressure right into the final hour of the US equity session. If Asia and London rallied all morning only to get relentlessly sold down between <code>14:30</code> and <code>16:00 ET</code>, suspect pending T+1 ETF outflows are hitting the tape <i>before</i> the numbers even publish that night.</li><li><b>Respect Monthly Cumulative Flow Extremes:</b> Record multi-billion monthly outflow totals (e.g., <code>-$3B</code> to <code>-$4.7B</code> MTD) tell you institutional liquidity is actively draining from the asset class. Treat every intraday bounce inside a record outflow month with high skepticism until multi-session outflows clearly dry up.</li></ol>
+<hr>
+<h2>4. Illusion vs. Structure Reference Matrix</h2>
+<div style="overflow-x:auto;margin:10px 0;"><table><thead><tr><th>ETF &amp; Basis Situation</th><th>What Your Eyes / Feeds Say (The Illusion)</th><th>What Market Structure Is Doing</th><th>Disciplined 1.0x Spot Response</th></tr></thead><tbody><tr><td><b><code>-$500M</code> IBIT Outflow + Commentators Say &quot;Just Basis Unwinds&quot;</b></td><td>&quot;Not real bearishness—safe to buy the dip!&quot;</td><td><b>Real Spot Supply Shock:</b> APs are still dumping <code>$500M</code> of physical spot BTC that requires real spot buyers.</td><td><b>Stay motive-agnostic.</b> Treat heavy ETF outflows as active supply pressure (<b>🔴 RED</b>) regardless of why they sold.</td></tr><tr><td><b>Today&#x27;s ETF Row Blank at <code>22:00 UTC</code></b></td><td>&quot;Great, outflows finally stopped today!&quot;</td><td><b>T+1 Reporting Lag:</b> Today&#x27;s US session has not published settled creation/redemption numbers yet.</td><td><b>Mark <code>UNAVAILABLE — unverified (T+1 lag)</code>.</b> Never upgrade your traffic-light verdict on a blank cell.</td></tr><tr><td><b>CME Futures Basis (<code>2.5%</code>) &lt; US Treasury Yield (<code>4.9%</code>)</b></td><td>&quot;Low futures premium means healthy, non-frothy market!&quot;</td><td><b>Carry Unwind Zone:</b> Hedge funds earn more in risk-free Treasuries than BTC carry; mechanical ETF selling persists.</td><td><b>Keep defensive cash posture</b> until either basis recovers or spot demand visibly absorbs the unwinds on closed 4H/1D bars.</td></tr><tr><td><b>Single Green ETF Inflow Day (<code>+$60M</code>) After <code>-$2.5B</code> Streak</b></td><td>&quot;Inflows are back—all-in green light!&quot;</td><td>Possible one-day pause or rebalancing blip; too early to confirm sustained institutional re-entry.</td><td><b>Upgrade cautiously at most to 🟡 AMBER (Watch).</b> Demand multi-session flow stabilization + closed 4H/1D reclaim for <b>🟢 GREEN</b>.</td></tr><tr><td><b>Asia/London Rallies, Then Relentless Selling Hits <code>14:30–16:00 ET</code></b></td><td>&quot;Weird US selloff out of nowhere.&quot;</td><td>Classic US cash/ETF fixing redemption pressure hitting spot books ahead of tonight&#x27;s T+1 print.</td><td><b>Wait for the US close &amp; T+1 print.</b> Avoid catching falling knives during heavy US fixing hours.</td></tr><tr><td><b>Heavy Basis Unwind Ends + Outflows Flip Flat/Positive for 3+ Days + 4H Reclaim</b></td><td>&quot;Feels boring after such a rough month.&quot;</td><td><b>True Institutional Exhaustion:</b> Mechanical arbitrage supply has finished clearing and genuine spot bids are returning.</td><td><b>Constructive shift (<code>🟡 AMBER → 🟢 GREEN</code>).</b> Begin structured, staged 1.0x spot execution on confirmed setups.</td></tr></tbody></table></div>
+<hr>
+<h2>5. The 4-Step ETF &amp; Basis-Flow Hygiene Protocol</h2>
+<p>Integrate US Spot ETF flows and CME basis mechanics cleanly into every Phase 1 telemetry check with these four rules:</p>
+<ol><li><b>Apply the Motive-Agnostic Supply Rule</b> <i>(Ignore excuses; count real Bitcoin)</i><br>Whenever you hear <i>&quot;those ETF outflows are only basis-trade unwinds,&quot;</i> repeat one iron sentence: <b>Real spot supply still requires real spot buyers, regardless of seller intent.</b> Classify active multi-day ETF outflows as <b>🔴 RED</b> supply pressure until the outflows actually stop—never excuse them away.</li><li><b>Audit the Carry Hurdle Weekly (<code>CME Basis</code> vs. <code>US 10Y / T-Bill Yield</code>)</b> <i>(Know when arbitrage is friend or foe)</i><br>Include both US Treasury yields and annualized CME futures basis in your Phase 1 macro snapshot. When CME basis compresses below Treasury yields, expect mechanical basis-trade drag on IBIT and peer ETFs, and demand <b>extra structural proof</b> (closed 4H/1D reclaims + settled outflow halt) before committing tactical USDT.</li><li><b>Respect the T+1 Clock Strictly</b> <i>(Never trade off pending blanks)</i><br>Timestamp every ETF row with its <b>exact settled trade date</b> (e.g., <i>&quot;Settled: Mon, Nov 23 | Pending: Tue, Nov 24 — T+1 lag&quot;</i>). Never assume outflows have reversed until at least <b>2 to 3 settled T+1 sessions</b> confirm redemptions have slowed sharply, flattened, or flipped back to net inflows.</li><li><b>Never Let T+1 ETF Data Override Separate Core-vs.-Tactical Discipline</b> <i>(Use flows for tactical timing, not core panic)</i><br>Even during record monthly ETF outflow streaks driven by basis-trade unwinds and macro rate stress, remember Guardrail #1: <b>basis-trade unwinds are cyclical mechanical rotations, not permanent Bitcoin death sentences.</b> Use <b>🔴 RED</b> ETF flow regimes to keep <b>tactical USDT safely on the sidelines</b> (avoiding premature dip-buying)—never to panic-sell long-term core holdings at the bottom of an institutional unwind wave.</li></ol>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../../?lang=ko">실시간 워크스테이션</a> &middot; <a href="../../guides/">가이드</a> &middot; <a href="../../about.html">소개</a> &middot; <a href="../../faq.html">FAQ</a> &middot; <a href="../../disclaimer.html">위험 면책조항</a> &middot; <a href="../../privacy.html">개인정보 처리방침</a></span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="Mengapa sumbu lilin intraday mengecoh trader dengan breakout palsu dan jual panik, serta mengapa menunggu tutup lilin 1H/4H/1D sangat penting.">
+  <meta name="robots" content="index, follow">
+  <title>Lilin Tertutup vs Sumbu Intraday: Mengapa Sumbu Menjebak Trader — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/closed-candle-rules-vs-wicks.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/closed-candle-rules-vs-wicks.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/closed-candle-rules-vs-wicks.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/closed-candle-rules-vs-wicks.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/closed-candle-rules-vs-wicks.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/closed-candle-rules-vs-wicks.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/closed-candle-rules-vs-wicks.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/closed-candle-rules-vs-wicks.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/closed-candle-rules-vs-wicks.html">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" href="../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Lilin Tertutup vs Sumbu Intraday: Mengapa Sumbu Menjebak Trader — BTC Desktop v4">
+  <meta property="og:description" content="Mengapa sumbu lilin intraday mengecoh trader dengan breakout palsu dan jual panik, serta mengapa menunggu tutup lilin 1H/4H/1D sangat penting.">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/closed-candle-rules-vs-wicks.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Lilin Tertutup vs Sumbu Intraday: Mengapa Sumbu Menjebak Trader",
+      "description": "Mengapa sumbu lilin intraday mengecoh trader dengan breakout palsu dan jual panik, serta mengapa menunggu tutup lilin 1H/4H/1D sangat penting.",
+      "inLanguage": "id",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/closed-candle-rules-vs-wicks.html",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "BTC Desktop v4"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Mengapa harga BTC kerap menembus resistensi sebentar lalu langsung jatuh lagi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stop penjual short berkumpul tipis di atas resistensi; beli pasar memicu stop tersebut, terserap penjual besar, lalu berbalik turun sebelum lilin ditutup."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Penutupan timeframe mana yang paling menentukan untuk swing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Penutupan 1D dan 4H menentukan kendali struktur utama; 1H hanya sebagai konfirmasi waktu sesudah struktur 4H searah."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../?lang=id" style="text-decoration:none;"><img class="ws-brand-icon" src="../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../?tab=srmap&amp;lang=id" style="text-decoration:none;">#9 Keputusan</a>
+        <a class="ws-ctrl-btn" href="../../salam.html?lang=id" style="text-decoration:none;">#7 3 Strategi</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../guides/closed-candle-rules-vs-wicks.html" data-lang="en" title="English (EN)"><img src="../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../../zh/guides/closed-candle-rules-vs-wicks.html" data-lang="zh" title="中文 (ZH)"><img src="../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn active" href="../../id/guides/closed-candle-rules-vs-wicks.html" data-lang="id" title="Indonesia (ID)" aria-current="page"><img src="../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../../ko/guides/closed-candle-rules-vs-wicks.html" data-lang="ko" title="한국어 (KO)"><img src="../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../../ja/guides/closed-candle-rules-vs-wicks.html" data-lang="ja" title="日本語 (JA)"><img src="../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../../fr/guides/closed-candle-rules-vs-wicks.html" data-lang="fr" title="Français (FR)"><img src="../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../es/guides/closed-candle-rules-vs-wicks.html" data-lang="es" title="Español (ES)"><img src="../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>Lilin Tertutup vs Sumbu Intraday: Mengapa Sumbu Menjebak Trader</h1>
+          <span class="badge">PEMULA · DISIPLIN STRUKTUR</span>
+        </div>
+        <div class="page-purpose">Mengapa sumbu lilin intraday mengecoh trader dengan breakout palsu dan jual panik, serta mengapa menunggu tutup lilin 1H/4H/1D sangat penting.</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../?lang=id">[Beranda Hub]</a>
+      <a class="btn" href="../guides/">[Semua Panduan]</a>
+      <a class="btn" href="../guides/spot-traps/">[17 Jebakan Pasar]</a>
+      <a class="btn" href="../guides/glossary.html">[Glosarium]</a>
+      <a class="btn" href="../guides/methodology.html">[Metodologi]</a>
+      <a class="btn" href="../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">RINGKASAN CEPAT</span>
+          <h2 class="regime-part-title-dark">Lilin Tertutup vs Sumbu Intraday: Mengapa Sumbu Menjebak Trader</h2>
+        </div>
+        <p class="regime-part-sub">Jawaban langsung &amp; tautan cepat ke data live BTC Desktop v4.</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">Sumbu lilin hanya membuktikan harga sempat menyentuh area tersebut—sering kali untuk menyapu stop-loss berleverage sebelum berbalik cepat. Menunggu lilin 1H, 4H, atau 1D benar-benar tutup memastikan kesepakatan harga nyata pembeli dan penjual.</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../?tab=regime&amp;lang=id">[Cek Struktur Lilin Tertutup di #1 →]</a>
+          <a class="btn" href="./">[Semua Panduan]</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. Sumbu Likuiditas vs Penembusan Terkonfirmasi</h2>
+      <div style="overflow-x:auto;margin:10px 0;">
+        <table>
+          <thead><tr><th>Jenis Sinyal</th><th>Sumbu Tengah Batang</th><th>Penutupan Lilin Penuh</th></tr></thead>
+          <tbody>
+            <tr><td><b>Breakout Resistensi</b></td><td>Harga melonjak 0,8% di tengah jam sementara penjual besar menampung FOMO.</td><td>Badan lilin 4H tutup tegas di atas resistensi dengan volume sehat.</td></tr>
+            <tr><td><b>Breakdown Support</b></td><td>Likuidasi long memicu sumbu turun sesaat, lalu pembeli menyerap di dasar.</td><td>Badan lilin 4H tutup mantap di bawah lantai sehingga support batal.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>2. Kebiasaan Sederhana: Cek Jam Sebelum Klik</h2>
+      <p>Lihat bilah jam UTC/SGT di bagian atas BTC Desktop v4 dan tanyakan: <i>"Berapa menit lagi hingga batang 1H atau 4H tutup?"</i> Kesalahan emosional termahal paling sering terjadi di tengah lilin yang belum selesai.</p>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../?lang=id">Workstation Live</a> &middot; <a href="../guides/">Panduan</a> &middot; <a href="../about.html">Tentang</a> &middot; <a href="../faq.html">FAQ</a> &middot; <a href="../disclaimer.html">Penafian Risiko</a> &middot; <a href="../privacy.html">Kebijakan Privasi</a></span>
+    </div>
+  </div>
+</body>
+</html>

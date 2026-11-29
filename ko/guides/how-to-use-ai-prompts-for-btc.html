@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="BTC Desktop v4의 JSON/Markdown 복사 패킷을 활용해 AI가 최신 가격을 지어내지 않고 실제 수치를 정밀 감사하게 만드는 실전 요령.">
+  <meta name="robots" content="index, follow">
+  <title>ChatGPT · Claude · Gemini · Grok으로 비트코인 데이터 정확히 감사하기 — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/how-to-use-ai-prompts-for-btc.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/how-to-use-ai-prompts-for-btc.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/how-to-use-ai-prompts-for-btc.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/how-to-use-ai-prompts-for-btc.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/how-to-use-ai-prompts-for-btc.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/how-to-use-ai-prompts-for-btc.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/how-to-use-ai-prompts-for-btc.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/how-to-use-ai-prompts-for-btc.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/how-to-use-ai-prompts-for-btc.html">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" href="../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ChatGPT · Claude · Gemini · Grok으로 비트코인 데이터 정확히 감사하기 — BTC Desktop v4">
+  <meta property="og:description" content="BTC Desktop v4의 JSON/Markdown 복사 패킷을 활용해 AI가 최신 가격을 지어내지 않고 실제 수치를 정밀 감사하게 만드는 실전 요령.">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/how-to-use-ai-prompts-for-btc.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ChatGPT · Claude · Gemini · Grok으로 비트코인 데이터 정확히 감사하기",
+      "description": "BTC Desktop v4의 JSON/Markdown 복사 패킷을 활용해 AI가 최신 가격을 지어내지 않고 실제 수치를 정밀 감사하게 만드는 실전 요령.",
+      "inLanguage": "ko",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/how-to-use-ai-prompts-for-btc.html",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "BTC Desktop v4"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "그냥 ChatGPT에 '지금 BTC 사도 될까?'라고 물으면 안 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "실시간 텔레메트리가 없으면 챗봇은 과거 학습 가격을 가정하거나 단편적 웹 검색에 의존해 오류가 커집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "프롬프트를 쓸 때 웹 검색(Search)을 켜야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "#6 6시간 돌발 뉴스 스캐너를 쓸 때만 웹 검색을 켜고, #1–#5·#7·#8·#9 데이터 감사 시에는 붙여넣은 JSON 자체만 엄격히 분석하게 두는 편이 정확합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../?lang=ko" style="text-decoration:none;"><img class="ws-brand-icon" src="../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../?tab=srmap&amp;lang=ko" style="text-decoration:none;">#9 최종결정</a>
+        <a class="ws-ctrl-btn" href="../../salam.html?lang=ko" style="text-decoration:none;">#7 3대전략</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../guides/how-to-use-ai-prompts-for-btc.html" data-lang="en" title="English (EN)"><img src="../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../../zh/guides/how-to-use-ai-prompts-for-btc.html" data-lang="zh" title="中文 (ZH)"><img src="../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../id/guides/how-to-use-ai-prompts-for-btc.html" data-lang="id" title="Indonesia (ID)"><img src="../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn active" href="../../ko/guides/how-to-use-ai-prompts-for-btc.html" data-lang="ko" title="한국어 (KO)" aria-current="page"><img src="../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../../ja/guides/how-to-use-ai-prompts-for-btc.html" data-lang="ja" title="日本語 (JA)"><img src="../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../../fr/guides/how-to-use-ai-prompts-for-btc.html" data-lang="fr" title="Français (FR)"><img src="../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../es/guides/how-to-use-ai-prompts-for-btc.html" data-lang="es" title="Español (ES)"><img src="../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>ChatGPT · Claude · Gemini · Grok으로 비트코인 데이터 정확히 감사하기</h1>
+          <span class="badge">가이드 · #6 &amp; AI 복사</span>
+        </div>
+        <div class="page-purpose">BTC Desktop v4의 JSON/Markdown 복사 패킷을 활용해 AI가 최신 가격을 지어내지 않고 실제 수치를 정밀 감사하게 만드는 실전 요령.</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../?lang=ko">[홈 허브]</a>
+      <a class="btn" href="../guides/">[전체 가이드]</a>
+      <a class="btn" href="../guides/spot-traps/">[17대 함정]</a>
+      <a class="btn" href="../guides/glossary.html">[용어집]</a>
+      <a class="btn" href="../guides/methodology.html">[방법론]</a>
+      <a class="btn" href="../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">핵심 요약</span>
+          <h2 class="regime-part-title-dark">ChatGPT · Claude · Gemini · Grok으로 비트코인 데이터 정확히 감사하기</h2>
+        </div>
+        <p class="regime-part-sub">명쾌한 요약 답변 및 BTC Desktop v4 실시간 데이터 바로가기.</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">일반 챗봇에 막연히 비트코인 전망을 물으면 낡은 가격을 떠올리거나 모호한 답을 내놓습니다. BTC Desktop v4의 복사 버튼은 마감 캔들 데이터, 타임스탬프, 결측 필드, 무효화 기준을 함께 담아 ChatGPT·Gemini·Claude·Grok·DeepSeek·Kimi의 정확한 교차 검증을 가능하게 합니다.</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../?tab=prompts&amp;lang=ko">[실시간 #6 AI 프롬프트 허브 열기 →]</a>
+          <a class="btn" href="./">[전체 가이드]</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. 질문 목적에 맞는 복사 버튼 고르기</h2>
+      <ul>
+        <li><b>오늘 추세와 캔들 쉬운 요약:</b> <b>#1 국면 및 캔들 패턴</b> 복사.</li>
+        <li><b>미국 거시지표 및 돌발 뉴스 점검:</b> <b>#2 뉴스·거시</b> (또는 <b>#6 6H 충격 스캐너</b>) 활용.</li>
+        <li><b>3대 전략 기계적 판독 검증:</b> <b>#7 3대 전략 종합 판단</b> 데이터 패킷 복사.</li>
+        <li><b>다중 시간대 S/R 및 자석 최종 감사:</b> <b>#9 최종 의사결정 데스크</b> 복사.</li>
+      </ul>
+      <h2>2. 붙여넣기 후 추천 추가 질문</h2>
+      <p><i>"어떤 4H 캔들 마감이 나오면 이 시나리오가 완전히 무효화되나요?"</i> 또는 <i>"현재 패킷에서 누락(MISSING)되거나 지연된 지표가 무엇인지 짚어주세요."</i>라고 물어보세요.</p>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../?lang=ko">실시간 워크스테이션</a> &middot; <a href="../guides/">가이드</a> &middot; <a href="../about.html">소개</a> &middot; <a href="../faq.html">FAQ</a> &middot; <a href="../disclaimer.html">위험 면책조항</a> &middot; <a href="../privacy.html">개인정보 처리방침</a></span>
+    </div>
+  </div>
+</body>
+</html>

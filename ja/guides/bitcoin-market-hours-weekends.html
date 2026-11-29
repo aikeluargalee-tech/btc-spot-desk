@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="ビットコインは24時間取引でも米国ETFやCME先物が週末休場となることで板が薄くなり、月曜朝に値戻ししやすい理由。">
+  <meta name="robots" content="index, follow">
+  <title>週末・米国ETF時間帯・ビットコイン流動性サイクルの読み方 — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/bitcoin-market-hours-weekends.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/bitcoin-market-hours-weekends.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/bitcoin-market-hours-weekends.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/bitcoin-market-hours-weekends.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/bitcoin-market-hours-weekends.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/bitcoin-market-hours-weekends.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/bitcoin-market-hours-weekends.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/bitcoin-market-hours-weekends.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/bitcoin-market-hours-weekends.html">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" href="../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="週末・米国ETF時間帯・ビットコイン流動性サイクルの読み方 — BTC Desktop v4">
+  <meta property="og:description" content="ビットコインは24時間取引でも米国ETFやCME先物が週末休場となることで板が薄くなり、月曜朝に値戻ししやすい理由。">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/bitcoin-market-hours-weekends.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "週末・米国ETF時間帯・ビットコイン流動性サイクルの読み方",
+      "description": "ビットコインは24時間取引でも米国ETFやCME先物が週末休場となることで板が薄くなり、月曜朝に値戻ししやすい理由。",
+      "inLanguage": "ja",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/bitcoin-market-hours-weekends.html",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "BTC Desktop v4"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "なぜ土曜夜のブレイクアウトが月曜日に元へ戻ることが多いのですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "週末は機関投資家の厚みある指値が薄いため小さな成行注文でも大きく値動きしやすく、月曜のETF/CME再開とともに本来の需給バランスへ引き戻されるためです。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "上部の UTC + SGT 時刻表示は何の役に立ちますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ロンドン・NY重複時間（13:00–17:00 UTC / 日本時間 22:00–02:00）など大口流動性が厚い時間帯か、薄い週末かをひと目で意識できます。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../?lang=ja" style="text-decoration:none;"><img class="ws-brand-icon" src="../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../?tab=srmap&amp;lang=ja" style="text-decoration:none;">#9 最終判定</a>
+        <a class="ws-ctrl-btn" href="../../salam.html?lang=ja" style="text-decoration:none;">#7 3戦略</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../guides/bitcoin-market-hours-weekends.html" data-lang="en" title="English (EN)"><img src="../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../../zh/guides/bitcoin-market-hours-weekends.html" data-lang="zh" title="中文 (ZH)"><img src="../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../id/guides/bitcoin-market-hours-weekends.html" data-lang="id" title="Indonesia (ID)"><img src="../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../../ko/guides/bitcoin-market-hours-weekends.html" data-lang="ko" title="한국어 (KO)"><img src="../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn active" href="../../ja/guides/bitcoin-market-hours-weekends.html" data-lang="ja" title="日本語 (JA)" aria-current="page"><img src="../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn" href="../../fr/guides/bitcoin-market-hours-weekends.html" data-lang="fr" title="Français (FR)"><img src="../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../es/guides/bitcoin-market-hours-weekends.html" data-lang="es" title="Español (ES)"><img src="../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>週末・米国ETF時間帯・ビットコイン流動性サイクルの読み方</h1>
+          <span class="badge">初心者基礎 · 市場時間帯</span>
+        </div>
+        <div class="page-purpose">ビットコインは24時間取引でも米国ETFやCME先物が週末休場となることで板が薄くなり、月曜朝に値戻ししやすい理由。</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../?lang=ja">[ホームハブ]</a>
+      <a class="btn" href="../guides/">[ガイド一覧]</a>
+      <a class="btn" href="../guides/spot-traps/">[17の市場の罠]</a>
+      <a class="btn" href="../guides/glossary.html">[用語集]</a>
+      <a class="btn" href="../guides/methodology.html">[分析手法]</a>
+      <a class="btn" href="../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">50語要約</span>
+          <h2 class="regime-part-title-dark">週末・米国ETF時間帯・ビットコイン流動性サイクルの読み方</h2>
+        </div>
+        <p class="regime-part-sub">要点の即答と BTC Desktop v4 ライブデータへのショートカット。</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">ビットコイン市場自体は24時間365日動いていますが、米国現物ETFや CME 先物の機関流動性は金曜午後に閉まり日曜夜/月曜朝まで休みます。板が薄い週末の急騰・急落はダマシになりやすく、機関市場再開後に元の中心価格へ戻りやすい特徴があります。</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../?tab=news&amp;lang=ja">[#2 で時間帯・マクロ状況を確認 →]</a>
+          <a class="btn" href="./">[ガイド一覧]</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. グローバル流動性サイクル（UTC vs SGT / JST-1h）</h2>
+      <div style="overflow-x:auto;margin:10px 0;">
+        <table>
+          <thead><tr><th>時間帯 (UTC)</th><th>SGT (UTC+8, 日本時間-1h)</th><th>流動性の特徴</th></tr></thead>
+          <tbody>
+            <tr><td><b>00:00 – 07:00 UTC</b></td><td>08:00 – 15:00</td><td>アジア時間帯：前日の米市場の動きを消化し揉み合いになりやすい。</td></tr>
+            <tr><td><b>07:00 – 13:00 UTC</b></td><td>15:00 – 21:00</td><td>ロンドン時間：欧州勢参入で高値・安値の流動性テストが増えやすい。</td></tr>
+            <tr><td><b>13:00 – 21:00 UTC</b></td><td>21:00 – 05:00</td><td>米国時間＆ETF稼働帯：出来高最大、CPI/FOMC 発表とETF実需が集中。</td></tr>
+            <tr><td><b>金 21:00 – 日 22:00 UTC</b></td><td>土 05:00 – 月 06:00</td><td>週末の薄商い帯：CME・ETF休場でダマシ急変動リスク高。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>2. ワークステーションの時間帯警告</h2>
+      <p><b>#1 レジーム</b>・<b>#4 清算マグネット</b>・<b>#8 シグナル</b>内の Market Time (L) が週末リスクと予想変動レンジを自動表示します。</p>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../?lang=ja">ライブ端末</a> &middot; <a href="../guides/">ガイド</a> &middot; <a href="../about.html">概要</a> &middot; <a href="../faq.html">FAQ</a> &middot; <a href="../disclaimer.html">リスク免責事項</a> &middot; <a href="../privacy.html">プライバシーポリシー</a></span>
+    </div>
+  </div>
+</body>
+</html>

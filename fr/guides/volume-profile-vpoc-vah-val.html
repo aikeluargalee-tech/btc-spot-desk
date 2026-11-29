@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="Lire le Point of Control (VPOC), la Value Area High (VAH) et Low (VAL) sur 4H, 7J et 30J en Bitcoin.">
+  <meta name="robots" content="index, follow">
+  <title>Guide Volume Profile : VPOC, VAH &amp; VAL 4H, 7J et 30J — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="alternate" hreflang="en" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="alternate" hreflang="zh" href="https://aikeluargalee-tech.github.io/btc-spot-desk/zh/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="alternate" hreflang="id" href="https://aikeluargalee-tech.github.io/btc-spot-desk/id/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="alternate" hreflang="ko" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ko/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="alternate" hreflang="ja" href="https://aikeluargalee-tech.github.io/btc-spot-desk/ja/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="alternate" hreflang="fr" href="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="alternate" hreflang="es" href="https://aikeluargalee-tech.github.io/btc-spot-desk/es/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="alternate" hreflang="x-default" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/volume-profile-vpoc-vah-val.html">
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" type="image/png" href="../../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Guide Volume Profile : VPOC, VAH &amp; VAL 4H, 7J et 30J — BTC Desktop v4">
+  <meta property="og:description" content="Lire le Point of Control (VPOC), la Value Area High (VAH) et Low (VAL) sur 4H, 7J et 30J en Bitcoin.">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/volume-profile-vpoc-vah-val.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+    .lang-bar .lang-btn { display:inline-flex; align-items:center; text-decoration:none; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Guide Volume Profile : VPOC, VAH & VAL 4H, 7J et 30J",
+      "description": "Lire le Point of Control (VPOC), la Value Area High (VAH) et Low (VAL) sur 4H, 7J et 30J en Bitcoin.",
+      "inLanguage": "fr",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/fr/guides/volume-profile-vpoc-vah-val.html",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "BTC Desktop v4"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Pourquoi le prix stagne-t-il près du VPOC ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "C'est le niveau de consensus maximal entre acheteurs et vendeurs ; sans afflux net nouveau, le prix tend à osciller autour."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Que signifie évoluer sous la VAL 30J ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le marché évolue en décote moyen terme ; reconquérir la VAL 30J devient alors l'étape clé de redressement."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../../?lang=fr" style="text-decoration:none;"><img class="ws-brand-icon" src="../../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../../?tab=srmap&amp;lang=fr" style="text-decoration:none;">#9 Décision</a>
+        <a class="ws-ctrl-btn" href="../../salam.html?lang=fr" style="text-decoration:none;">#7 3 Stratégies</a>
+      </div>
+    </div>
+
+    <div class="lang-bar" id="langBar" role="navigation" aria-label="Language">
+      <a class="lang-btn" href="../../guides/volume-profile-vpoc-vah-val.html" data-lang="en" title="English (EN)"><img src="../../assets/flags/en.png?v=1" width="24" height="16" alt="EN"></a>
+      <a class="lang-btn" href="../../zh/guides/volume-profile-vpoc-vah-val.html" data-lang="zh" title="中文 (ZH)"><img src="../../assets/flags/zh.png?v=1" width="24" height="16" alt="ZH"></a>
+      <a class="lang-btn" href="../../id/guides/volume-profile-vpoc-vah-val.html" data-lang="id" title="Indonesia (ID)"><img src="../../assets/flags/id.png?v=1" width="24" height="16" alt="ID"></a>
+      <a class="lang-btn" href="../../ko/guides/volume-profile-vpoc-vah-val.html" data-lang="ko" title="한국어 (KO)"><img src="../../assets/flags/ko.png?v=1" width="24" height="16" alt="KO"></a>
+      <a class="lang-btn" href="../../ja/guides/volume-profile-vpoc-vah-val.html" data-lang="ja" title="日本語 (JA)"><img src="../../assets/flags/ja.png?v=1" width="24" height="16" alt="JA"></a>
+      <a class="lang-btn active" href="../../fr/guides/volume-profile-vpoc-vah-val.html" data-lang="fr" title="Français (FR)" aria-current="page"><img src="../../assets/flags/fr.png?v=1" width="24" height="16" alt="FR"></a>
+      <a class="lang-btn" href="../../es/guides/volume-profile-vpoc-vah-val.html" data-lang="es" title="Español (ES)"><img src="../../assets/flags/es.png?v=1" width="24" height="16" alt="ES"></a>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>Guide Volume Profile : VPOC, VAH &amp; VAL 4H, 7J et 30J</h1>
+          <span class="badge">GUIDE · #1 &amp; #7</span>
+        </div>
+        <div class="page-purpose">Lire le Point of Control (VPOC), la Value Area High (VAH) et Low (VAL) sur 4H, 7J et 30J en Bitcoin.</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../../?lang=fr">[Accueil Hub]</a>
+      <a class="btn" href="../guides/">[Tous les Guides]</a>
+      <a class="btn" href="../guides/spot-traps/">[17 Pièges]</a>
+      <a class="btn" href="../guides/glossary.html">[Glossaire]</a>
+      <a class="btn" href="../guides/methodology.html">[Méthodologie]</a>
+      <a class="btn" href="../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">SYNTHÈSE</span>
+          <h2 class="regime-part-title-dark">Guide Volume Profile : VPOC, VAH &amp; VAL 4H, 7J et 30J</h2>
+        </div>
+        <p class="regime-part-sub">Réponse directe et lien rapide vers les données en direct BTC Desktop v4.</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">Le Volume Profile mesure le volume échangé par niveau de prix. Le VPOC marque la juste valeur la plus dense, tandis que VAH et VAL encadrent 70 % de la zone de valeur. Proche du VPOC (±0,25 %), l&#x27;équilibre latéral domine souvent les cassures.</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../../salam.html?lang=fr">[Voir le VPOC Live sur #7 →]</a>
+          <a class="btn" href="./">[Tous les Guides]</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. Ce que mesurent VPOC, VAH et VAL</h2>
+      <ul>
+        <li><b>VPOC :</b> Niveau de prix au plus fort volume cumulé sur 4H, 7J ou 30J.</li>
+        <li><b>VAH :</b> Borne haute des 70 % de volume — agit souvent comme résistance tactique.</li>
+        <li><b>VAL :</b> Borne basse des 70 % de volume — support de range ou seuil d'affaiblissement si perdue.</li>
+      </ul>
+      <h2>2. Comparer 4H, 7J et 30J</h2>
+      <p>Les unités <b>7J et 4H</b> cadrent les bornes immédiates tandis que le <b>30J</b> situe le prix en prime ou décote macro.</p>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../../?lang=fr">Poste Live</a> &middot; <a href="../guides/">Guides</a> &middot; <a href="../about.html">À propos</a> &middot; <a href="../faq.html">FAQ</a> &middot; <a href="../disclaimer.html">Avertissement</a> &middot; <a href="../privacy.html">Confidentialité</a></span>
+    </div>
+  </div>
+</body>
+</html>
