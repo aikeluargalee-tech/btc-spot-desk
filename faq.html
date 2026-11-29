@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="Answers to 12 common questions about BTC Desktop v4: update schedules, Regimes R1-R5, measured vs modeled magnets, OKX fallbacks, PWA install, and AI prompts.">
+  <meta name="robots" content="index, follow">
+  <title>FAQ — BTC Desktop v4 Questions &amp; Answers</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/faq.html">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="FAQ — BTC Desktop v4 Questions &amp; Answers">
+  <meta property="og:description" content="Answers to 12 common questions about BTC Desktop v4: update schedules, Regimes R1-R5, measured vs modeled magnets, OKX fallbacks, PWA install, and AI prompts.">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/faq.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How often does BTC Desktop v4 update its market data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The backend engine runs every 30 minutes at :07 and :37 UTC via GitHub Actions, refreshing data/state.json and data/SALAM_DATA_HUB.json. Your browser automatically updates the live BTC/USDT spot ticker every 5 to 15 seconds and polls for new snapshots every 1 to 5 minutes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do Regimes R1 through R5 mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "R1 is Trend Bull (buyers control structure), R2 is Sideways Chop (range-bound whipsaw risk), R3 is Compression Squeeze (tight volatility preparing for a breakout), R4 is Cascade / Deleveraging (rapid liquidation selling), and R5 is Distribution / Bear (downtrend where sellers hold the edge)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Page #8 (Leverage Trade Signals) stay FLAT so often?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Page #8 enforces a strict 9-point qualification checklist designed to avoid low-quality chop. When the 4H regime score sits inside the Flat Zone, volume/confirmation is missing, or Reward-to-Risk is below minimum rules, it deliberately outputs FLAT."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which single page should I check first if I am short on time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you want an all-in-one summary, start with #9 Final Decision Desk (combines regime, macro, flows, S/R staircase, and magnets). If you prefer 3 pure mechanical strategy rules without discretionary levels, check #7 3 Strategies Verdicts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Measured and Modeled liquidation data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Measured data comes directly from exchange APIs and CoinMarketCap's Hyperliquid map showing real open positions. Modeled ladders estimate where 10x–100x traders likely get liquidated relative to recent swing pivots and open interest. BTC Desktop v4 keeps them separate and never sums them together."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do system logs sometimes mention OKX fallback or Binance HTTP 451?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cloud CI runners hosted in certain regions are geo-blocked (HTTP 451) by Binance Futures. Rather than guessing missing numbers, the engine automatically switches to OKX/Kraken for derivatives and logs the exact venue source transparently."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do the Copy Prompt + JSON buttons work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Clicking any Copy button places a pre-structured analytical prompt together with live telemetry JSON (or Markdown on Page #7) onto your clipboard. Paste it into ChatGPT, Gemini, Claude, Grok, DeepSeek, or Kimi to audit the numbers in plain English."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I install BTC Desktop v4 like a mobile or desktop app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. BTC Desktop v4 includes a Web App Manifest and service worker, so Chrome, Edge, Safari, and Android allow you to install it directly to your home screen or desktop while always keeping live BTC price feeds uncached."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does BTC Desktop v4 separate Part A, Part B, and Part C?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Part A shows automated rule-based conclusions in plain English, Part B gives you a one-click AI prompt for deeper Q&A, and Part C reveals advanced charts, tables, and raw indicators — keeping newcomers from getting overwhelmed on first load."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 65-minute staleness guardrail?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because market conditions change quickly, any snapshot whose updated_at_utc timestamp is more than 65 minutes old is explicitly flagged stale so neither the UI nor an external AI treats outdated data as fresh."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does BTC Desktop v4 collect personal account or wallet information?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The site is read-only and requires zero login, API keys, wallet connections, or exchange credentials. Calculator inputs and local journal notes stay strictly inside your own browser storage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is Bonus Trap B1 (Prophecy vs. Structure)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bonus B1 teaches traders how to spot ungrounded social-media price targets ('BTC to $X by Friday') that draw straight trendlines while ignoring current regime, liquidity sweeps, and falsification levels."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="" style="text-decoration:none;"><img class="ws-brand-icon" src="assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="?tab=srmap" style="text-decoration:none;">#9 Desk</a>
+        <a class="ws-ctrl-btn" href="salam.html" style="text-decoration:none;">#7 Strategies</a>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>Frequently Asked Questions (FAQ)</h1>
+          <span class="badge">12 Q&amp;AS · AEO</span>
+        </div>
+        <div class="page-purpose">Direct plain-English answers on how BTC Desktop v4 works, updates, and safeguards data quality.</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="">[Home Hub]</a>
+      <a class="btn" href="guides/">[All Guides]</a>
+      <a class="btn" href="guides/spot-traps/">[17 Market Traps]</a>
+      <a class="btn" href="guides/glossary.html">[Glossary]</a>
+      <a class="btn" href="guides/methodology.html">[Methodology]</a>
+      <a class="btn" href="faq.html">[FAQ]</a>
+    </div>
+
+<div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">How often does BTC Desktop v4 update its market data?</h2><p style="margin:0;font-size:12px;line-height:1.55;">The backend engine runs every 30 minutes at :07 and :37 UTC via GitHub Actions, refreshing data/state.json and data/SALAM_DATA_HUB.json. Your browser automatically updates the live BTC/USDT spot ticker every 5 to 15 seconds and polls for new snapshots every 1 to 5 minutes.</p></div>
+<div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">What do Regimes R1 through R5 mean?</h2><p style="margin:0;font-size:12px;line-height:1.55;">R1 is Trend Bull (buyers control structure), R2 is Sideways Chop (range-bound whipsaw risk), R3 is Compression Squeeze (tight volatility preparing for a breakout), R4 is Cascade / Deleveraging (rapid liquidation selling), and R5 is Distribution / Bear (downtrend where sellers hold the edge).</p></div>
+<div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">Why does Page #8 (Leverage Trade Signals) stay FLAT so often?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Page #8 enforces a strict 9-point qualification checklist designed to avoid low-quality chop. When the 4H regime score sits inside the Flat Zone, volume/confirmation is missing, or Reward-to-Risk is below minimum rules, it deliberately outputs FLAT.</p></div>
+<div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">Which single page should I check first if I am short on time?</h2><p style="margin:0;font-size:12px;line-height:1.55;">If you want an all-in-one summary, start with #9 Final Decision Desk (combines regime, macro, flows, S/R staircase, and magnets). If you prefer 3 pure mechanical strategy rules without discretionary levels, check #7 3 Strategies Verdicts.</p></div>
+<div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">What is the difference between Measured and Modeled liquidation data?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Measured data comes directly from exchange APIs and CoinMarketCap&#x27;s Hyperliquid map showing real open positions. Modeled ladders estimate where 10x–100x traders likely get liquidated relative to recent swing pivots and open interest. BTC Desktop v4 keeps them separate and never sums them together.</p></div>
+<div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">Why do system logs sometimes mention OKX fallback or Binance HTTP 451?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Cloud CI runners hosted in certain regions are geo-blocked (HTTP 451) by Binance Futures. Rather than guessing missing numbers, the engine automatically switches to OKX/Kraken for derivatives and logs the exact venue source transparently.</p></div>
+<div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">How do the Copy Prompt + JSON buttons work?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Clicking any Copy button places a pre-structured analytical prompt together with live telemetry JSON (or Markdown on Page #7) onto your clipboard. Paste it into ChatGPT, Gemini, Claude, Grok, DeepSeek, or Kimi to audit the numbers in plain English.</p></div>
+<div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">Can I install BTC Desktop v4 like a mobile or desktop app?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Yes. BTC Desktop v4 includes a Web App Manifest and service worker, so Chrome, Edge, Safari, and Android allow you to install it directly to your home screen or desktop while always keeping live BTC price feeds uncached.</p></div>
+<div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">Why does BTC Desktop v4 separate Part A, Part B, and Part C?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Part A shows automated rule-based conclusions in plain English, Part B gives you a one-click AI prompt for deeper Q&amp;A, and Part C reveals advanced charts, tables, and raw indicators — keeping newcomers from getting overwhelmed on first load.</p></div>
+<div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">What is the 65-minute staleness guardrail?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Because market conditions change quickly, any snapshot whose updated_at_utc timestamp is more than 65 minutes old is explicitly flagged stale so neither the UI nor an external AI treats outdated data as fresh.</p></div>
+<div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">Does BTC Desktop v4 collect personal account or wallet information?</h2><p style="margin:0;font-size:12px;line-height:1.55;">No. The site is read-only and requires zero login, API keys, wallet connections, or exchange credentials. Calculator inputs and local journal notes stay strictly inside your own browser storage.</p></div>
+<div class="card" style="margin-bottom:10px;"><h2 style="margin-bottom:6px;">What is Bonus Trap B1 (Prophecy vs. Structure)?</h2><p style="margin:0;font-size:12px;line-height:1.55;">Bonus B1 teaches traders how to spot ungrounded social-media price targets (&#x27;BTC to $X by Friday&#x27;) that draw straight trendlines while ignoring current regime, liquidity sweeps, and falsification levels.</p></div>
+
+    <div class="hub-footer">
+      <span><a href="">Workstation</a> &middot; <a href="guides/">Guides</a> &middot; <a href="about.html">About</a> &middot; <a href="faq.html">FAQ</a> &middot; <a href="disclaimer.html">Risk Disclaimer</a> &middot; <a href="privacy.html">Privacy Policy</a></span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="How Strategy 3 detects multi-day Bollinger Band vs Keltner Channel volatility compression and breakout releases on daily Bitcoin closes.">
+  <meta name="robots" content="index, follow">
+  <title>Bitcoin Volatility Expansion: 1D TTM Squeeze (Strategy 3) — BTC Desktop v4 Guide</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/ttm-volatility-squeeze-btc.html">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/png" href="../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Bitcoin Volatility Expansion: 1D TTM Squeeze (Strategy 3) — BTC Desktop v4 Guide">
+  <meta property="og:description" content="How Strategy 3 detects multi-day Bollinger Band vs Keltner Channel volatility compression and breakout releases on daily Bitcoin closes.">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/ttm-volatility-squeeze-btc.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Bitcoin Volatility Expansion: 1D TTM Squeeze (Strategy 3)",
+      "description": "How Strategy 3 detects multi-day Bollinger Band vs Keltner Channel volatility compression and breakout releases on daily Bitcoin closes.",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/guides/ttm-volatility-squeeze-btc.html",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "BTC Desktop v4"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BTC Desktop v4",
+          "item": "https://aikeluargalee-tech.github.io/btc-spot-desk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://aikeluargalee-tech.github.io/btc-spot-desk/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Bitcoin Volatility Expansion: 1D TTM Squeeze (Strategy 3)",
+          "item": "https://aikeluargalee-tech.github.io/btc-spot-desk/guides/ttm-volatility-squeeze-btc.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why require at least 3 consecutive squeeze days?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One-day pauses often reflect brief noise. Waiting for >= 3 compressed daily bars ensures energy has genuinely coiled before triggering on a release."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Strategy 3 intentionally skip the 120D EMA filter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Daily squeeze releases can catch explosive early recovery legs before slower 120D moving averages flatten out, complementing Strategy 2's macro shield."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../" style="text-decoration:none;"><img class="ws-brand-icon" src="../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../?tab=srmap" style="text-decoration:none;">#9 Desk</a>
+        <a class="ws-ctrl-btn" href="../salam.html" style="text-decoration:none;">#7 Strategies</a>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>Bitcoin Volatility Expansion: 1D TTM Squeeze (Strategy 3)</h1>
+          <span class="badge">GUIDE · STRATEGY 3</span>
+        </div>
+        <div class="page-purpose">How Strategy 3 detects multi-day Bollinger Band vs Keltner Channel volatility compression and breakout releases on daily Bitcoin closes.</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../">[Home Hub]</a>
+      <a class="btn" href="../guides/">[All Guides]</a>
+      <a class="btn" href="../guides/spot-traps/">[17 Market Traps]</a>
+      <a class="btn" href="../guides/glossary.html">[Glossary]</a>
+      <a class="btn" href="../guides/methodology.html">[Methodology]</a>
+      <a class="btn" href="../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">50-WORD TL;DR</span>
+          <h2 class="regime-part-title-dark">Bitcoin Volatility Expansion: 1D TTM Squeeze (Strategy 3)</h2>
+        </div>
+        <p class="regime-part-sub">Direct answer &amp; quick link to live BTC Desktop v4 data.</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">Strategy 3 (1D Breakout Squeeze) tracks when daily Bollinger Bands narrow inside Keltner Channels for 3+ consecutive days. Once compression fires a release with rising positive OLS momentum and a daily close above Keltner Mid, it signals potential trend expansion — exiting cleanly if close drops below 21D SMA.</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../salam.html">[Check Strategy 3 Live on #7 →]</a>
+          <a class="btn" href="./">[All Guides]</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. How Volatility Compression Works</h2>
+      <p>Markets alternate between tight low-volatility coils and fast directional moves. Measuring the <b>BB(20, 2.0) / KC(20, 1.5) Compression Ratio</b> shows objectively when daily bands compress (&lt; 1.0x) versus when volatility is already wide.</p>
+      <h2>2. The 5 Confirmation Checks</h2>
+      <ul>
+        <li><b>3D Squeeze Release:</b> At least 3 compressed daily bars followed by band expansion.</li>
+        <li><b>Momentum Positive &amp; Rising:</b> Linear regression (OLS) momentum above zero and turning higher.</li>
+        <li><b>Close Above KC Mid:</b> Confirms buyers won control above the channel midline.</li>
+        <li><b>Exit Discipline:</b> Exits when daily close drops below SMA(21) or momentum turns negative, paired with a 2.0x 1D ATR reference stop.</li>
+      </ul>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../">Workstation</a> &middot; <a href="../guides/">Guides</a> &middot; <a href="../about.html">About</a> &middot; <a href="../faq.html">FAQ</a> &middot; <a href="../disclaimer.html">Risk Disclaimer</a> &middot; <a href="../privacy.html">Privacy Policy</a></span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="Best practices for pasting BTC Desktop v4 JSON/Markdown Copy packets into AI assistants so they audit numbers accurately without inventing prices.">
+  <meta name="robots" content="index, follow">
+  <title>How to Audit BTC Data With ChatGPT, Claude, Gemini &amp; Grok — BTC Desktop v4 Guide</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/how-to-use-ai-prompts-for-btc.html">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/png" href="../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Audit BTC Data With ChatGPT, Claude, Gemini &amp; Grok — BTC Desktop v4 Guide">
+  <meta property="og:description" content="Best practices for pasting BTC Desktop v4 JSON/Markdown Copy packets into AI assistants so they audit numbers accurately without inventing prices.">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/how-to-use-ai-prompts-for-btc.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to Audit BTC Data With ChatGPT, Claude, Gemini & Grok",
+      "description": "Best practices for pasting BTC Desktop v4 JSON/Markdown Copy packets into AI assistants so they audit numbers accurately without inventing prices.",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/guides/how-to-use-ai-prompts-for-btc.html",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "BTC Desktop v4"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BTC Desktop v4",
+          "item": "https://aikeluargalee-tech.github.io/btc-spot-desk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://aikeluargalee-tech.github.io/btc-spot-desk/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to Audit BTC Data With ChatGPT, Claude, Gemini & Grok",
+          "item": "https://aikeluargalee-tech.github.io/btc-spot-desk/guides/how-to-use-ai-prompts-for-btc.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why not just ask ChatGPT 'Should I buy Bitcoin right now?'",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Without live telemetry, chatbots either guess outdated training prices or rely on vague web snippets. Pasting a timestamped telemetry packet grounds the AI in exact numbers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use Web Search on AI prompts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use Web Search ONLY for #6 BTC Disruption Scanner (6H news shock scan). For Pages #1–#5, #7, #8, and #9, turn off or ignore external guessing so the AI audits strictly from the pasted JSON."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../" style="text-decoration:none;"><img class="ws-brand-icon" src="../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../?tab=srmap" style="text-decoration:none;">#9 Desk</a>
+        <a class="ws-ctrl-btn" href="../salam.html" style="text-decoration:none;">#7 Strategies</a>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>How to Audit BTC Data With ChatGPT, Claude, Gemini &amp; Grok</h1>
+          <span class="badge">GUIDE · #6 &amp; AI COPY</span>
+        </div>
+        <div class="page-purpose">Best practices for pasting BTC Desktop v4 JSON/Markdown Copy packets into AI assistants so they audit numbers accurately without inventing prices.</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../">[Home Hub]</a>
+      <a class="btn" href="../guides/">[All Guides]</a>
+      <a class="btn" href="../guides/spot-traps/">[17 Market Traps]</a>
+      <a class="btn" href="../guides/glossary.html">[Glossary]</a>
+      <a class="btn" href="../guides/methodology.html">[Methodology]</a>
+      <a class="btn" href="../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">50-WORD TL;DR</span>
+          <h2 class="regime-part-title-dark">How to Audit BTC Data With ChatGPT, Claude, Gemini &amp; Grok</h2>
+        </div>
+        <p class="regime-part-sub">Direct answer &amp; quick link to live BTC Desktop v4 data.</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">Standard AI chats hallucinate current Bitcoin prices when asked generic questions. BTC Desktop v4 solves this by bundling exact closed-candle telemetry, timestamps, null fields, and falsification rules inside every Copy button — letting ChatGPT, Gemini, Claude, Grok, DeepSeek, or Kimi audit real data cleanly.</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../?tab=prompts">[Open Live #6 AI Prompts Hub →]</a>
+          <a class="btn" href="./">[All Guides]</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. Matching the Right Copy Button to Your Question</h2>
+      <ul>
+        <li><b>Need today's trend &amp; candles explained simply?</b> Copy from <b>#1 Regime &amp; Kline Patterns</b>.</li>
+        <li><b>Checking US macro &amp; ETF headlines?</b> Copy from <b>#2 News &amp; Macro</b> (or run the <b>#6 6H Disruption Scanner</b> with Grok/Perplexity Search).</li>
+        <li><b>Want all 3 mechanical strategies audited?</b> Copy from <b>#7 3 Strategies Verdicts</b>.</li>
+        <li><b>Want one cross-desk S/R + magnet review?</b> Copy from <b>#9 Final Decision Desk</b>.</li>
+      </ul>
+      <h2>2. Good Follow-Up Questions to Ask After Pasting</h2>
+      <p>Once an AI replies, try asking: <i>"What single 4H candle close would prove this wrong?"</i>, <i>"Which data feeds are currently missing or stale?"</i>, or <i>"Explain the nearest support and resistance in plain English."</i></p>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../">Workstation</a> &middot; <a href="../guides/">Guides</a> &middot; <a href="../about.html">About</a> &middot; <a href="../faq.html">FAQ</a> &middot; <a href="../disclaimer.html">Risk Disclaimer</a> &middot; <a href="../privacy.html">Privacy Policy</a></span>
+    </div>
+  </div>
+</body>
+</html>

@@ -5,9 +5,21 @@
 - Live App: https://aikeluargalee-tech.github.io/btc-spot-desk/
 - 3 Strategies Verdicts Page (#7): https://aikeluargalee-tech.github.io/btc-spot-desk/salam.html
 - Guides & Learning Center: https://aikeluargalee-tech.github.io/btc-spot-desk/guides/
+- 8 Core Strategy & Indicator Guides:
+  - Market Regimes R1-R5: https://aikeluargalee-tech.github.io/btc-spot-desk/guides/btc-market-regimes-r1-r5.html
+  - Volume Profile (VPOC/VAH/VAL): https://aikeluargalee-tech.github.io/btc-spot-desk/guides/volume-profile-vpoc-vah-val.html
+  - Bitcoin Liquidation Magnets: https://aikeluargalee-tech.github.io/btc-spot-desk/guides/bitcoin-liquidation-magnets.html
+  - 120D EMA + 15D Rolling VWAP Shield: https://aikeluargalee-tech.github.io/btc-spot-desk/guides/120d-ema-trend-shield.html
+  - 1D TTM Volatility Squeeze: https://aikeluargalee-tech.github.io/btc-spot-desk/guides/ttm-volatility-squeeze-btc.html
+  - Macro Events, DXY & Spot ETF Flows: https://aikeluargalee-tech.github.io/btc-spot-desk/guides/macro-events-dxy-etf-flows.html
+  - Spot vs. Perp CVD & BTC-Unit OI: https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-vs-perp-cvd-open-interest.html
+  - Auditing BTC Data With AI Prompts: https://aikeluargalee-tech.github.io/btc-spot-desk/guides/how-to-use-ai-prompts-for-btc.html
 - 17 Bitcoin Market Traps Field Guide: https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-traps/
 - Market Structure Glossary: https://aikeluargalee-tech.github.io/btc-spot-desk/guides/glossary.html
 - Methodology & Trust Documentation: https://aikeluargalee-tech.github.io/btc-spot-desk/guides/methodology.html
+- Frequently Asked Questions (FAQ): https://aikeluargalee-tech.github.io/btc-spot-desk/faq.html
+- About BTC Desktop v4: https://aikeluargalee-tech.github.io/btc-spot-desk/about.html
+- Risk Disclosure & Disclaimer: https://aikeluargalee-tech.github.io/btc-spot-desk/disclaimer.html
 - Privacy Policy & Data Disclosure: https://aikeluargalee-tech.github.io/btc-spot-desk/privacy.html
 - Source Repository: https://github.com/aikeluargalee-tech/btc-spot-desk
 

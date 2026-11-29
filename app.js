@@ -1797,7 +1797,7 @@ function renderEntryHub() {
     </details>
 
     <div class="hub-footer">
-      <span><a href="guides/">Guides &amp; Glossary</a> &middot; <a href="guides/spot-traps/">17 Market Traps</a> &middot; <a href="guides/methodology.html">Methodology</a> &middot; <a href="privacy.html" data-i18n="privacy_lbl">${esc(tr("privacy_lbl", "Privacy Policy & Data Disclosure"))}</a></span>
+      <span><a href="guides/">Guides</a> &middot; <a href="guides/spot-traps/">17 Traps</a> &middot; <a href="faq.html">FAQ</a> &middot; <a href="about.html">About</a> &middot; <a href="disclaimer.html">Disclaimer</a> &middot; <a href="privacy.html" data-i18n="privacy_lbl">${esc(tr("privacy_lbl", "Privacy Policy & Data Disclosure"))}</a></span>
     </div>
   `;
 }

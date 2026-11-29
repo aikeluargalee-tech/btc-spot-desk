@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="Understand the macro risk dashboard on Page #2: US Dollar Index (DXY), VIX volatility, Treasury yields, 5-day ETF net flows, and the &lt;= 60m macro blackout rule.">
+  <meta name="robots" content="index, follow">
+  <title>How US CPI, FOMC, DXY, VIX &amp; Spot ETF Flows Move Bitcoin — BTC Desktop v4 Guide</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/macro-events-dxy-etf-flows.html">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/png" href="../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How US CPI, FOMC, DXY, VIX &amp; Spot ETF Flows Move Bitcoin — BTC Desktop v4 Guide">
+  <meta property="og:description" content="Understand the macro risk dashboard on Page #2: US Dollar Index (DXY), VIX volatility, Treasury yields, 5-day ETF net flows, and the &lt;= 60m macro blackout rule.">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/macro-events-dxy-etf-flows.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How US CPI, FOMC, DXY, VIX & Spot ETF Flows Move Bitcoin",
+      "description": "Understand the macro risk dashboard on Page #2: US Dollar Index (DXY), VIX volatility, Treasury yields, 5-day ETF net flows, and the <= 60m macro blackout rule.",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/guides/macro-events-dxy-etf-flows.html",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "BTC Desktop v4"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BTC Desktop v4",
+          "item": "https://aikeluargalee-tech.github.io/btc-spot-desk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://aikeluargalee-tech.github.io/btc-spot-desk/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How US CPI, FOMC, DXY, VIX & Spot ETF Flows Move Bitcoin",
+          "item": "https://aikeluargalee-tech.github.io/btc-spot-desk/guides/macro-events-dxy-etf-flows.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why look at 5-day ETF net flows instead of 1 day?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Single-day ETF prints can flip on rebalancing noise, whereas cumulative 5-day net inflows or outflows reveal sustained institutional demand or distribution."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should beginners do during a <= 60m USD Macro Blackout?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Expect spread widening and sudden two-way headline wicks around CPI, PCE, FOMC, or NFP releases. Waiting until 15–30 minutes after the print avoids getting whipsawed."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../" style="text-decoration:none;"><img class="ws-brand-icon" src="../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../?tab=srmap" style="text-decoration:none;">#9 Desk</a>
+        <a class="ws-ctrl-btn" href="../salam.html" style="text-decoration:none;">#7 Strategies</a>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>How US CPI, FOMC, DXY, VIX &amp; Spot ETF Flows Move Bitcoin</h1>
+          <span class="badge">GUIDE · MODULE #2</span>
+        </div>
+        <div class="page-purpose">Understand the macro risk dashboard on Page #2: US Dollar Index (DXY), VIX volatility, Treasury yields, 5-day ETF net flows, and the &lt;= 60m macro blackout rule.</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../">[Home Hub]</a>
+      <a class="btn" href="../guides/">[All Guides]</a>
+      <a class="btn" href="../guides/spot-traps/">[17 Market Traps]</a>
+      <a class="btn" href="../guides/glossary.html">[Glossary]</a>
+      <a class="btn" href="../guides/methodology.html">[Methodology]</a>
+      <a class="btn" href="../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">50-WORD TL;DR</span>
+          <h2 class="regime-part-title-dark">How US CPI, FOMC, DXY, VIX &amp; Spot ETF Flows Move Bitcoin</h2>
+        </div>
+        <p class="regime-part-sub">Direct answer &amp; quick link to live BTC Desktop v4 data.</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">Bitcoin does not trade in isolation. A rising US Dollar (DXY), climbing 10Y yields, spiking VIX, or sustained negative 5-day US Spot ETF outflows create macro headwinds. BTC Desktop v4 tracks these cross-asset drivers and enforces a &lt;= 60-minute USD Macro Blackout warning before major economic releases.</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../?tab=news">[Open Live #2 News &amp; Macro →]</a>
+          <a class="btn" href="./">[All Guides]</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. The 5 Cross-Asset Pillars</h2>
+      <p>Module #2 scores traditional market risk using <b>DXY</b> (US Dollar strength), <b>US10Y</b> (cost of capital), <b>VIX</b> (equity fear gauge), and <b>SPX / NDX</b> (risk-asset appetite). When DXY and yields surge together while VIX rises, liquidity tightens across risk assets.</p>
+      <h2>2. ETF Flows &amp; Stablecoin Dry Powder</h2>
+      <p>Real capital enters Bitcoin primarily through settled Spot ETF inflows and expanding 7-day stablecoin supply (USDT + USDC). Combining macro backdrop with settled flow direction helps distinguish durable rallies from temporary futures short covering.</p>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../">Workstation</a> &middot; <a href="../guides/">Guides</a> &middot; <a href="../about.html">About</a> &middot; <a href="../faq.html">FAQ</a> &middot; <a href="../disclaimer.html">Risk Disclaimer</a> &middot; <a href="../privacy.html">Privacy Policy</a></span>
+    </div>
+  </div>
+</body>
+</html>
