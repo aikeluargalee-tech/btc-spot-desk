@@ -222,6 +222,91 @@ function renderRegimeTab() {
   const sr = STATE.state_of_regime || STATE.regime?.state_of_regime || null;
   const kp = STATE.kline_patterns || null;
   const c11 = STATE.cortex_11p || null;
+  const ts = STATE.regime?.groups?.trend_structure || {};
+
+  if ($("regimeBeginnerBox")) {
+    if (!sr) {
+      $("regimeBeginnerBox").innerHTML = `<h2>Plain-English Market Read</h2><p class="mut">Regime data is loading or unavailable.</p>`;
+    } else {
+      const regCls = sr.bias === "BULLISH" ? "up" : (sr.bias === "BEARISH" || sr.bias === "CAPITULATION") ? "dn" : "warn";
+      const REGIME_PLAIN = {
+        R1: {
+          title: "Healthy Uptrend — Buyers Are In Control",
+          body: "Bitcoin is trending upward. Pullbacks toward floors are generally healthier than chasing green candles.",
+        },
+        R2: {
+          title: "Sideways Chop — Range-Bound Market",
+          body: "Price is bouncing inside a range without a clear trend. Buying in the middle often gets whipsawed.",
+        },
+        R3: {
+          title: "Quiet Squeeze — Big Move Loading",
+          body: "Volatility is tightly coiled. A sharp breakout (up or down) can happen soon — avoid guessing early.",
+        },
+        R4: {
+          title: "Cascade / Deleveraging — Heavy Forced Selling",
+          body: "Rapid selling and leveraged liquidations are active. Don't try to catch a falling knife before price stabilizes.",
+        },
+        R5: {
+          title: "Downtrend / Distribution — Sellers Have The Edge",
+          body: "The broader trend is pointing down. Staying patient in cash beats rushing into weak bounces.",
+        },
+      };
+      const plain = REGIME_PLAIN[sr.code] || {
+        title: `${sr.name || "Market Regime"} (${sr.bias || "NEUTRAL"})`,
+        body: "Review trend direction and buying pressure below before deciding.",
+      };
+      const flowPlain = sr.flow_modifier === "SPOT_LED"
+        ? "Real BTC Buyers (Spot-Led)"
+        : sr.flow_modifier === "LEVERAGE_LED"
+          ? "Borrowed-Money Futures (Higher Whip-Saw Risk)"
+          : "Mixed Spot & Futures";
+      const d1Txt = ts.daily_bias === "BULL" ? "1D Uptrend" : ts.daily_bias === "BEAR" ? "1D Downtrend" : "1D Neutral";
+      const h4Txt = ts.h4_structure === "BULLISH_HH_HL"
+        ? "4H Bouncing Up"
+        : ts.h4_structure === "BEARISH_LH_LL"
+          ? "4H Sliding Down"
+          : "4H Sideways";
+      const volPlain = sr.volatility_modifier === "HIGH" || sr.volatility_modifier === "EXTREME"
+        ? `${sr.volatility_modifier} (Fast Swings)`
+        : `${sr.volatility_modifier || "NORMAL"} Speed`;
+      const spotBuyStr = sr.spot_taker_buy_ratio_24h != null
+        ? `${(sr.spot_taker_buy_ratio_24h * 100).toFixed(1)}% Taker Buys`
+        : "—";
+
+      $("regimeBeginnerBox").innerHTML = `
+        <div class="hub-card-top" style="margin-bottom:8px;">
+          <h2 style="margin:0;border:0;padding:0;">5-Second Plain-English Read</h2>
+          <span class="badge ${regCls}">${esc(sr.code)} · ${esc(sr.bias || "NEUTRAL")}</span>
+        </div>
+        <div class="reject-box" style="margin-bottom:10px;">
+          <b>${esc(plain.title)}:</b> ${esc(plain.body)}
+        </div>
+        <div class="grid-3" style="margin-bottom:10px;">
+          <div class="stat">
+            <div class="k">Trend Direction</div>
+            <div class="v" style="font-size:12px;">${esc(d1Txt)} · ${esc(h4Txt)}</div>
+            <div class="hint">1D = big picture · 4H = short-term</div>
+          </div>
+          <div class="stat">
+            <div class="k">Who Is Driving Price?</div>
+            <div class="v" style="font-size:12px;">${esc(flowPlain)}</div>
+            <div class="hint">24H Spot Flow: ${esc(spotBuyStr)}</div>
+          </div>
+          <div class="stat">
+            <div class="k">Price Swing Speed</div>
+            <div class="v" style="font-size:12px;">${esc(volPlain)}</div>
+            <div class="hint">${kp?.active_count ?? 0} Active Candle Signal(s)</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <span class="mut">Next step in order: check upcoming economic news &amp; ETF flows.</span>
+          <button type="button" class="btn" id="btnNextNewsFromRegime">[Next: 02 News &amp; Macro →]</button>
+        </div>
+      `;
+      const nextBtn = $("btnNextNewsFromRegime");
+      if (nextBtn) nextBtn.onclick = () => activateTab("news");
+    }
+  }
 
   if ($("stateOfRegimeBox")) {
     if (!sr) {

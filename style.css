@@ -587,8 +587,36 @@ header.topbar.is-hub .snap-line {
 
 @media (max-width: 840px) {
   .grid-2, .grid-3, .grid-4 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.stat {
+  background: var(--panel-stripe);
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  min-width: 0;
+}
+
+.stat .k {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 3px;
+}
+
+.stat .v {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.stat .hint {
+  font-size: 10px;
+  color: var(--muted);
 }
 
 .card {
