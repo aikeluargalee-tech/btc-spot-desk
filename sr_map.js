@@ -1286,7 +1286,6 @@ ${JSON.stringify(payload, null, 2)}
           <div class="actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
               <button type="button" class="btn btn-primary" id="btnCopySrAi">[Copy Final Decision AI Prompt + JSON]</button>
-              <button type="button" class="btn" id="btnRefreshSrData" ${REFRESHING_STATE ? "disabled" : ""}>[${REFRESHING_STATE ? "Refreshing…" : "Refresh Data"}]</button>
               <span class="mut" id="srAiMsg" style="font-size:12px;"></span>
             </div>
             <span class="badge ${gate.isStale ? "dn" : (serverSr?.status === "LIVE" ? "up" : "warn")}">

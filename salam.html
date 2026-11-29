@@ -380,18 +380,33 @@ a:hover {
 
 .clock-bar {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px 12px;
+  gap: 3px;
   background: var(--panel-stripe);
   border: 1px solid var(--line-dark);
   box-shadow: 2px 2px 0 var(--shadow);
-  padding: 5px 10px;
+  padding: 6px 10px;
   margin-bottom: 10px;
   font-size: 10.5px;
   color: var(--text);
   font-variant-numeric: tabular-nums;
+}
+
+.clock-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.clock-next-update {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--warn);
+  text-align: center;
 }
 
 .clock-item b {
@@ -1561,9 +1576,12 @@ footer.ws-foot {
   </div>
 
   <div class="clock-bar" id="liveClockBar" aria-live="off">
-    <span class="clock-item"><b>UTC</b> <span id="clockUtc">--:--:--</span></span>
-    <span class="clock-sep">|</span>
-    <span class="clock-item"><b>SGT (UTC+8)</b> <span id="clockSgt">--:--:--</span></span>
+    <div class="clock-row">
+      <span class="clock-item"><b>UTC</b> <span id="clockUtc">--:--:--</span></span>
+      <span class="clock-sep">|</span>
+      <span class="clock-item"><b>SGT (UTC+8)</b> <span id="clockSgt">--:--:--</span></span>
+    </div>
+    <div class="clock-next-update" id="snapMeta07">Next Update: calculating…</div>
   </div>
 
   <div class="live-bar live-bar-standalone" id="liveTickerBanner">
@@ -1642,7 +1660,6 @@ footer.ws-foot {
     <div class="regime-part-body">
       <div class="actions">
         <button id="copy" class="btn-primary" type="button">[Copy Data Packet for AI]</button>
-        <a class="btn" href="https://github.com/aikeluargalee-tech/btc-spot-desk/actions/workflows/protocol_engine.yml" target="_blank" rel="noopener">[Run Fresh Update]</a>
         <span id="copyState" aria-live="polite"></span>
       </div>
       <div class="handoff-strip">
@@ -2869,6 +2886,17 @@ function tickLiveClock07() {
   const sgtStr = new Date(now.getTime() + 8 * 3600000).toISOString().slice(0, 19).replace('T', ' ');
   if ($('clockUtc')) $('clockUtc').textContent = utcStr;
   if ($('clockSgt')) $('clockSgt').textContent = sgtStr;
+  if ($('snapMeta07')) {
+    const baseHourUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), now.getUTCHours(), 0, 0, 0);
+    const cands = [baseHourUtc + 7 * 60000, baseHourUtc + 37 * 60000, baseHourUtc + 67 * 60000];
+    const nextMs = cands.find((t) => t > now.getTime()) || cands[2];
+    const nextUtc = new Date(nextMs);
+    const minsLeft = Math.max(0, Math.ceil((nextMs - now.getTime()) / 60000));
+    const waitLabel = minsLeft <= 1 ? '<1m' : `${minsLeft}m`;
+    const hhmmUtc = nextUtc.toISOString().slice(11, 16) + ' UTC';
+    const hhmmSgt = new Date(nextMs + 8 * 3600000).toISOString().slice(11, 16) + ' SGT';
+    $('snapMeta07').textContent = `Next Update: ${hhmmUtc} / ${hhmmSgt} (in ${waitLabel})`;
+  }
 }
 tickLiveClock07();
 setInterval(tickLiveClock07, 1000);

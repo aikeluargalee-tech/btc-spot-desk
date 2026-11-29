@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=41">
+  <link rel="stylesheet" href="style.css?v=42">
 </head>
 <body>
   <div class="wrap">
@@ -34,9 +34,14 @@
     </div>
 
     <div class="clock-bar" id="liveClockBar" aria-live="off">
-      <span class="clock-item"><b>UTC</b> <span id="clockUtc">--:--:--</span></span>
-      <span class="clock-sep">|</span>
-      <span class="clock-item"><b>SGT (UTC+8)</b> <span id="clockSgt">--:--:--</span></span>
+      <div class="clock-row">
+        <span class="clock-item"><b>UTC</b> <span id="clockUtc">--:--:--</span></span>
+        <span class="clock-sep">|</span>
+        <span class="clock-item"><b>SGT (UTC+8)</b> <span id="clockSgt">--:--:--</span></span>
+      </div>
+      <div class="clock-next-update" id="snapMeta">
+        <div class="snap-line">Next Update: calculating…</div>
+      </div>
     </div>
 
     <div class="live-bar" id="liveTickerBanner">
@@ -63,9 +68,6 @@
             <li>Checks live market risks, spots common traps, and tells you in plain English whether to <b>act or stay safely in cash</b>.</li>
             <li>Copy live market data straight into <b>ChatGPT, Gemini, Claude, or Grok</b> for an instant second opinion.</li>
           </ul>
-        </div>
-        <div class="sub" id="snapMeta">
-          <div class="snap-line">Next Update: calculating…</div>
         </div>
       </div>
     </header>
@@ -413,7 +415,7 @@
   </div>
   <script src="lang.js?v=15"></script>
   <script src="traps.js?v=6"></script>
-  <script src="sr_map.js?v=11"></script>
+  <script src="sr_map.js?v=12"></script>
   <script src="prompts.js?v=4"></script>
   <script src="app.js?v=53"></script>
 </body>

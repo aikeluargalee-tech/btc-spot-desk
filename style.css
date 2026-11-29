@@ -216,18 +216,33 @@ html, body {
 
 .clock-bar {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px 12px;
+  gap: 3px;
   background: var(--panel-stripe);
   border: 1px solid var(--line-dark);
   box-shadow: 2px 2px 0 var(--shadow);
-  padding: 5px 10px;
+  padding: 6px 10px;
   margin-bottom: 10px;
   font-size: 10.5px;
   color: var(--text);
   font-variant-numeric: tabular-nums;
+}
+
+.clock-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.clock-next-update {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--warn);
+  text-align: center;
 }
 
 .clock-item b {
