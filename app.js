@@ -100,7 +100,7 @@ function renderHeaderLive() {
   $("liveFeed").textContent = LIVE.src ? `${String(liveLabel).toUpperCase()} · BTC/USDT` : String(snapLabel).toUpperCase();
 }
 
-function renderPartABox({ title, badgeText, badgeCls, leadTitle, leadBody, tiles }) {
+function renderPartABox({ title, badgeText, badgeCls, leadTitle, leadBody, tiles, subKey = "part_a_sub" }) {
   const tilesHtml = (tiles || []).map((t) => `
     <div class="stat">
       <div class="k" style="font-size:12px;">${esc(t.k)}</div>
@@ -116,7 +116,7 @@ function renderPartABox({ title, badgeText, badgeCls, leadTitle, leadBody, tiles
         </div>
         ${badgeText ? `<span class="badge ${esc(badgeCls || "")}">${esc(badgeText)}</span>` : ""}
       </div>
-      <p class="regime-part-sub">Automated platform rules only — calculated strictly from live market numbers (no AI judgment).</p>
+      <p class="regime-part-sub">${esc(tr(subKey, "Automated platform rules only — calculated strictly from live market numbers (no AI judgment)."))}</p>
     </div>
     <div class="regime-part-body">
       <div class="reject-box" style="margin-bottom:10px;font-size:12px;">
@@ -142,21 +142,21 @@ function renderSignalTab() {
   if ($("signalBeginnerBox")) {
     const sc0 = typeof reg.score === "number" ? reg.score : 50;
     const leadTitle = status === "FLAT"
-      ? "Stand Aside — No Futures Trade Qualified"
-      : `${status} Futures Setup Qualified`;
+      ? tr("sig_flat_title", "Stand Aside — No Futures Trade Qualified")
+      : `${status} ${tr("sig_act_suffix", "Futures Setup Qualified")}`;
     const leadBody = status === "FLAT"
-      ? "Current conditions fail one or more strict 9-point safety checks. Staying in cash protects your capital."
-      : `Strict 9-point rules passed on the 4H close (${reg.is_weekend_utc ? "weekend regime active" : "standard weekday regime"}).`;
+      ? tr("sig_flat_body", "Current conditions fail one or more strict 9-point safety checks. Staying in cash protects your capital.")
+      : `${reg.is_weekend_utc ? tr("sig_wk_on", "Weekend Mode Active") : tr("sig_wk_off", "Weekday Mode Active")} · 4H Close (${num(sc0, 1)}/100).`;
     $("signalBeginnerBox").innerHTML = renderPartABox({
-      title: "Should I Trade Futures Signals Right Now?",
+      title: tr("pa_sig_title", "Should I Trade Futures Signals Right Now?"),
       badgeText: `FUTURES · ${status}`,
       badgeCls: stBadge,
       leadTitle,
       leadBody,
       tiles: [
-        { k: "Active Signal", v: status === "FLAT" ? "FLAT (Wait in Cash)" : `${status} Active`, h: `Open Positions: ${(port.open_positions || []).length}` },
-        { k: "4H Regime Score", v: `${num(sc0, 1)} / 100`, h: `1D Bias: ${reg.daily_bias || "—"}` },
-        { k: "Evaluation Cadence", v: "4H Close Signal", h: reg.is_weekend_utc ? "Weekend Mode Active" : "Weekday Mode Active" },
+        { k: tr("sig_k_act", "Active Signal"), v: status === "FLAT" ? tr("sig_flat_val", "FLAT (Wait in Cash)") : `${status}`, h: `#${(port.open_positions || []).length}/1` },
+        { k: tr("sig_k_score", "4H Regime Score"), v: `${num(sc0, 1)} / 100`, h: `1D: ${reg.daily_bias || "—"}` },
+        { k: tr("sig_k_cad", "Evaluation Cadence"), v: tr("sig_cad_val", "4H Close Signal"), h: reg.is_weekend_utc ? tr("sig_wk_on", "Weekend Mode Active") : tr("sig_wk_off", "Weekday Mode Active") },
       ],
     });
   }
@@ -280,83 +280,61 @@ function renderRegimeTab() {
       const regCls = sr.bias === "BULLISH" ? "up" : (sr.bias === "BEARISH" || sr.bias === "CAPITULATION") ? "dn" : "warn";
       const REGIME_PLAIN = {
         R1: {
-          title: "Healthy Uptrend — Buyers Are In Control",
-          body: "Bitcoin is trending upward. Pullbacks toward floors are generally healthier than chasing green candles.",
+          title: tr("r_r1_title", "Healthy Uptrend — Buyers Are In Control"),
+          body: tr("r_r1_body", "Bitcoin is trending upward. Pullbacks toward floors are generally healthier than chasing green candles."),
         },
         R2: {
-          title: "Sideways Chop — Range-Bound Market",
-          body: "Price is bouncing inside a range without a clear trend. Buying in the middle often gets whipsawed.",
+          title: tr("r_r2_title", "Sideways Chop — Range-Bound Market"),
+          body: tr("r_r2_body", "Price is bouncing inside a range without a clear trend. Buying in the middle often gets whipsawed."),
         },
         R3: {
-          title: "Quiet Squeeze — Big Move Loading",
-          body: "Volatility is tightly coiled. A sharp breakout (up or down) can happen soon — avoid guessing early.",
+          title: tr("r_r3_title", "Quiet Squeeze — Big Move Loading"),
+          body: tr("r_r3_body", "Volatility is tightly coiled. A sharp breakout (up or down) can happen soon — avoid guessing early."),
         },
         R4: {
-          title: "Cascade / Deleveraging — Heavy Forced Selling",
-          body: "Rapid selling and leveraged liquidations are active. Don't try to catch a falling knife before price stabilizes.",
+          title: tr("r_r4_title", "Cascade / Deleveraging — Heavy Forced Selling"),
+          body: tr("r_r4_body", "Rapid selling and leveraged liquidations are active. Don't try to catch a falling knife before price stabilizes."),
         },
         R5: {
-          title: "Downtrend / Distribution — Sellers Have The Edge",
-          body: "The broader trend is pointing down. Staying patient in cash beats rushing into weak bounces.",
+          title: tr("r_r5_title", "Downtrend / Distribution — Sellers Have The Edge"),
+          body: tr("r_r5_body", "The broader trend is pointing down. Staying patient in cash beats rushing into weak bounces."),
         },
       };
       const plain = REGIME_PLAIN[sr.code] || {
         title: `${sr.name || "Market Regime"} (${sr.bias || "NEUTRAL"})`,
-        body: "Review trend direction and buying pressure below before deciding.",
+        body: tr("r_def_body", "Review trend direction and buying pressure below before deciding."),
       };
       const flowPlain = sr.flow_modifier === "SPOT_LED"
-        ? "Real BTC Buyers (Spot-Led)"
+        ? tr("r_flow_spot", "Real BTC Buyers (Spot-Led)")
         : sr.flow_modifier === "LEVERAGE_LED"
-          ? "Borrowed-Money Futures (Higher Whip-Saw Risk)"
-          : "Mixed Spot & Futures";
-      const d1Txt = ts.daily_bias === "BULL" ? "1D Uptrend" : ts.daily_bias === "BEAR" ? "1D Downtrend" : "1D Neutral";
+          ? tr("r_flow_lev", "Borrowed-Money Flows (Higher Whipsaw Risk)")
+          : tr("r_flow_mix", "Mixed Spot & Derivatives");
+      const d1Txt = ts.daily_bias === "BULL" ? tr("d1_up", "1D Uptrend") : ts.daily_bias === "BEAR" ? tr("d1_dn", "1D Downtrend") : tr("d1_neu", "1D Neutral");
       const h4Txt = ts.h4_structure === "BULLISH_HH_HL"
-        ? "4H Bouncing Up"
+        ? tr("h4_up", "4H Bouncing Up")
         : ts.h4_structure === "BEARISH_LH_LL"
-          ? "4H Sliding Down"
-          : "4H Sideways";
+          ? tr("h4_dn", "4H Sliding Down")
+          : tr("h4_side", "4H Sideways");
       const volPlain = sr.volatility_modifier === "HIGH" || sr.volatility_modifier === "EXTREME"
-        ? `${sr.volatility_modifier} (Fast Swings)`
-        : `${sr.volatility_modifier || "NORMAL"} Speed`;
+        ? `${sr.volatility_modifier}`
+        : `${sr.volatility_modifier || "NORMAL"}`;
       const spotBuyStr = sr.spot_taker_buy_ratio_24h != null
-        ? `${(sr.spot_taker_buy_ratio_24h * 100).toFixed(1)}% Taker Buys`
+        ? `${(sr.spot_taker_buy_ratio_24h * 100).toFixed(1)}% ${tr("r_taker_buys", "Taker Buys")}`
         : "—";
 
       $("regimeBeginnerBox").className = "card regime-part-card";
-      $("regimeBeginnerBox").innerHTML = `
-        <div class="regime-part-banner">
-          <div class="hub-card-top" style="margin-bottom:4px;">
-            <div class="regime-part-head" style="margin-bottom:0;">
-              <span class="badge part-a-badge">PART A</span>
-              <h2 class="regime-part-title-dark">What Is Bitcoin Doing Right Now?</h2>
-            </div>
-            <span class="badge ${regCls}">${esc(sr.code)} · ${esc(sr.bias || "NEUTRAL")}</span>
-          </div>
-          <p class="regime-part-sub">Automated platform rules only — calculated strictly from live market numbers (no AI judgment).</p>
-        </div>
-        <div class="regime-part-body">
-          <div class="reject-box" style="margin-bottom:10px;font-size:12px;">
-            <b>${esc(plain.title)}:</b> ${esc(plain.body)}
-          </div>
-          <div class="grid-3">
-            <div class="stat">
-              <div class="k" style="font-size:12px;">Trend Direction</div>
-              <div class="v" style="font-size:12px;">${esc(d1Txt)} · ${esc(h4Txt)}</div>
-              <div class="hint" style="font-size:12px;">1D = big picture · 4H = short-term</div>
-            </div>
-            <div class="stat">
-              <div class="k" style="font-size:12px;">Who Is Driving Price?</div>
-              <div class="v" style="font-size:12px;">${esc(flowPlain)}</div>
-              <div class="hint" style="font-size:12px;">24H Spot Flow: ${esc(spotBuyStr)}</div>
-            </div>
-            <div class="stat">
-              <div class="k" style="font-size:12px;">Price Swing Speed</div>
-              <div class="v" style="font-size:12px;">${esc(volPlain)}</div>
-              <div class="hint" style="font-size:12px;">${kp?.active_count ?? 0} Active Candle Signal(s)</div>
-            </div>
-          </div>
-        </div>
-      `;
+      $("regimeBeginnerBox").innerHTML = renderPartABox({
+        title: tr("pa_regime_title", "What Is Bitcoin Doing Right Now?"),
+        badgeText: `${sr.code} · ${sr.bias || "NEUTRAL"}`,
+        badgeCls: regCls,
+        leadTitle: plain.title,
+        leadBody: plain.body,
+        tiles: [
+          { k: tr("r_k_trend", "Trend Direction"), v: `${d1Txt} · ${h4Txt}`, h: tr("r_h_trend", "1D = big picture · 4H = short-term") },
+          { k: tr("r_k_flow", "Who Is Driving Price?"), v: flowPlain, h: `${tr("r_spot_flow", "24H Spot Flow")}: ${spotBuyStr}` },
+          { k: tr("r_k_speed", "Price Swing Speed"), v: volPlain, h: `${kp?.active_count ?? 0} ${tr("r_cand_sigs", "Active Candle Signal(s)")}` },
+        ],
+      });
     }
   }
 
@@ -533,11 +511,11 @@ function renderSpotTab() {
   if (!sm || sm.data_quality !== "LIVE" || !sm.metrics) {
     if ($("spotBeginnerBox")) {
       $("spotBeginnerBox").innerHTML = renderPartABox({
-        title: "Where Are Big Trader Traps & Spot Zones?",
+        title: tr("pa_spot_title", "Where Are Big Trader Traps & Spot Zones?"),
         badgeText: "UNAVAILABLE",
         badgeCls: "warn",
-        leadTitle: "Spot Magnet Data Unavailable",
-        leadBody: "Live liquidation magnet data is not ready in this snapshot.",
+        leadTitle: tr("sp_unavail_t", "Spot Magnet Data Unavailable"),
+        leadBody: tr("sp_unavail_b", "Live liquidation magnet data is not ready in this snapshot."),
         tiles: [],
       });
     }
@@ -557,21 +535,21 @@ function renderSpotTab() {
   const sigCls = sig.startsWith("LOOP A") ? "up" : sig.startsWith("LOOP B") ? "dn" : "warn";
 
   if ($("spotBeginnerBox")) {
-    const lsceAct = lsce.trigger_active ? "SWEEP ACTIVE" : "No Sweep Trigger";
+    const lsceAct = lsce.trigger_active ? tr("sp_sweep_on", "SWEEP ACTIVE") : tr("sp_sweep_off", "No Sweep Trigger");
     const upperPx = mag.nearest_upper_cluster?.price_level ?? mag.nearest_short_liq_cluster?.price ?? null;
     const lowerPx = mag.nearest_lower_cluster?.price_level ?? mag.nearest_long_liq_cluster?.price ?? null;
     const nearAbove = upperPx != null ? `$${num(upperPx, 0)}` : "—";
     const nearBelow = lowerPx != null ? `$${num(lowerPx, 0)}` : "—";
     $("spotBeginnerBox").innerHTML = renderPartABox({
-      title: "Where Are Big Trader Traps & Spot Zones?",
+      title: tr("pa_spot_title", "Where Are Big Trader Traps & Spot Zones?"),
       badgeText: sig,
       badgeCls: sigCls,
       leadTitle: `${diag.name || "Spot Regime"} (${sig})`,
       leadBody: dibse.actionable_trade_instruction || diag.plain_english_verdict || "Hold both buckets until a clear sweep or regime shift triggers.",
       tiles: [
-        { k: "Bucket Signal", v: sig, h: "Rule-based bucket status" },
-        { k: "Forced-Buy Zone Above", v: nearAbove, h: "Short liquidation magnet" },
-        { k: "Forced-Sell Zone Below", v: nearBelow, h: `Long magnet · ${lsceAct}` },
+        { k: tr("sp_k_sig", "Bucket Signal"), v: sig, h: tr("sp_h_sig", "Rule-based bucket status") },
+        { k: tr("sp_k_above", "Forced-Buy Zone Above"), v: nearAbove, h: tr("sp_h_above", "Short liquidation magnet") },
+        { k: tr("sp_k_below", "Forced-Sell Zone Below"), v: nearBelow, h: `${tr("sp_h_below_pre", "Long magnet")} · ${lsceAct}` },
       ],
     });
   }
@@ -699,11 +677,11 @@ function renderRhymeTab() {
   if (!cr || cr.meta?.status === "unavailable" || !cr.diagnostics) {
     if ($("rhymeBeginnerBox")) {
       $("rhymeBeginnerBox").innerHTML = renderPartABox({
-        title: "What Happened in Similar Past Markets?",
+        title: tr("pa_rhyme_title", "What Happened in Similar Past Markets?"),
         badgeText: "UNAVAILABLE",
         badgeCls: "warn",
-        leadTitle: "Historical Archive Unavailable",
-        leadBody: "Historical analogue matching is not available in this snapshot.",
+        leadTitle: tr("rh_unavail", "Historical Archive Unavailable"),
+        leadBody: tr("rh_unavail", "Historical analogue matching is not available in this snapshot."),
         tiles: [],
       });
     }
@@ -751,25 +729,25 @@ function renderRhymeTab() {
     const s24 = afterMap?.["24h"] || {};
     const s72 = afterMap?.["72h"] || {};
     const leadTitle = qRaw === "solid"
-      ? `Solid Historical Match (${nAnalogs} Past Cases)`
+      ? `${tr("rh_solid", "Solid Historical Match")} (${nAnalogs} ${tr("rh_cases", "Past Cases")})`
       : qRaw === "moderate"
-        ? `Moderate Historical Match (${nAnalogs} Past Cases)`
-        : `Thin Sample Warning (Only ${nAnalogs} Past Cases)`;
+        ? `${tr("rh_mod", "Moderate Historical Match")} (${nAnalogs} ${tr("rh_cases", "Past Cases")})`
+        : `${tr("rh_thin", "Thin Sample Warning")} (${nAnalogs} ${tr("rh_cases", "Past Cases")})`;
     const leadBody = posture.includes("POSITIVE")
-      ? "In past setups that looked like today, Bitcoin leaned slightly positive over the next 24–72h (history is context only, not a guarantee)."
+      ? tr("rh_pos_body", "In past setups that looked like today, Bitcoin leaned slightly positive over the next 24–72h (history is context only, not a guarantee).")
       : posture.includes("NEGATIVE")
-        ? "In past setups that looked like today, Bitcoin leaned slightly weak over the next 24–72h (history is context only, not a guarantee)."
-        : "Past setups that looked like today showed mixed/choppy follow-through — no strong historical edge either way.";
+        ? tr("rh_neg_body", "In past setups that looked like today, Bitcoin leaned slightly weak over the next 24–72h (history is context only, not a guarantee).")
+        : tr("rh_neu_body", "Past setups that looked like today showed mixed/choppy follow-through — no strong historical edge either way.");
     $("rhymeBeginnerBox").innerHTML = renderPartABox({
-      title: "What Happened in Similar Past Markets?",
+      title: tr("pa_rhyme_title", "What Happened in Similar Past Markets?"),
       badgeText: `${qRaw.toUpperCase()} · n=${nAnalogs}`,
       badgeCls: qCls,
       leadTitle,
       leadBody,
       tiles: [
-        { k: "Sample Quality", v: `${qRaw.toUpperCase()} (${nAnalogs} matches)`, h: `Lens: ${activeLensName}` },
-        { k: "Next 24H Typical Move", v: s24.median_pct != null ? pct(s24.median_pct, 2) : "—", h: s24.up_share != null ? `${num(s24.up_share, 0)}% ended higher` : "—" },
-        { k: "Next 72H Typical Move", v: s72.median_pct != null ? pct(s72.median_pct, 2) : "—", h: s72.up_share != null ? `${num(s72.up_share, 0)}% ended higher` : "—" },
+        { k: tr("rh_k_qual", "Sample Quality"), v: `${qRaw.toUpperCase()} (${nAnalogs} ${tr("rh_matches", "matches")})`, h: activeLensName },
+        { k: tr("rh_k_24h", "Next 24H Typical Move"), v: s24.median_pct != null ? pct(s24.median_pct, 2) : "—", h: s24.up_share != null ? `${num(s24.up_share, 0)}% ${tr("rh_higher", "ended higher")}` : "—" },
+        { k: tr("rh_k_72h", "Next 72H Typical Move"), v: s72.median_pct != null ? pct(s72.median_pct, 2) : "—", h: s72.up_share != null ? `${num(s72.up_share, 0)}% ${tr("rh_higher", "ended higher")}` : "—" },
       ],
     });
   }
@@ -996,63 +974,42 @@ function renderNewsTab() {
     const fg0 = cp0.cmc_fear_greed || {};
     const macroPlain = status === "RISK_ON"
       ? {
-          title: "Supportive Macro Backdrop",
-          body: "Stocks, dollar, and volatility are leaning supportive for Bitcoin right now, with no immediate macro headwind.",
+          title: tr("n_on_title", "Supportive Macro Backdrop"),
+          body: tr("n_on_body", "Stocks, dollar, and volatility are leaning supportive for Bitcoin right now, with no immediate macro headwind."),
         }
       : status === "RISK_OFF"
         ? {
-            title: "Cautious / Risk-Off Backdrop",
-            body: "A firmer US dollar, higher yields, or elevated volatility is putting pressure on risk assets like Bitcoin.",
+            title: tr("n_off_title", "Cautious / Risk-Off Backdrop"),
+            body: tr("n_off_body", "A firmer US dollar, higher yields, or elevated volatility is putting pressure on risk assets like Bitcoin."),
           }
         : {
-            title: "Mixed Macro Signals",
-            body: "Traditional markets (dollar, yields, and stocks) are sending mixed signals — neither a strong tailwind nor a clear panic.",
+            title: tr("n_mix_title", "Mixed Macro Signals"),
+            body: tr("n_mix_body", "Traditional markets (dollar, yields, and stocks) are sending mixed signals — neither a strong tailwind nor a clear panic."),
           };
-    const evTileVal = mb.blackout_active ? "BLACKOUT ACTIVE (≤60m)" : "Clear (No ≤60m Blackout)";
+    const evTileVal = mb.blackout_active ? tr("n_ev_blk", "BLACKOUT ACTIVE (≤60m)") : tr("n_ev_clr", "Clear (No ≤60m Blackout)");
     const evTileHint = nextHigh
-      ? `Next: ${nextHigh.title} (${nextHigh.minutes_away > 0 ? "in " + Math.round(nextHigh.minutes_away) + "m" : Math.round(nextHigh.minutes_away) + "m"})`
-      : "No major USD release in next 7d";
-    const wallStVal = status === "RISK_ON" ? "Supportive (Risk-On)" : status === "RISK_OFF" ? "Cautious (Risk-Off)" : "Mixed / Neutral";
+      ? `${tr("n_next_pfx", "Next:")} ${nextHigh.title} (${nextHigh.minutes_away > 0 ? tr("in_prefix", "in") + " " + Math.round(nextHigh.minutes_away) + "m" : Math.round(nextHigh.minutes_away) + "m"})`
+      : tr("n_ev_none", "No major USD release in next 7d");
+    const wallStVal = status === "RISK_ON" ? tr("n_mood_on", "Supportive (Risk-On)") : status === "RISK_OFF" ? tr("n_mood_off", "Cautious (Risk-Off)") : tr("n_mood_mix", "Mixed / Neutral");
     const dxyVal = xa.dxy?.value != null ? `DXY ${num(xa.dxy.value, 2)}` : "DXY —";
     const vixVal = xa.vix?.value != null ? `VIX ${num(xa.vix.value, 2)}` : "VIX —";
     const etf5Val = ce0.btc_5d_sum_usd_m != null ? `5D BTC ETF: $${num(ce0.btc_5d_sum_usd_m, 1)}M` : "5D BTC ETF: —";
     const st7Val = st0.chg7d_pct != null ? `Stables 7D: ${pct(st0.chg7d_pct, 2)}` : "Stables 7D: —";
     const fgVal = fg0.score != null ? `F&G: ${fg0.score}/100` : "F&G: —";
 
-    $("newsBeginnerBox").innerHTML = `
-      <div class="regime-part-banner">
-        <div class="hub-card-top" style="margin-bottom:4px;">
-          <div class="regime-part-head" style="margin-bottom:0;">
-            <span class="badge part-a-badge">PART A</span>
-            <h2 class="regime-part-title-dark">What Is Macro &amp; News Saying Right Now?</h2>
-          </div>
-          <span class="badge ${stCls}">MACRO · ${esc(status.replace("_", "-"))}</span>
-        </div>
-        <p class="regime-part-sub">Automated platform rules only — calculated strictly from live market &amp; calendar numbers (no AI judgment).</p>
-      </div>
-      <div class="regime-part-body">
-        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">
-          <b>${esc(macroPlain.title)}:</b> ${esc(macroPlain.body)}
-        </div>
-        <div class="grid-3">
-          <div class="stat">
-            <div class="k" style="font-size:12px;">Economic Event Risk</div>
-            <div class="v" style="font-size:12px;">${esc(evTileVal)}</div>
-            <div class="hint" style="font-size:12px;">${esc(evTileHint)}</div>
-          </div>
-          <div class="stat">
-            <div class="k" style="font-size:12px;">Wall Street Mood</div>
-            <div class="v" style="font-size:12px;">${esc(wallStVal)}</div>
-            <div class="hint" style="font-size:12px;">${esc(dxyVal)} · ${esc(vixVal)}</div>
-          </div>
-          <div class="stat">
-            <div class="k" style="font-size:12px;">Institutional ETF &amp; Stables</div>
-            <div class="v" style="font-size:12px;">${esc(etf5Val)}</div>
-            <div class="hint" style="font-size:12px;">${esc(st7Val)} · ${esc(fgVal)}</div>
-          </div>
-        </div>
-      </div>
-    `;
+    $("newsBeginnerBox").innerHTML = renderPartABox({
+      title: tr("pa_news_title", "What Is Macro & News Saying Right Now?"),
+      badgeText: `MACRO · ${status.replace("_", "-")}`,
+      badgeCls: stCls,
+      leadTitle: macroPlain.title,
+      leadBody: macroPlain.body,
+      subKey: "part_a_news_sub",
+      tiles: [
+        { k: tr("n_k_ev", "Economic Event Risk"), v: evTileVal, h: evTileHint },
+        { k: tr("n_k_mood", "Wall Street Mood"), v: wallStVal, h: `${dxyVal} · ${vixVal}` },
+        { k: tr("n_k_etf", "Institutional ETF & Stables"), v: etf5Val, h: `${st7Val} · ${fgVal}` },
+      ],
+    });
   }
 
   const tileMeta = [
@@ -1417,8 +1374,8 @@ function getDeskModules() {
     : { badge: "FINAL DESK", badgeCls: "warn", status: "Final Decision Desk" };
 
   const HUB_INTRO_BULLETS_HTML = `<ul class="hub-intro-list">
-    <li>Checks live market risks, spots common traps, and tells you in plain English whether to <b>act or stay safely in cash</b>.</li>
-    <li>Copy live market data straight into <b>ChatGPT, Gemini, Claude, or Grok</b> for an instant second opinion.</li>
+    <li>${esc(tr("hub_bullet_1", "Checks live market risks, spots common traps, and tells you clearly whether to act or stay safely in cash."))}</li>
+    <li>${esc(tr("hub_bullet_2", "Copy live market data straight into ChatGPT, Gemini, Claude, or Grok for an instant second opinion."))}</li>
   </ul>`;
 
   return {
@@ -1426,7 +1383,7 @@ function getDeskModules() {
       tab: "hub",
       num: "HOME",
       code: "HUB",
-      title: "What is BTC Desktop v4?",
+      title: tr("hub_title", "What is BTC Desktop v4?"),
       scope: "",
       scopeCls: "",
       badge: "",
@@ -1434,137 +1391,137 @@ function getDeskModules() {
       purpose: "",
       purposeHtml: HUB_INTRO_BULLETS_HTML,
       status: srInfo.status,
-      desc: "Command Hub overview",
+      desc: tr("scope_home", "OVERVIEW"),
     },
     srmap: {
       tab: "srmap",
       num: "09",
       code: "09",
       title: tr("tab_srmap", "Final Decision Desk"),
-      scope: "DECISION DESK",
+      scope: tr("scope_srmap", "DECISION DESK"),
       scopeCls: "up",
       badge: srInfo.badge,
       badgeCls: srInfo.badgeCls,
-      purpose: "All-in-one market verdict: act, reduce size, or stay safely in cash.",
+      purpose: tr("purp_srmap", "All-in-one market verdict: act, reduce size, or stay safely in cash."),
       status: srInfo.status,
-      desc: "Final Decision Gate: Veto Priority + Regime & Flow Filters + S/R Staircase + Dual Magnets + Run Log.",
+      desc: tr("purp_srmap", "Final Decision Gate: Veto Priority + Regime & Flow Filters + S/R Staircase + Dual Magnets + Run Log."),
     },
     traps: {
       tab: "traps",
       num: "05",
       code: "05",
       title: tr("tab_traps", "Trap Checker"),
-      scope: "TRAP RADAR",
+      scope: tr("scope_traps", "TRAP RADAR"),
       scopeCls: "up",
       badge: trapBadge,
       badgeCls: trapBadgeCls,
-      purpose: "Check if you're walking into a common BTC spot mistake before clicking Buy or Sell.",
+      purpose: tr("purp_traps", "Check if you're walking into a common BTC spot mistake before clicking Buy or Sell."),
       status: trapStatus,
-      desc: "Check active market traps, scan your trade idea or chart call before clicking, or read the 16+1 Field Guide.",
+      desc: tr("purp_traps", "Check active market traps, scan your trade idea or chart call before clicking, or read the 16+1 Field Guide."),
     },
     news: {
       tab: "news",
       num: "02",
       code: "02",
       title: tr("tab_news", "News & Macro"),
-      scope: "MACRO & EVENTS",
+      scope: tr("scope_news", "MACRO & EVENTS"),
       scopeCls: "",
       badge: nmStatus,
       badgeCls: nmCls,
-      purpose: "Track major US releases (CPI, PCE, FOMC) and market-moving BTC headlines.",
+      purpose: tr("purp_news", "Track major US releases (CPI, PCE, FOMC) and market-moving BTC headlines."),
       status: `${(nm.headlines || []).length} Headlines · Next USD: ${nextEvt}`,
-      desc: "Curated BTC/macro feed, cross-asset pulse, ETF flow regime & USD event blackout calendar.",
+      desc: tr("purp_news", "Curated BTC/macro feed, cross-asset pulse, ETF flow regime & USD event blackout calendar."),
     },
     regime: {
       tab: "regime",
       num: "01",
       code: "01",
       title: tr("tab_f2", "Regime & Kline Patterns"),
-      scope: "MARKET CONTEXT",
+      scope: tr("scope_f2", "MARKET CONTEXT"),
       scopeCls: "",
       badge: sor.code ? `${sor.code}: ${sor.name || ""}`.trim() : "REGIME",
       badgeCls: sor.bias === "BULL" ? "up" : sor.bias === "BEAR" ? "dn" : "warn",
-      purpose: "See whether BTC is trending up, trending down, or chopping sideways on 4H and 1D.",
-      status: `${sor.name || "—"} · ${kp.active_count ?? 0} Active Kline Pattern(s)`,
-      desc: "5-State Regime Radar, 10 Kline Patterns, 11-Playbook & interactive 4H/1D chart.",
+      purpose: tr("purp_f2", "See whether BTC is trending up, trending down, or chopping sideways on 4H and 1D."),
+      status: `${sor.name || "—"} · ${kp.active_count ?? 0} ${tr("r_cand_sigs", "Active Candle Signal(s)")}`,
+      desc: tr("purp_f2", "5-State Regime Radar, 10 Kline Patterns, 11-Playbook & interactive 4H/1D chart."),
     },
     spot: {
       tab: "spot",
       num: "04",
       code: "04",
       title: tr("tab_spot", "Liquidation Magnets"),
-      scope: "MAGNET RADAR",
+      scope: tr("scope_spot", "MAGNET RADAR"),
       scopeCls: "up",
       badge: dibse.rotation || smReg.name || "SPOT",
       badgeCls: String(dibse.rotation || "").startsWith("USDT") ? "up" : "warn",
-      purpose: "Spot where leveraged liquidation clusters sit so you don't get caught in a stop-hunt.",
+      purpose: tr("purp_spot", "Spot where leveraged liquidation clusters sit so you don't get caught in a stop-hunt."),
       status: `${smReg.name || "—"} · ${etfReg?.regime ? "ETF " + etfReg.regime : "VWAP Radar"}`,
-      desc: "5-Regime Spot Radar, LSCE sweep gate, liquidation ladder & DIBSE rotation.",
+      desc: tr("purp_spot", "5-Regime Spot Radar, LSCE sweep gate, liquidation ladder & DIBSE rotation."),
     },
     rhyme: {
       tab: "rhyme",
       num: "03",
       code: "03",
       title: tr("tab_rhyme", "Market History Check"),
-      scope: "HISTORICAL ODDS",
+      scope: tr("scope_rhyme", "HISTORICAL ODDS"),
       scopeCls: "",
       badge: crDiag.posture_verdict ? `${crDiag.posture_verdict} (${crTier} N=${crN})` : `${crTier} N=${crN}`,
       badgeCls: crCls,
-      purpose: "Compare today's market setup against past BTC history to sanity-check your odds.",
+      purpose: tr("purp_rhyme", "Compare today's market setup against past BTC history to sanity-check your odds."),
       status: `+24h Med ${pct(cr24Med, 2)} · Project G: ${pmG?.active_cell?.reading || pmG?.status || "—"}`,
-      desc: "6D microstructure analogues, 8-Cell Project G matrix & Patient Money (H).",
+      desc: tr("purp_rhyme", "6D microstructure analogues, 8-Cell Project G matrix & Patient Money (H)."),
     },
     signal: {
       tab: "signal",
       num: "08",
       code: "08",
       title: tr("tab_f1", "Leverage Trade Signals"),
-      scope: "FUTURES SIGNALS",
+      scope: tr("scope_f1", "FUTURES SIGNALS"),
       scopeCls: "warn",
       badge: sigSt,
       badgeCls: sigCls,
-      purpose: "Automated 4H short-term futures swing model (max 1:2 leverage — advanced only).",
-      status: `Regime ${num(reg.score, 1)}/100 (${reg.bias || "—"}) · ${mtL?.summary_line || "4H Cycle"}`,
-      desc: "4H futures qualification checklist, order sizing & circuit breakers.",
+      purpose: tr("purp_f1", "Automated 4H short-term futures swing model — advanced only."),
+      status: `4H ${num(reg.score, 1)}/100 (${reg.bias || "—"}) · ${mtL?.summary_line || "4H Cycle"}`,
+      desc: tr("purp_f1", "4H futures qualification checklist, order sizing & circuit breakers."),
     },
     ledger: {
       tab: "ledger",
       num: "A1",
       code: "A1",
       title: tr("tab_f3", "Paper Ledger & Risk Calc"),
-      scope: "RISK CALCULATOR",
+      scope: tr("scope_f3", "RISK CALCULATOR"),
       scopeCls: "warn",
       badge: `PAPER DEMO · ${(port.open_positions || []).length}/1 OPEN`,
       badgeCls: "",
-      purpose: "Simulated trade ledger and position-size / stop-loss risk calculator.",
-      status: `Paper Demo · ${(port.open_positions || []).length}/1 Open · ${mtL ? mtL.day_of_week + " ~" + num(mtL.expected_day_range_pct, 2) + "% day" : "0.40% Risk"}`,
-      desc: "Interactive v4.0 futures sizing calculator & paper execution history.",
+      purpose: tr("purp_f3", "Simulated trade ledger and position-size / stop-loss risk calculator."),
+      status: `Paper Demo · ${(port.open_positions || []).length}/1 · ${mtL ? mtL.day_of_week + " ~" + num(mtL.expected_day_range_pct, 2) + "%" : "0.40%"}`,
+      desc: tr("purp_f3", "Interactive v4.0 futures sizing calculator & paper execution history."),
     },
     audit: {
       tab: "audit",
       num: "A2",
       code: "A2",
       title: tr("tab_f4", "Audit Log & Config"),
-      scope: "SYSTEM & PRIVACY",
+      scope: tr("scope_f4", "SYSTEM & PRIVACY"),
       scopeCls: "",
       badge: errs.length ? `${errs.length} FETCH NOTES` : "LIVE · 0 ERRORS",
       badgeCls: errs.length ? "warn" : "up",
-      purpose: "System health diagnostics, raw JSON export, and Privacy Policy.",
-      status: `Updated ${fmtUtcSgtCompact(STATE?.updated_at_utc)} · Raw JSON Export`,
-      desc: "Historical cycle audit log, frozen parameters & Privacy Policy.",
+      purpose: tr("purp_f4", "System health diagnostics, raw JSON export, and Privacy Policy."),
+      status: `${tr("updated_word", "Updated")} ${fmtUtcSgtCompact(STATE?.updated_at_utc)} · JSON`,
+      desc: tr("purp_f4", "Historical cycle audit log, frozen parameters & Privacy Policy."),
     },
     prompts: {
       tab: "prompts",
       num: "06",
       code: "06",
-      title: "AI Prompts Hub",
-      scope: "SPECIALIZED AI PROMPTS",
+      title: tr("tab_prompts", "AI Prompts Hub"),
+      scope: tr("scope_prompts", "SPECIALIZED AI PROMPTS"),
       scopeCls: "up",
-      badge: `${(window.DeskPromptsModule?.count ? window.DeskPromptsModule.count() : 1)} MASTER PROMPT${(window.DeskPromptsModule?.count ? window.DeskPromptsModule.count() : 1) === 1 ? "" : "S"}`,
+      badge: `${(window.DeskPromptsModule?.count ? window.DeskPromptsModule.count() : 1)} PROMPT${(window.DeskPromptsModule?.count ? window.DeskPromptsModule.count() : 1) === 1 ? "" : "S"}`,
       badgeCls: "",
-      purpose: "Standalone specialized master prompts for Grok, Perplexity, Gemini, Claude & ChatGPT — auto-stamped with UTC + SGT time.",
-      status: "Includes 6H BTC Disruption Scanner (+ ready for future master prompts)",
-      desc: "Curated copy-paste prompts separate from live-JSON tab tools.",
+      purpose: tr("purp_prompts", "Standalone specialized master prompts for Grok, Perplexity, Gemini, Claude & ChatGPT — auto-stamped with UTC + SGT time."),
+      status: tr("pc_prompts_stamp", "Auto-stamps exact UTC + SGT 6h window when copied."),
+      desc: tr("purp_prompts", "Curated copy-paste prompts separate from live-JSON tab tools."),
     },
   };
 }
@@ -1588,7 +1545,7 @@ function renderSnapMetaHtml() {
   const waitLabel = minsLeft <= 1 ? "<1m" : `${minsLeft}m`;
   const hhmmUtc = nextUtc.toISOString().slice(11, 16) + " UTC";
   const hhmmSgt = new Date(nextUtc.getTime() + 8 * 3600_000).toISOString().slice(11, 16) + " SGT";
-  return `<div class="snap-line">Next Update: ${esc(hhmmUtc)} / ${esc(hhmmSgt)} (in ${esc(waitLabel)})</div>`;
+  return `<div class="snap-line">${esc(tr("next_update_prefix", "Next Update:"))} ${esc(hhmmUtc)} / ${esc(hhmmSgt)} (${esc(tr("in_prefix", "in"))} ${esc(waitLabel)})</div>`;
 }
 
 function tickLiveClock() {
@@ -1668,27 +1625,27 @@ function renderNavDrawer() {
 
   host.innerHTML = `
     <div class="nav-drawer-head">
-      <span>// WORKSTATION MENU</span>
+      <span>${esc(tr("nav_menu_title", "// WORKSTATION MENU"))}</span>
       <button type="button" class="ws-ctrl-btn" id="btnCloseDrawer" aria-label="Close Navigation Menu">&#10005;</button>
     </div>
     <div class="nav-drawer-body">
       ${renderNavItem("hub")}
-      <div class="nav-group-lbl">Step-by-Step Desk (01–09)</div>
+      <div class="nav-group-lbl">${esc(tr("nav_step_lbl", "Step-by-Step Desk (01–09)"))}</div>
       ${["regime", "news", "rhyme", "spot", "traps", "prompts"].map(renderNavItem).join("")}
       <a class="nav-item nav-item-link" href="salam.html">
         <span class="nav-item-main">
           <span class="nav-item-code">07</span>
-          <span>3 Strategies Verdicts</span>
+          <span>${esc(tr("tab_salam", "3 Strategies Verdicts"))}</span>
         </span>
         <span class="badge ${esc(salamCls)}">${esc(salamBadge)}</span>
       </a>
       ${renderNavItem("signal")}
       ${renderNavItem("srmap")}
-      <div class="nav-group-lbl">Advanced · Calculator &amp; System</div>
+      <div class="nav-group-lbl">${esc(tr("nav_adv_lbl", "Advanced · Calculator & System"))}</div>
       ${["ledger", "audit"].map(renderNavItem).join("")}
     </div>
     <div class="nav-drawer-foot">
-      <span><a href="guides/">Guides</a> · <a href="privacy.html" data-i18n="privacy_lbl">${esc(tr("privacy_lbl", "Privacy Policy & Data Disclosure"))}</a></span>
+      <span><a href="guides/">${esc(tr("nav_guides", "Guides"))}</a> · <a href="privacy.html" data-i18n="privacy_lbl">${esc(tr("privacy_lbl", "Privacy Policy & Data Disclosure"))}</a></span>
       <span class="mut">KEYS [0/ESC]</span>
     </div>
   `;
@@ -1737,26 +1694,28 @@ function renderEntryHub() {
   const salamHubCls = SALAM_META?.exec_state === "FULL" || SALAM_META?.exec_state === "FULL-OKX"
     ? "up"
     : (SALAM_META?.exec_state === "PARTIAL" || SALAM_META?.exec_state === "MANUAL" ? "warn" : "");
-  const salamStamp = SALAM_META?.generated_at_utc ? ` · Updated ${fmtUtcSgtCompact(SALAM_META.generated_at_utc)}` : "";
+  const salamStamp = SALAM_META?.generated_at_utc ? ` · ${tr("updated_word", "Updated")} ${fmtUtcSgtCompact(SALAM_META.generated_at_utc)}` : "";
+  const curLang = window.DeskI18n?.getLang() || "en";
+  const langPrefix = curLang !== "en" ? `${curLang}/` : "";
 
   host.innerHTML = `
-    <div class="hub-section-lbl">Step-by-Step Analysis (01 → 06)</div>
+    <div class="hub-section-lbl">${esc(tr("hub_sec_1", "Step-by-Step Analysis (01 → 06)"))}</div>
     <div class="hub-grid">
       ${["regime", "news", "rhyme", "spot", "traps", "prompts"].map(renderCard).join("")}
     </div>
 
-    <div class="hub-section-lbl">Final Verdicts &amp; Execution Desk (07 → 09)</div>
+    <div class="hub-section-lbl">${esc(tr("hub_sec_2", "Final Verdicts & Execution Desk (07 → 09)"))}</div>
     <div class="hub-verdict-stack">
       <a class="hub-featured-card salam-card" href="salam.html">
         <div class="hub-card-top">
           <div class="hub-card-left">
             <span class="hub-num">[07]</span>
-            <span class="hub-title">3 STRATEGIES VERDICTS</span>
+            <span class="hub-title">${esc(tr("tab_salam", "3 STRATEGIES VERDICTS"))}</span>
           </div>
           <span class="badge ${esc(salamHubCls)}">${esc(salamHubBadge)}</span>
         </div>
-        <div class="hub-status">&#9658; Strategy 1: Tactical Flow (Volume Profile + 1H Sweep) &middot; Strategies 2 &amp; 3: 80/20 Spot Shield (Split Bar, Risk Audit &amp; Cheat Sheet)${esc(salamStamp)}</div>
-        <div class="hub-desc">Dedicated page combining Strategy 1 (Tactical Flow) + Strategies 2 &amp; 3 (Trend Shield &amp; Breakout Squeeze) in one place.</div>
+        <div class="hub-status">&#9658; ${esc(tr("salam_status_line", "Strategy 1: Tactical Flow · Strategies 2 & 3: 80/20 Spot Shield"))}${esc(salamStamp)}</div>
+        <div class="hub-desc">${esc(tr("purp_salam", "Combined page uniting Strategy 1 (Tactical Flow) + Strategies 2 & 3 (Trend Shield & Breakout Squeeze) in one place."))}</div>
       </a>
 
       <button type="button" class="hub-featured-card" data-open-tab="signal">
@@ -1786,8 +1745,8 @@ function renderEntryHub() {
 
     <details class="hub-advanced-drawer" id="hubAdvancedDrawer" ${HUB_ADV_OPEN ? "open" : ""}>
       <summary class="hub-adv-summary">
-        <span>Advanced · Risk Calculator &amp; System Tools (A1 · A2)</span>
-        <span class="badge">TAP TO EXPAND</span>
+        <span>${esc(tr("hub_adv_summary", "Advanced · Risk Calculator & System Tools (A1 · A2)"))}</span>
+        <span class="badge">${esc(tr("tap_expand", "TAP TO EXPAND"))}</span>
       </summary>
       <div class="hub-adv-body">
         <div class="hub-grid">
@@ -1797,7 +1756,7 @@ function renderEntryHub() {
     </details>
 
     <div class="hub-footer">
-      <span><a href="guides/">Guides</a> &middot; <a href="guides/spot-traps/">17 Traps</a> &middot; <a href="faq.html">FAQ</a> &middot; <a href="about.html">About</a> &middot; <a href="disclaimer.html">Disclaimer</a> &middot; <a href="privacy.html" data-i18n="privacy_lbl">${esc(tr("privacy_lbl", "Privacy Policy & Data Disclosure"))}</a></span>
+      <span><a href="${langPrefix}guides/">${esc(tr("hub_footer_guides", "Guides"))}</a> &middot; <a href="${langPrefix}guides/spot-traps/">${esc(tr("hub_footer_traps", "17 Traps"))}</a> &middot; <a href="${langPrefix}faq.html">${esc(tr("hub_footer_faq", "FAQ"))}</a> &middot; <a href="${langPrefix}about.html">${esc(tr("hub_footer_about", "About"))}</a> &middot; <a href="${langPrefix}disclaimer.html">${esc(tr("hub_footer_disclaimer", "Disclaimer"))}</a> &middot; <a href="${langPrefix}privacy.html" data-i18n="privacy_lbl">${esc(tr("privacy_lbl", "Privacy Policy & Data Disclosure"))}</a></span>
     </div>
   `;
 }
@@ -2445,7 +2404,7 @@ function bindEvents() {
       if (meta && meta.code !== "en") {
         promptText = `**Response Language:** Respond strictly in ${meta.aiName} while keeping all macro numbers, dates, and headline facts exact.\n\n` + promptText;
       }
-      copyTextWithFeedback(promptText, "Copied News & Macro Prompt + JSON!", "newsActionMsg");
+      copyTextWithFeedback(promptText, tr("copied_news_ai", "Copied News & Macro Prompt + JSON!"), "newsActionMsg");
     };
   }
   if ($("rhymeLensSeg")) {
@@ -2488,7 +2447,7 @@ function bindEvents() {
       if (meta && meta.code !== "en") {
         promptText = `**Response Language:** Respond strictly in ${meta.aiName} while keeping all historical numbers and JSON values exact.\n\n` + promptText;
       }
-      copyTextWithFeedback(promptText, "Copied History Check Prompt + JSON!", "rhymeActionMsg");
+      copyTextWithFeedback(promptText, tr("copied_rhyme_ai", "Copied History Check Prompt + JSON!"), "rhymeActionMsg");
     };
   }
   $("chartSeg").addEventListener("click", (e) => {
@@ -2513,7 +2472,7 @@ function bindEvents() {
     if (meta && meta.code !== "en") {
       promptText = `**Response Language:** Respond strictly in ${meta.aiName} while keeping all BTC prices, levels, and JSON field values exact.\n\n` + promptText;
     }
-    copyTextWithFeedback(promptText, "Copied Regime Prompt + JSON!", msgTargetId);
+    copyTextWithFeedback(promptText, tr("copied_regime_ai", "Copied Regime Prompt + JSON!"), msgTargetId);
   };
   if ($("btnCopyRegimeAi")) {
     $("btnCopyRegimeAi").onclick = () => copyRegimePlainPrompt("regimeAiMsg");
@@ -2564,18 +2523,13 @@ function bindEvents() {
       if (meta && meta.code !== "en") {
         promptText = `**Response Language:** Respond strictly in ${meta.aiName} while keeping all BTC prices and JSON values exact.\n\n` + promptText;
       }
-      copyTextWithFeedback(promptText, "Copied Spot & Magnet Prompt + JSON!", "spotActionMsg");
+      copyTextWithFeedback(promptText, tr("copied_spot_ai", "Copied Spot & Magnet Prompt + JSON!"), "spotActionMsg");
     };
   }
   window.onDeskLangChanged = () => {
-    renderHeaderLive();
-    renderPageHeader(ACTIVE_VIEW);
+    tickLiveClock();
+    renderAllTabsFromState();
     syncModuleChrome(ACTIVE_VIEW);
-    renderNavDrawer();
-    renderEntryHub();
-    if (ACTIVE_VIEW === "prompts") window.DeskPromptsModule?.renderLibrary("promptsRoot", copyTextWithFeedback);
-    if (ACTIVE_VIEW === "traps") window.SpotTrapsModule?.render(STATE);
-    if (ACTIVE_VIEW === "srmap") window.SrMapModule?.render(STATE);
   };
   $("btnDlJson").onclick = () => {
     const u = URL.createObjectURL(new Blob([JSON.stringify(STATE, null, 2)], { type: "application/json" }));

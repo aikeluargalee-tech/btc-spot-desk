@@ -846,8 +846,8 @@ ${JSON.stringify(packet, null, 2)}
           </div>
 
           <div class="actions">
-            <button type="button" class="btn btn-primary" id="btnRunTrapScan">[Scan My Decision Now]</button>
-            <button type="button" class="btn" id="btnResetTrapScan">[Clear Inputs]</button>
+            <button type="button" class="btn btn-primary" id="btnRunTrapScan">${escHtml(window.DeskI18n?.t("tr_btn_scan", "[Scan My Decision Now]") || "[Scan My Decision Now]")}</button>
+            <button type="button" class="btn" id="btnResetTrapScan">${escHtml(window.DeskI18n?.t("tr_btn_reset", "[Clear Inputs]") || "[Clear Inputs]")}</button>
           </div>
         </div>
       </div>
@@ -1016,7 +1016,7 @@ ${JSON.stringify(packet, null, 2)}
     return `
       <div class="card trap-reader">
         <div class="trap-reader-nav">
-          <button type="button" class="btn" id="btnTrapBackLib">&larr; Back to Library (16+1)</button>
+          <button type="button" class="btn" id="btnTrapBackLib">${escHtml(window.DeskI18n?.t("tr_btn_back", "← Back to Library (16+1)") || "← Back to Library (16+1)")}</button>
           <div class="actions">
             ${prevIt ? `<button type="button" class="btn" data-open-trap="${escHtml(prevIt.id)}">&lsaquo; #${escHtml(prevIt.code)}</button>` : ""}
             ${nextIt ? `<button type="button" class="btn" data-open-trap="${escHtml(nextIt.id)}">#${escHtml(nextIt.code)} &rsaquo;</button>` : ""}
@@ -1097,6 +1097,7 @@ ${JSON.stringify(packet, null, 2)}
     }));
     const activeList = mapIds(radar.activeIds);
     const watchList = mapIds(radar.watchIds);
+    const tr = (k, fb) => (window.DeskI18n ? window.DeskI18n.t(k, fb) : fb) || fb;
     const activeNames = activeList.slice(0, 2).map((t) => `#${t.id} ${t.title}`).join(", ") || "None triggered";
     const watchNames = watchList.slice(0, 2).map((t) => `#${t.id} ${t.title}`).join(", ") || "None on watch";
     const leadTitle = activeList.length > 0
@@ -1105,10 +1106,10 @@ ${JSON.stringify(packet, null, 2)}
         ? `${watchList.length} Caution Watch(es) — Stay Selective`
         : "No Major Market Traps Triggered";
     const leadBody = activeList.length > 0
-      ? `Active warning(s): ${activeNames}. Double-check your entry in Part C before buying or selling.`
+      ? `${tr("tr_warn_pfx", "Active warning(s):")} ${activeNames}. ${tr("tr_warn_sfx", "Double-check your entry in Part C before buying or selling.")}`
       : watchList.length > 0
         ? `Watchlist item(s): ${watchNames}. Avoid rushing into mid-range entries.`
-        : "Live trap rules show normal conditions. Still use the Part C scanner before placing any order.";
+        : tr("tr_clear_body", "Live trap rules show normal conditions. Still use the Part C scanner before placing any order.");
 
     host.innerHTML = `
       <div class="card regime-part-card" id="trapsBeginnerBox">
@@ -1116,11 +1117,11 @@ ${JSON.stringify(packet, null, 2)}
           <div class="hub-card-top" style="margin-bottom:4px;">
             <div class="regime-part-head" style="margin-bottom:0;">
               <span class="badge part-a-badge">PART A</span>
-              <h2 class="regime-part-title-dark">Are Any Bitcoin Traps Active Right Now?</h2>
+              <h2 class="regime-part-title-dark">${escHtml(tr("pa_traps_title", "Are Any Bitcoin Traps Active Right Now?"))}</h2>
             </div>
             <span class="badge ${escHtml(tl.cls)}">${escHtml(tl.color)} · ${activeList.length} ACTIVE</span>
           </div>
-          <p class="regime-part-sub">Automated platform rules only — calculated strictly from live market numbers (no AI judgment).</p>
+          <p class="regime-part-sub">${escHtml(tr("part_a_sub", "Automated platform rules only — calculated strictly from live market numbers (no AI judgment)."))}</p>
         </div>
         <div class="regime-part-body">
           <div class="reject-box" style="margin-bottom:10px;font-size:12px;">
@@ -1150,13 +1151,13 @@ ${JSON.stringify(packet, null, 2)}
         <div class="regime-part-banner">
           <div class="regime-part-head">
             <span class="badge part-b-badge">PART B</span>
-            <h2 class="regime-part-title-dark">Ask an AI for a Deeper Breakdown</h2>
+            <h2 class="regime-part-title-dark">${escHtml(tr("part_b_title", "Ask an AI for a Deeper Breakdown"))}</h2>
           </div>
-          <p class="regime-part-sub">Copy this packet into ChatGPT, Gemini, Claude, Grok, DeepSeek, or Kimi for a fuller, context-aware explanation beyond fixed rules.</p>
+          <p class="regime-part-sub">${escHtml(tr("part_b_sub", "Copy this packet into ChatGPT, Gemini, Claude, Grok, DeepSeek, or Kimi for a fuller, context-aware explanation beyond fixed rules."))}</p>
         </div>
         <div class="regime-part-body">
           <div class="actions">
-            <button type="button" class="btn btn-primary" id="btnCopyTrapsAi">[Copy Trap Check Prompt + JSON]</button>
+            <button type="button" class="btn btn-primary" id="btnCopyTrapsAi">${escHtml(tr("copy_traps_ai", "[Copy Trap Check Prompt + JSON]"))}</button>
             <span class="mut" id="trapsAiMsg" style="align-self:center;font-size:12px;"></span>
           </div>
         </div>
@@ -1166,15 +1167,15 @@ ${JSON.stringify(packet, null, 2)}
         <div class="regime-part-banner regime-part-banner-card">
           <div class="regime-part-head">
             <span class="badge part-c-badge">PART C</span>
-            <span class="regime-part-title-dark">Advanced Trap Radar, Trade Scanner &amp; 16+1 Field Guide</span>
+            <span class="regime-part-title-dark">${escHtml(tr("pc_traps_title", "Trap Radar, Decision Scanner & 16+1 Field Guides"))}</span>
           </div>
-          <p class="regime-part-sub">Interactive pre-trade trap scanner, 7 spot guardrails &amp; full 16+1 trap library.</p>
+          <p class="regime-part-sub">${escHtml(tr("pc_traps_sub", "Filter live BTC conditions, scan your own trade idea for common mistakes, and read full trap defenses."))}</p>
         </div>
         <div class="regime-advanced-body">
           <div class="trap-mode-bar">
             <div class="tabs" id="trapModeSeg" style="margin:0;">
-              <button type="button" class="tab-btn ${MODE === "scanner" ? "active" : ""}" data-trap-mode="scanner">1. Live Radar &amp; Decision Scanner</button>
-              <button type="button" class="tab-btn ${MODE === "library" ? "active" : ""}" data-trap-mode="library">2. Field Guide Library (16 Traps + B1)</button>
+              <button type="button" class="tab-btn ${MODE === "scanner" ? "active" : ""}" data-trap-mode="scanner">${escHtml(tr("tr_mode_scan", "1. Live Radar & Decision Scanner"))}</button>
+              <button type="button" class="tab-btn ${MODE === "library" ? "active" : ""}" data-trap-mode="library">${escHtml(tr("tr_mode_lib", "2. Field Guide Library (16 Traps + B1)"))}</button>
             </div>
             <button type="button" class="btn ${GUARDRAILS_OPEN ? "btn-primary" : ""}" id="btnToggleGuardrails">
               ${GUARDRAILS_OPEN ? "Hide" : "Show"} 7 Trading Guardrails
@@ -1226,14 +1227,16 @@ ${JSON.stringify(packet, null, 2)}
           ? `**Response Language:** Respond strictly in ${meta.aiName} while keeping all BTC prices and JSON values exact.\n\n`
           : "";
         const prompt = `${langPrefix}### ROLE & OBJECTIVE\nAct as a clear, patient Bitcoin Market Coach explaining active market traps to a beginner.\nSTRICT RULE: No futures leverage calls or financial advice. Explain in 4 short bullets what the triggered traps mean, why they matter at the current price/regime, and what mistake to avoid right now.\n\n\`\`\`json\n${JSON.stringify(payload, null, 2)}\n\`\`\``;
+        const copiedTxt = window.DeskI18n?.t("copied_traps_ai", "Copied Trap Check Prompt + JSON!") || "Copied Trap Check Prompt + JSON!";
+        const failTxt = window.DeskI18n?.t("copy_failed", "Copy failed — please allow clipboard access.") || "Copy failed — please allow clipboard access.";
         if (INIT_OPTS.copyWithFeedback) {
-          INIT_OPTS.copyWithFeedback(prompt, "Copied Trap Check Prompt + JSON!", "trapsAiMsg");
+          INIT_OPTS.copyWithFeedback(prompt, copiedTxt, "trapsAiMsg");
         } else {
           const msgEl = document.getElementById("trapsAiMsg");
           navigator.clipboard?.writeText(prompt).then(() => {
-            if (msgEl) msgEl.textContent = "Copied Trap Check Prompt + JSON!";
+            if (msgEl) msgEl.textContent = copiedTxt;
           }).catch(() => {
-            if (msgEl) msgEl.textContent = "Copy failed — please allow clipboard access.";
+            if (msgEl) msgEl.textContent = failTxt;
           });
         }
         return;

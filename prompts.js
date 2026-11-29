@@ -196,17 +196,18 @@ D. EXECUTIVE SUMMARY
     if (!categories.includes(ACTIVE_CAT)) ACTIVE_CAT = "ALL";
     const visible = ACTIVE_CAT === "ALL" ? DESK_PROMPTS : DESK_PROMPTS.filter((p) => p.category === ACTIVE_CAT);
 
+    const tr = (k, fb) => (window.DeskI18n ? window.DeskI18n.t(k, fb) : fb) || fb;
     host.innerHTML = `
       <div class="card regime-part-card" id="promptsBeginnerBox">
         <div class="regime-part-banner">
           <div class="hub-card-top" style="margin-bottom:4px;">
             <div class="regime-part-head" style="margin-bottom:0;">
               <span class="badge part-a-badge">PART A</span>
-              <h2 class="regime-part-title-dark">Which AI Prompt Should I Use?</h2>
+              <h2 class="regime-part-title-dark">${escHtml(tr("pa_prompts_title", "Which AI Prompt Should I Use?"))}</h2>
             </div>
-            <span class="badge up">${DESK_PROMPTS.length} PROMPTS READY</span>
+            <span class="badge up">${DESK_PROMPTS.length} PROMPT${DESK_PROMPTS.length === 1 ? "" : "S"} READY</span>
           </div>
-          <p class="regime-part-sub">Platform guide only — each prompt stamps live UTC + SGT time automatically when copied.</p>
+          <p class="regime-part-sub">${escHtml(tr("pa_prompts_sub", "Platform guide only — each prompt stamps live UTC + SGT time automatically when copied."))}</p>
         </div>
         <div class="regime-part-body">
           <div class="reject-box" style="margin-bottom:10px;font-size:12px;">
@@ -236,9 +237,9 @@ D. EXECUTIVE SUMMARY
         <div class="regime-part-banner">
           <div class="regime-part-head">
             <span class="badge part-b-badge">PART B</span>
-            <h2 class="regime-part-title-dark">Ask an AI for a Deeper Breakdown</h2>
+            <h2 class="regime-part-title-dark">${escHtml(tr("part_b_title", "Ask an AI for a Deeper Breakdown"))}</h2>
           </div>
-          <p class="regime-part-sub">Copy the featured prompt below or browse the full library in Part C to paste into ChatGPT, Gemini, Claude, Grok, DeepSeek, or Kimi.</p>
+          <p class="regime-part-sub">${escHtml(tr("pb_prompts_sub", "Copy the featured prompt below or browse the full library in Part C to paste into ChatGPT, Gemini, Claude, Grok, or Perplexity."))}</p>
         </div>
         <div class="regime-part-body">
           <div class="actions">
@@ -252,9 +253,9 @@ D. EXECUTIVE SUMMARY
         <div class="regime-part-banner regime-part-banner-card">
           <div class="regime-part-head">
             <span class="badge part-c-badge">PART C</span>
-            <span class="regime-part-title-dark">Full AI Prompt Collection &amp; Categories</span>
+            <span class="regime-part-title-dark">${escHtml(tr("pc_prompts_title", "Full AI Prompt Collection & Categories"))}</span>
           </div>
-          <p class="regime-part-sub">Filter by category, preview full prompt text, and copy with live UTC + SGT timestamps.</p>
+          <p class="regime-part-sub">${escHtml(tr("pc_prompts_sub", "Filter by category, preview full prompt text, and copy with live UTC + SGT timestamps."))}</p>
         </div>
         <div class="regime-advanced-body">
           <div class="card">
@@ -293,7 +294,7 @@ D. EXECUTIVE SUMMARY
                   <p class="mut" style="margin:4px 0 8px;">${escHtml(p.desc)}</p>
                   <div class="actions">
                     <button type="button" class="btn btn-primary" data-copy-prompt="${escHtml(p.id)}">${escHtml(p.buttonLabel)}</button>
-                    <span class="mut" id="promptMsg_${escHtml(p.id)}" style="align-self:center;">Auto-stamps exact UTC + SGT 6h window when copied.</span>
+                    <span class="mut" id="promptMsg_${escHtml(p.id)}" style="align-self:center;">${escHtml(tr("pc_prompts_stamp", "Auto-stamps exact UTC + SGT 6h window when copied."))}</span>
                   </div>
                   <div class="prompt-handoff">
                     <span class="mut"><b>Best with live search:</b></span>

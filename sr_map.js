@@ -1244,15 +1244,15 @@ ${JSON.stringify(payload, null, 2)}
           <div class="hub-card-top" style="margin-bottom:4px;">
             <div class="regime-part-head" style="margin-bottom:0;">
               <span class="badge part-a-badge">PART A</span>
-              <h2 class="regime-part-title-dark">Should I Act Today or Wait?</h2>
+              <h2 class="regime-part-title-dark">${escHtml(window.DeskI18n?.t("pa_sr_title", "Final Decision: Should I Act or Wait?") || "Final Decision: Should I Act or Wait?")}</h2>
             </div>
             <span class="badge ${verdictBadgeCls}">${escHtml(gate.verdict || "STAND ASIDE")}</span>
           </div>
-          <p class="regime-part-sub">Automated platform rules only — calculated strictly from live market numbers (no AI judgment).</p>
+          <p class="regime-part-sub">${escHtml(window.DeskI18n?.t("part_a_sub", "Automated platform rules only — calculated strictly from live market numbers (no AI judgment).") || "")}</p>
         </div>
         <div class="regime-part-body">
           <div class="reject-box" style="margin-bottom:10px;font-size:12px;">
-            <b>${escHtml(gate.verdict || "STAND ASIDE")}:</b> ${escHtml(gate.headline || gate.reason || "Check all filters and floor/ceiling levels below before buying or selling 1.0x spot.")}
+            <b>${escHtml(gate.verdict || "STAND ASIDE")}:</b> ${escHtml(gate.headline || gate.reason || "Check all filters and floor/ceiling levels below before buying or selling BTC.")}
           </div>
           <div class="grid-3">
             <div class="stat">
@@ -1278,14 +1278,14 @@ ${JSON.stringify(payload, null, 2)}
         <div class="regime-part-banner">
           <div class="regime-part-head">
             <span class="badge part-b-badge">PART B</span>
-            <h2 class="regime-part-title-dark">Ask an AI for a Deeper Breakdown</h2>
+            <h2 class="regime-part-title-dark">${escHtml(window.DeskI18n?.t("pb_sr_title", "Ask an AI for a Deeper Breakdown") || "Ask an AI for a Deeper Breakdown")}</h2>
           </div>
-          <p class="regime-part-sub">Copy this packet into ChatGPT, Gemini, Claude, Grok, DeepSeek, or Kimi for a fuller, context-aware explanation beyond fixed rules.</p>
+          <p class="regime-part-sub">${escHtml(window.DeskI18n?.t("part_b_sub", "Copy this packet into ChatGPT, Gemini, Claude, Grok, DeepSeek, or Kimi for a fuller, context-aware explanation beyond fixed rules.") || "")}</p>
         </div>
         <div class="regime-part-body">
           <div class="actions" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <button type="button" class="btn btn-primary" id="btnCopySrAi">[Copy Final Decision AI Prompt + JSON]</button>
+              <button type="button" class="btn btn-primary" id="btnCopySrAi">${escHtml(window.DeskI18n?.t("copy_sr_ai", "[Copy Final Decision AI Prompt + JSON]") || "[Copy Final Decision AI Prompt + JSON]")}</button>
               <span class="mut" id="srAiMsg" style="font-size:12px;"></span>
             </div>
             <span class="badge ${gate.isStale ? "dn" : (serverSr?.status === "LIVE" ? "up" : "warn")}">
@@ -1299,9 +1299,9 @@ ${JSON.stringify(payload, null, 2)}
         <div class="regime-part-banner regime-part-banner-card">
           <div class="regime-part-head">
             <span class="badge part-c-badge">PART C</span>
-            <span class="regime-part-title-dark">Advanced Cross-Desk Gate, S/R Staircase &amp; Dual Magnets</span>
+            <span class="regime-part-title-dark">${escHtml(window.DeskI18n?.t("pc_sr_title", "Advanced Cross-Desk Gate, S/R Staircase & Dual Magnets") || "")}</span>
           </div>
-          <p class="regime-part-sub">Full decision gate, flow filters, 1W–1H S/R staircase, CMC/modeled liquidation clusters &amp; run log.</p>
+          <p class="regime-part-sub">${escHtml(window.DeskI18n?.t("pc_sr_sub", "Selective evidence gate, multi-timeframe S/R staircase, live liquidation clusters & scenario log.") || "")}</p>
         </div>
         <div class="regime-advanced-body">
 
@@ -1311,8 +1311,8 @@ ${JSON.stringify(payload, null, 2)}
 
       <details class="card srmap-guide-card" id="srGuideDetails" ${GUIDE_OPEN ? "open" : ""}>
         <summary class="srmap-guide-summary">
-          <span>30-Second Beginner Guide: How to Read This Final Decision Page</span>
-          <span class="badge">TAP TO EXPAND</span>
+          <span>${escHtml(window.DeskI18n?.t("sr_guide_title", "30-Second Beginner Guide: How to Read This Final Decision Page") || "")}</span>
+          <span class="badge">${escHtml(window.DeskI18n?.t("tap_expand", "TAP TO EXPAND") || "TAP TO EXPAND")}</span>
         </summary>
         <div class="srmap-guide-body">
           <div><b>1. Read Block 1 First:</b> Look at the Decision Gate (<code>STAND ASIDE</code> / <code>REDUCED SIZE</code> / <code>ALIGNED</code>), why it says that, and the exact 4H candle closes needed.</div>
@@ -1514,7 +1514,7 @@ ${JSON.stringify(payload, null, 2)}
       if (e.target.closest("#btnCopySrAi")) {
         const refPrice = getRefPrice(LAST_STATE);
         const promptText = buildAiPrompt(LAST_STATE, refPrice);
-        INIT_OPTS.copyWithFeedback?.(promptText, "Copied Final Spot Decision AI Prompt + JSON!", "srAiMsg");
+        INIT_OPTS.copyWithFeedback?.(promptText, window.DeskI18n?.t("copied_sr_ai", "Copied Final Decision AI Prompt + JSON!") || "Copied Final Decision AI Prompt + JSON!", "srAiMsg");
         return;
       }
 
