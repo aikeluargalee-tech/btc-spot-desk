@@ -558,16 +558,18 @@ function renderSpotTab() {
 
   if ($("spotBeginnerBox")) {
     const lsceAct = lsce.trigger_active ? "SWEEP ACTIVE" : "No Sweep Trigger";
-    const nearAbove = mag.nearest_short_liq_cluster?.price ? `$${num(mag.nearest_short_liq_cluster.price, 0)}` : "—";
-    const nearBelow = mag.nearest_long_liq_cluster?.price ? `$${num(mag.nearest_long_liq_cluster.price, 0)}` : "—";
+    const upperPx = mag.nearest_upper_cluster?.price_level ?? mag.nearest_short_liq_cluster?.price ?? null;
+    const lowerPx = mag.nearest_lower_cluster?.price_level ?? mag.nearest_long_liq_cluster?.price ?? null;
+    const nearAbove = upperPx != null ? `$${num(upperPx, 0)}` : "—";
+    const nearBelow = lowerPx != null ? `$${num(lowerPx, 0)}` : "—";
     $("spotBeginnerBox").innerHTML = renderPartABox({
       title: "Where Are Big Trader Traps & Spot Zones?",
       badgeText: sig,
       badgeCls: sigCls,
       leadTitle: `${diag.name || "Spot Regime"} (${sig})`,
-      leadBody: dibse.actionable_trade_instruction || diag.plain_english_verdict || "Hold both 1.0x spot buckets until a clear sweep or regime shift triggers.",
+      leadBody: dibse.actionable_trade_instruction || diag.plain_english_verdict || "Hold both buckets until a clear sweep or regime shift triggers.",
       tiles: [
-        { k: "Spot Signal", v: sig, h: "Rule-based bucket status" },
+        { k: "Bucket Signal", v: sig, h: "Rule-based bucket status" },
         { k: "Forced-Buy Zone Above", v: nearAbove, h: "Short liquidation magnet" },
         { k: "Forced-Sell Zone Below", v: nearBelow, h: `Long magnet · ${lsceAct}` },
       ],
@@ -766,8 +768,8 @@ function renderRhymeTab() {
       leadBody,
       tiles: [
         { k: "Sample Quality", v: `${qRaw.toUpperCase()} (${nAnalogs} matches)`, h: `Lens: ${activeLensName}` },
-        { k: "Next 24H Typical Move", v: s24.median_pct != null ? pct(s24.median_pct, 2) : "—", h: s24.win_rate_pct != null ? `${num(s24.win_rate_pct, 0)}% ended higher` : "—" },
-        { k: "Next 72H Typical Move", v: s72.median_pct != null ? pct(s72.median_pct, 2) : "—", h: s72.win_rate_pct != null ? `${num(s72.win_rate_pct, 0)}% ended higher` : "—" },
+        { k: "Next 24H Typical Move", v: s24.median_pct != null ? pct(s24.median_pct, 2) : "—", h: s24.up_share != null ? `${num(s24.up_share, 0)}% ended higher` : "—" },
+        { k: "Next 72H Typical Move", v: s72.median_pct != null ? pct(s72.median_pct, 2) : "—", h: s72.up_share != null ? `${num(s72.up_share, 0)}% ended higher` : "—" },
       ],
     });
   }
@@ -1859,17 +1861,24 @@ function buildRegimePlainPayload(fullState) {
   const ts = g.trend_structure || {};
   const mom = g.momentum || {};
   const vl = g.volatility_liquidity || {};
+  const sor = fullState.state_of_regime || {};
+  const levels = fullState.signal?.structural_levels || [];
+  const findLvl = (lbl) => levels.find((l) => l.label === lbl)?.price ?? null;
   return {
     updated_at_utc: fullState.updated_at_utc ?? null,
     live_spot_price: activePrice() || fullState.ticker?.price || null,
     change_24h_pct: fullState.ticker?.chg24_pct ?? null,
-    regime_code: fullState.regime?.code ?? null,
-    regime_label: fullState.regime?.label ?? null,
-    state_of_regime: fullState.state_of_regime
+    regime_code: sor.code ?? null,
+    regime_label: sor.name ?? null,
+    regime_score: fullState.regime?.score ?? null,
+    daily_bias: fullState.regime?.daily_bias ?? ts.daily_bias ?? null,
+    state_of_regime: sor.code
       ? {
-          code: fullState.state_of_regime.code ?? null,
-          name: fullState.state_of_regime.name ?? null,
-          bias: fullState.state_of_regime.bias ?? null,
+          code: sor.code ?? null,
+          name: sor.name ?? null,
+          bias: sor.bias ?? null,
+          volatility_modifier: sor.volatility_modifier ?? null,
+          flow_modifier: sor.flow_modifier ?? null,
         }
       : null,
     trend_structure: {
@@ -1877,10 +1886,14 @@ function buildRegimePlainPayload(fullState) {
       ema50_4h: ts.ema50_4h ?? null,
       ema50_d: ts.ema50_d ?? null,
       ema200_d: ts.ema200_d ?? null,
-      vpoc_7d: ts.vpoc_7d ?? null,
-      vah_7d: ts.vah_7d ?? null,
-      val_7d: ts.val_7d ?? null,
-      vpoc_30d: ts.vpoc_30d ?? null,
+      h4_structure: ts.h4_structure ?? null,
+      daily_structure: ts.daily_structure ?? null,
+      vpoc_7d: findLvl("7D Tactical VPOC"),
+      vah_7d: findLvl("7D VAH"),
+      val_7d: findLvl("7D VAL"),
+      vpoc_30d: findLvl("30D VPOC"),
+      vah_30d: findLvl("30D VAH"),
+      val_30d: findLvl("30D VAL"),
     },
     momentum_volatility: {
       rsi_4h: mom.rsi_4h ?? null,
@@ -1896,14 +1909,14 @@ function buildRegimePlainPayload(fullState) {
 }
 
 const SPOT_PLAIN_AI_PROMPT_TEMPLATE = `### ROLE & OBJECTIVE
-Act as a clear, patient Bitcoin Market Coach explaining today's Liquidation Magnets & 1.0x Spot Zones to a beginner.
-STRICT RULE: Do NOT give futures leverage calls or financial advice. Explain what the liquidation clusters and 1.0x spot buckets mean in plain, everyday English using ONLY the compact JSON below. If key fields are \`null\`, say what is missing.
+Act as a clear, patient Bitcoin Market Coach explaining today's Liquidation Magnets & Key Price Zones to a beginner.
+STRICT RULE: Do NOT give futures leverage calls or financial advice. Explain what the liquidation clusters and bucket signals mean in plain, everyday English using ONLY the compact JSON below. If key fields are \`null\`, say what is missing.
 
 ### EXPLAIN IN 4 SHORT SECTIONS
-1. **What the 1.0x Spot Plan Says Today:** Explain \`dibse.dibse_signal\` and \`regime_diagnosis.name\` in plain English (are we holding cash, nibbling spot, or waiting?).
-2. **Where Big Forced Orders Sit:** Explain the nearest short-liquidation zone above price (forced buying) and long-liquidation zone below price (forced selling) from \`magnets\` / \`cmc_liquidations\`.
-3. **Trap / Sweep Risk Check:** Explain whether \`lsce\` or \`etf_flow_regime\` warns of a fakeout wick sweep before a real move.
-4. **2 Simple Things for a Spot Holder to Watch:** Give 2 clear price/candle clues over the next 24h (education only).
+1. **What the Bucket Plan Says Today:** Explain \`spot_magnet.dibse.dibse_signal\` and \`spot_magnet.regime_diagnosis.name\` in plain English (is it favoring USDT safety, BTC accumulation, or waiting?).
+2. **Where Big Forced Orders Sit:** Explain the nearest short-liquidation zone above price (\`nearest_upper_cluster\`) and long-liquidation zone below price (\`nearest_lower_cluster\`) plus \`cmc_liquidations\`.
+3. **Trap / Sweep Risk Check:** Explain whether \`spot_magnet.lsce\` or \`etf_flow_regime\` warns of a fakeout wick sweep before a real move.
+4. **2 Simple Things to Watch Next:** Give 2 clear price/candle clues over the next 24h (education only).
 
 ---
 
@@ -1914,12 +1927,12 @@ STRICT RULE: Do NOT give futures leverage calls or financial advice. Explain wha
 
 const RHYME_PLAIN_AI_PROMPT_TEMPLATE = `### ROLE & OBJECTIVE
 Act as a clear, patient Bitcoin Market Coach explaining today's Historical Market Check to a beginner.
-STRICT RULE: Do NOT give futures leverage calls, trade orders, or financial advice. Explain what past similar markets actually did in plain, everyday English using ONLY the compact JSON below. Always remind the reader when sample size (\`analogues_found\`) is small/thin.
+STRICT RULE: Do NOT give futures leverage calls, trade orders, or financial advice. Explain what past similar markets actually did in plain, everyday English using ONLY the compact JSON below. Always remind the reader when sample size (\`diagnostics.analogues_found\`) is small/thin.
 
 ### EXPLAIN IN 4 SHORT SECTIONS
-1. **How Similar Is Today to Past Markets?** Explain \`sample_quality\`, \`analogues_found\`, and \`200D SMA\` context (\`regime_context\`).
-2. **What Happened Next in History (24H & 72H):** Summarize the typical median move and win rate over the next 24h and 72h in plain words.
-3. **Reliability Warning:** Clearly state whether this sample is \`solid\`, \`moderate\`, or \`thin\` and why history is context, not a crystal ball.
+1. **How Similar Is Today to Past Markets?** Explain \`diagnostics.sample_quality\`, \`diagnostics.analogues_found\`, and 200D SMA context (\`regime_context\`).
+2. **What Happened Next in History (+24H & +72H):** Summarize \`after_similar_setups\` (\`median_pct\` and \`up_share\` = % ended higher) vs. \`baseline_all_hours\` in plain words.
+3. **Reliability Warning:** Clearly state whether this sample is \`solid\`, \`moderate\`, or \`thin\` and why history is context, not a guarantee.
 4. **Key Takeaway:** One simple 2-sentence summary a beginner can remember.
 
 ---
@@ -2034,7 +2047,7 @@ Every trade idea you evaluate MUST strictly obey these guardrails:
 #### 2. 5-PILLAR TELEMETRY AUDIT
 - **A. Price Structure, Kline Primitives & Volume Profile:** Analyze \`charts_ohlcv_last30\` (\`[ts, O, H, L, C, Vol]\`), EMA alignment (\`ema20_4h\`, \`ema50_4h\`, \`ema50_d\`, \`ema200_d\`), tactical **\`7D Tactical VPOC / VAH / VAL\`**, macro **\`30D VPOC / VAH / VAL\`**, Layer-1 **\`kline_patterns\`**, Layer-2 **\`cortex_11p.pattern_state_flags\`**, and nearest swing highs/lows.
 - **B. Momentum, State of Regime & Volatility:** Audit \`rsi_4h\`, \`rsi_d\`, \`roc6/12/20_4h_pct\`, \`atr_4h_usd\` (\`atr_4h_percentile\`), \`dvol\`, and \`derivatives.context_overlays.market_time_l\` against \`state_of_regime\` — state where raw indicators confirm or contradict the regime label.
-- **C. Multi-Venue Derivatives, CMC Liquidation Map & Microstructure:** Evaluate multi-venue \`funding_rate_pct\`, \`oi_btc\` / \`venue_oi_btc\`, **\`derivatives.cmc_liquidations\`**, **\`cortex_11p.microstructure_rulebook_3\`**, **\`derivatives.liquidation_magnets\`**, **\`derivatives.positioning_matrix_g\`**, **\`derivatives.context_overlays.patient_money_h\`**, and **\`derivatives.orderbook_1pct\`**.
+- **C. Multi-Venue Derivatives, CMC Liquidation Map & Microstructure:** Evaluate multi-venue \`derivatives.current_rate_pct\` (\`venues[].rate_pct\`), \`oi_btc\` / \`venue_oi_btc\`, **\`derivatives.cmc_liquidations\`**, **\`cortex_11p.microstructure_rulebook_3\`**, **\`derivatives.liquidation_magnets\`**, **\`derivatives.positioning_matrix_g\`**, **\`derivatives.context_overlays.patient_money_h\`**, and **\`derivatives.orderbook_1pct\`**.
 - **D. Institutional Flows & Macro Context:** Evaluate 5-day ETF flows (\`etf.sum5_usd_m\`), \`derivatives.context_overlays.etf_flow_regime\`, 7d stablecoin liquidity (\`stables.chg7d_pct\`), \`dxy\`, \`vix\`, Fear & Greed (\`fng_value\`), and session liquidity (\`session_name\`).
 - **E. Telemetry Integrity, Freshness & Null Inventory:** State exact age of \`meta.updated_at_utc\`, verify \`meta.completeness_score\`, list \`null\`/\`unavailable\`/\`UNKNOWN\` fields, inspect \`fetch_errors\`, and check live spot drift.
 
@@ -2052,7 +2065,7 @@ State clearly whether an immediate **4H Close Long**, **4H Close Short**, or **F
 - **Dynamic Position Sizing (1:2 Capped):** Using \`risk_constraints_reference.account_equity_usd\`, calculate exact size enforcing the 2.0x leverage cap: \`BTC_Size = min((Account_Equity * Risk_Pct) / abs(Entry - Stop), (Account_Equity * 2.0) / Entry)\`. Output **USD Notional**, **BTC Quantity**, and **Effective Leverage**.
 - **Contingency / Plan B:** Immediate action required if price bypasses the Conditional Limit and closes a 4H bar beyond the Hard Invalidation Stop.
 - **What Invalidates / Falsifies This Setup:** Exact price level or candle close that cancels or falsifies the thesis.
-- **Spot Positioning Note (1.0x Unleveraged):** Concise DCA/accumulation or hedging zones derived independently from raw \`spot_magnet.metrics\` & \`magnets\`.
+- **Spot Market Context Note:** Concise accumulation/hedging zones derived independently from raw \`spot_magnet.metrics\` & \`magnets\`.
 
 #### 5. MOBILE EXECUTION TL;DR (Copy-Paste Block)
 *(Strictly under 100 words, raw execution parameters for quick mobile reading — no narrative)*:
@@ -2456,8 +2469,17 @@ function bindEvents() {
   if ($("btnCopyRhymeAi")) {
     $("btnCopyRhymeAi").onclick = () => {
       if (!STATE?.cortex_rhyme) return;
+      const cr = STATE.cortex_rhyme;
       const rhymePayload = {
-        ...STATE.cortex_rhyme,
+        as_of_utc: cr.meta?.as_of_utc ?? null,
+        active_lens: cr.meta?.active_lens ?? null,
+        live_spot_price: activePrice(),
+        diagnostics: cr.diagnostics ?? null,
+        regime_context: cr.current_state?.regime_context ?? null,
+        after_similar_setups: cr.after_similar_setups ?? null,
+        baseline_all_hours: cr.baseline_all_hours ?? null,
+        edge_vs_baseline: cr.edge_vs_baseline ?? null,
+        top_analogues: (cr.top_analogues || []).slice(0, 5),
         positioning_matrix_g: compactMatrixG(STATE),
         patient_money_h: STATE.context_overlays?.patient_money_h ?? null,
       };
@@ -2510,21 +2532,32 @@ function bindEvents() {
   if ($("btnCopySpotAi")) {
     $("btnCopySpotAi").onclick = () => {
       if (!STATE?.spot_magnet) return;
+      const sm = STATE.spot_magnet;
       const payload = {
         updated_at_utc: STATE.updated_at_utc,
         live_spot_price: activePrice(),
-        spot_magnet: stripSpotMagnetVerdicts(STATE.spot_magnet),
+        spot_magnet: {
+          data_quality: sm.data_quality ?? null,
+          regime_diagnosis: sm.regime_diagnosis ?? null,
+          dibse: sm.dibse ?? null,
+          lsce: sm.lsce ?? null,
+          metrics: sm.metrics ?? null,
+          magnets: sm.magnets
+            ? {
+                dominant_magnet: sm.magnets.dominant_magnet ?? null,
+                dominant_magnet_reason: sm.magnets.dominant_magnet_reason ?? null,
+                nearest_upper_cluster: sm.magnets.nearest_upper_cluster ?? null,
+                nearest_lower_cluster: sm.magnets.nearest_lower_cluster ?? null,
+                immediate_imbalance_ratio: sm.magnets.immediate_imbalance_ratio ?? null,
+                total_ladder_upper_vol_m: sm.magnets.total_ladder_upper_vol_m ?? null,
+                total_ladder_lower_vol_m: sm.magnets.total_ladder_lower_vol_m ?? null,
+              }
+            : null,
+        },
         cmc_liquidations: STATE.derivatives?.cmc_liquidations ?? null,
         positioning_matrix_g: compactMatrixG(STATE),
         etf_flow_regime: STATE.context_overlays?.etf_flow_regime ?? null,
         market_time_l: STATE.context_overlays?.market_time_l ?? null,
-        news_macro_brief: STATE.news_macro
-          ? {
-              macro_bias_status: STATE.news_macro.macro_bias?.status ?? null,
-              next_high_impact: STATE.news_macro.macro_bias?.next_high_impact ?? null,
-              top_headlines_5: topHeadlines5(STATE),
-            }
-          : null,
       };
       let promptText = SPOT_PLAIN_AI_PROMPT_TEMPLATE.replace("{{SPOT_JSON_PAYLOAD}}", JSON.stringify(payload, null, 2));
       const meta = window.DeskI18n?.getMeta();

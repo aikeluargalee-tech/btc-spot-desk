@@ -694,18 +694,18 @@
     };
 
     const promptBody = `### ROLE & OBJECTIVE
-Act as an Unleveraged 1.0x Bitcoin Spot Risk Officer & Trap Auditor speaking clearly to a spot trader (mostly beginners — explain every risk in plain English, zero jargon without immediate explanation).
+Act as a Bitcoin Risk Officer & Trap Auditor speaking clearly to a trader (mostly beginners — explain every risk in plain English, zero jargon without immediate explanation).
 
 STRICT AUDIT GUARDRAILS:
-1. **1.0x Spot-Only Discipline:** Strictly BTC <-> USDT cash & spot risk management. Zero leverage, zero margin/futures entries.
+1. **Evidence-Only Discipline:** Evaluate risk objectively using ONLY the packet below — never invent price targets, entry signals, or financial advice.
 2. **Freshness & Null Inventory:** Check \`live_btc_telemetry.meta.updated_at_utc\` (warn if \`> 65m\` old) and list any \`null\` / unavailable fields and what they prevent concluding. Conclude \`insufficient data\` rather than guessing missing feeds.
 3. **Challenge Summary Labels From Raw Numbers:** Treat any local tags (\`trafficLight\`, \`spot_flow_regime\`, local scanner matches) strictly as hypotheses — verify every claim directly from raw \`etf\`, \`derivatives\`, \`spot_magnet.metrics\`, \`charts_ohlcv_last30\`, and \`macro_calendar\` numbers. Explicitly state wherever raw data disagrees.
 4. **Prophecy & Invalidation Test (Bonus B1):** If the user pasted a chart projection or price target, check whether it states a falsifiable **invalidation level** and **regime condition** rather than linear extrapolation.
 5. **Actionable 4-Part Output:**
-   - **Verdict & Data Freshness:** Is this spot decision safe to take right now, wait, or stand down?
+   - **Verdict & Data Freshness:** Is this decision safe to consider right now, wait, or stand down?
    - **Top Active Market & Behavioral Traps Matched:** Explain which of Traps #01–#16 or B1 apply (and why, citing live prices & flows).
    - **What Must Happen Next ("If-Then" Conditions):** State exact completed 1H/4H close or ETF flow condition needed AND the exact falsification level.
-   - **Beginner 3-Bullet Protection Checklist:** Simple, concrete steps to protect tactical USDT and core BTC.
+   - **3-Bullet Protection Checklist:** Simple, concrete steps to manage downside risk and protect capital.
 
 ### USER DECISION, 16+1 TRAP RUBRIC & LIVE TELEMETRY (JSON)
 \`\`\`json
@@ -1202,24 +1202,40 @@ ${JSON.stringify(packet, null, 2)}
     host.addEventListener("click", (e) => {
       if (e.target.closest("#btnCopyTrapsAi")) {
         const radar = evaluateLiveRadar(LAST_STATE);
-        const mapTrap = (id) => ({
-          id,
-          title: itemById(id)?.short || itemById(id)?.title || `Trap #${id}`,
-          reason: radar.alertsById?.[id]?.reason || "",
-        });
+        const mapTrap = (id) => {
+          const it = itemById(id);
+          return {
+            id,
+            title: it?.short_title || it?.title || `Trap #${id}`,
+            core_mistake: it?.core_mistake || "",
+            key_defense: it?.key_defense || "",
+            reason: radar.alertsById?.[id]?.reason || "",
+          };
+        };
+        const sor = LAST_STATE?.state_of_regime;
         const payload = {
           updated_at_utc: LAST_STATE?.updated_at_utc ?? null,
+          live_spot_price: LAST_STATE?.ticker?.price ?? null,
+          state_of_regime: sor ? { code: sor.code ?? null, name: sor.name ?? null, bias: sor.bias ?? null } : null,
           traffic_light: radar.trafficLight,
           active_traps: (radar.activeIds || []).map(mapTrap),
           watch_traps: (radar.watchIds || []).map(mapTrap),
         };
-        const prompt = `### ROLE & OBJECTIVE\nAct as a patient Bitcoin Spot Coach explaining active market traps to a beginner.\nSTRICT RULE: No futures leverage calls or financial advice. Explain in 4 short plain-English bullets what the triggered traps mean and what mistake to avoid right now.\n\n\`\`\`json\n${JSON.stringify(payload, null, 2)}\n\`\`\``;
-        const msgEl = document.getElementById("trapsAiMsg");
-        navigator.clipboard?.writeText(prompt).then(() => {
-          if (msgEl) msgEl.textContent = "Copied Trap Check Prompt + JSON!";
-        }).catch(() => {
-          if (msgEl) msgEl.textContent = "Copy failed — please allow clipboard access.";
-        });
+        const meta = window.DeskI18n?.getMeta();
+        const langPrefix = meta && meta.code !== "en"
+          ? `**Response Language:** Respond strictly in ${meta.aiName} while keeping all BTC prices and JSON values exact.\n\n`
+          : "";
+        const prompt = `${langPrefix}### ROLE & OBJECTIVE\nAct as a clear, patient Bitcoin Market Coach explaining active market traps to a beginner.\nSTRICT RULE: No futures leverage calls or financial advice. Explain in 4 short bullets what the triggered traps mean, why they matter at the current price/regime, and what mistake to avoid right now.\n\n\`\`\`json\n${JSON.stringify(payload, null, 2)}\n\`\`\``;
+        if (INIT_OPTS.copyWithFeedback) {
+          INIT_OPTS.copyWithFeedback(prompt, "Copied Trap Check Prompt + JSON!", "trapsAiMsg");
+        } else {
+          const msgEl = document.getElementById("trapsAiMsg");
+          navigator.clipboard?.writeText(prompt).then(() => {
+            if (msgEl) msgEl.textContent = "Copied Trap Check Prompt + JSON!";
+          }).catch(() => {
+            if (msgEl) msgEl.textContent = "Copy failed — please allow clipboard access.";
+          });
+        }
         return;
       }
       const modeBtn = e.target.closest("button[data-trap-mode]");

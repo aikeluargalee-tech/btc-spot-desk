@@ -1117,8 +1117,8 @@
     };
 
     const payload = {
-      protocol: "FINAL SPOT DECISION DESK (1.0x Spot Only · SMR-Powered)",
-      scope: "1.0x Spot Only (zero leverage, zero futures, zero shorting) · 1H-4H short-term timing layer only",
+      protocol: "FINAL DECISION DESK (SMR-Powered)",
+      scope: "1H-4H short-term timing & risk filter",
       updated_at_utc: tsPair.utc,
       updated_at_sgt: tsPair.sgt,
       stale_after_utc: stalePair.utc,
@@ -1137,7 +1137,7 @@
         regime_and_shield: { ...ev.regime, all_regimes: undefined },
         flow_coinbase_and_crowding: ev.flow,
         macro_event_and_session: ev.session_macro,
-        historical_odds_f4: ev.historical_odds,
+        historical_odds_history_check: ev.historical_odds,
       },
       wick_range_24h: wick24,
       sr_bands: sr,
@@ -1187,8 +1187,8 @@
     return (
       prefix +
       `### ROLE & OBJECTIVE
-Act as a 1.0x Spot Bitcoin Decision Auditor evaluating telemetry from **FINAL SPOT DECISION DESK (1.0x Spot Only · SMR-Powered)**.
-Zero leverage, zero futures, zero shorting. Use this packet as a **1H–4H timing & risk filter**, never a long-term valuation tool.
+Act as a Bitcoin Decision Auditor evaluating telemetry from **FINAL DECISION DESK (SMR-Powered)**.
+Use this packet as a **1H–4H timing & risk filter**, never a long-term valuation tool or financial advice.
 
 STRICT AUDIT & OUTPUT RULES:
 1. **Timestamps (\`UTC\` + \`SGT\` ONLY):** Report packet time and stale cutoff (\`+65m\`) strictly in **UTC and SGT (UTC+8)** using \`updated_at_utc\` / \`updated_at_sgt\` and \`stale_after_utc\` / \`stale_after_sgt\`. Mark stale & recommend \`STAND ASIDE\` if >65m old.
@@ -1196,12 +1196,12 @@ STRICT AUDIT & OUTPUT RULES:
 3. **Never Mix Liquidations:** Keep **CMC Exact Hyperliquid** and **Modeled F3 Ladder** strictly separate. State clearly that magnets represent leverage fuel (not a must-visit) and modeled pools are estimates.
 4. **Deliver a Crisp 5-Part Decision Brief:**
    - **1. Decision Verdict & Freshness (\`UTC + SGT\`):** State \`STAND ASIDE\`, \`REDUCED SIZE / WAIT\`, or \`CONDITIONS ALIGNED (STAGED)\`, respecting conflict priority (\`Veto -> Regime -> S/R+Magnets -> 4H/1D Close Wins\`).
-   - **2. Cross-Desk Evidence:** Audit \`R1–R5\` + \`120D EMA\`, ETF/CVD/Coinbase Premium/OI/L:S Ratio, USD Macro Blackout & Session, and Project G / Cortex-Rhyme odds.
+   - **2. Cross-Desk Evidence:** Audit \`R1–R5\` + \`120D EMA\`, ETF/CVD/Coinbase Premium/OI/L:S Ratio, USD Macro Blackout & Session, and Project G / Market History Check odds.
    - **3. Key S/R Staircase Ceilings & Floors (\`1W / 1D / 4H / 1H\`)**
    - **4. Separate Dual Magnets (\`FRESH\` vs \`TESTED_24H\`) & Trap \`#05\` / \`#01\` Risks**
-   - **5. 1.0x Spot Risk Filter ("If-Then"):** State (a) exact **4H/1D invalidation close**, (b) next deeper floor & cash protection plan (\`cash_target_on_floor_break_pct\`), and (c) exact **reclaim/breakout close** required before acting.
+   - **5. Invalidation & Cash Protection Filter ("If-Then"):** State (a) exact **4H/1D invalidation close**, (b) next deeper floor & cash protection plan (\`cash_target_on_floor_break_pct\`), and (c) exact **reclaim/breakout close** required before acting.
 
-### LIVE FINAL SPOT DECISION TELEMETRY (JSON)
+### LIVE FINAL DECISION TELEMETRY (JSON)
 \`\`\`json
 ${JSON.stringify(payload, null, 2)}
 \`\`\``
@@ -1330,7 +1330,7 @@ ${JSON.stringify(payload, null, 2)}
                   <h2>Magnet Overlap Alert (${overlaps.length} Nearby)</h2>
                   <div class="mut">A large liquidation cluster sits just behind a short-term S/R band — watch for wick sweeps before acting.</div>
                 </div>
-                <button type="button" class="btn" id="btnSrOpenTrap05">[Open Trap #05 Guide in F9 &rarr;]</button>
+                <button type="button" class="btn" id="btnSrOpenTrap05">[Open Trap #05 Guide in #5 &rarr;]</button>
               </div>
               <ul class="srmap-overlap-list">
                 ${overlaps.map((o) => `<li>${escHtml(o.message)}</li>`).join("")}

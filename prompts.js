@@ -132,7 +132,7 @@ D. EXECUTIVE SUMMARY
       badge: "PRE-TRADE VETO CHECK · LIVE WEB/X AI",
       buttonLabel: "[Copy Disruption Scanner Prompt]",
       copiedLabel: "Copied 6H Disruption Scanner Prompt! Paste into Grok, Perplexity, Gemini, or ChatGPT Search.",
-      desc: "Scan the last 6 hours for breaking macro, crypto, geopolitical or regulatory shocks + next 72h calendar before ticking Disruption Veto in F10. Paste into an AI with live web search.",
+      desc: "Scan the last 6 hours for breaking macro, crypto, geopolitical or regulatory shocks + next 72h calendar before ticking Disruption Veto in #9 Final Decision Desk. Paste into an AI with live web search.",
       aiLinks: [
         { label: "Grok", url: "https://grok.com/" },
         { label: "Perplexity", url: "https://www.perplexity.ai/" },
