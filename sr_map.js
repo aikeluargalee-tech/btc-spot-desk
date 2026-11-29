@@ -1234,8 +1234,8 @@ ${JSON.stringify(payload, null, 2)}
     const tsPair = fmtUtcSgt(LAST_STATE.updated_at_utc);
     const showLiveCoreBtn = Boolean(gate.isStale || serverSr?.status !== "LIVE" || CORE_LIVE_SR);
 
-    const supFirst = staircase.support[0];
-    const resFirst = staircase.resistance[0];
+    const supFirst = staircase?.floors?.[0] || null;
+    const resFirst = staircase?.ceilings?.[0] || null;
     const verdictBadgeCls = gate.verdict === "ALIGNED" ? "up" : gate.verdict === "REDUCED SIZE" ? "warn" : "dn";
 
     host.innerHTML = `
