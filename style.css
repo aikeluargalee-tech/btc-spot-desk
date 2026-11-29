@@ -2617,3 +2617,47 @@ svg.chart {
   max-height: 280px;
   overflow-y: auto;
 }
+
+.regime-part-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.regime-part-copy {
+  margin: 0 0 8px;
+  font-size: 11px;
+  color: var(--text);
+  line-height: 1.42;
+}
+
+.regime-advanced-details {
+  margin-top: 10px;
+}
+
+.regime-advanced-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: var(--panel-alt);
+  border: 1px solid var(--line-dark);
+  box-shadow: 2px 2px 0 var(--shadow);
+  padding: 9px 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.regime-advanced-summary::-webkit-details-marker {
+  display: none;
+}
+
+.regime-advanced-hint {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.regime-advanced-body {
+  margin-top: 10px;
+}

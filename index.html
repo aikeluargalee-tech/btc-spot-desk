@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=36">
+  <link rel="stylesheet" href="style.css?v=37">
 </head>
 <body>
   <div class="wrap">
@@ -126,31 +126,51 @@
     <!-- TAB 2: REGIME & KLINE PATTERNS -->
     <section class="tab-panel" id="tab-regime">
       <div class="card" id="regimeBeginnerBox"></div>
-      <div class="card" id="stateOfRegimeBox"></div>
-      <div class="grid-2">
-        <div class="card" id="kline10Box"></div>
-        <div class="card" id="playbook11Box"></div>
-      </div>
-      <div class="card" id="rulebook3Box"></div>
-      <div class="grid-2" id="factorCards"></div>
-      <div class="card">
-        <h2 data-i18n="h_chart">Structural Price Map</h2>
-        <div class="tabs" id="chartSeg" style="margin-bottom:8px;">
-          <button class="tab-btn active" data-tf="h4" data-i18n="tf_h4">4H Execution</button>
-          <button class="tab-btn" data-tf="d1" data-i18n="tf_d1">1D Context Bias</button>
+
+      <div class="card regime-ai-card" id="regimeAiBox">
+        <div class="regime-part-head">
+          <span class="badge">PART C · FREE-STYLE AI ANALYSIS</span>
         </div>
-        <div id="chartBox"></div>
-      </div>
-      <div class="grid-2">
-        <div class="card">
-          <h2 data-i18n="h_levels">Identified 4H / 1D Structural Levels</h2>
-          <dl class="kv" id="levelsKv"></dl>
-        </div>
-        <div class="card">
-          <h2 data-i18n="h_macro">Scheduled USD High-Impact Releases (≤ 60m Blackout)</h2>
-          <div id="macroCalBox"></div>
+        <p class="regime-part-copy">For free style and more accurate: paste into ChatGPT, Gemini, Claude, Grok, DeepSeek, Kimi, or any AI for direct verdict &amp; Q&amp;A.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btnCopyRegimeAi">[Copy Plain-English Regime Prompt + JSON]</button>
+          <span class="mut" id="regimeAiMsg" style="align-self:center;"></span>
         </div>
       </div>
+
+      <details class="regime-advanced-details" id="regimeAdvancedDetails">
+        <summary class="regime-advanced-summary">
+          <span class="badge">PART D · ADVANCED</span>
+          <span class="regime-advanced-hint">Full Regime Matrix, 4H/1D Charts, Candle Patterns &amp; Structural Levels (Tap to expand)</span>
+        </summary>
+        <div class="regime-advanced-body">
+          <div class="card" id="stateOfRegimeBox"></div>
+          <div class="grid-2">
+            <div class="card" id="kline10Box"></div>
+            <div class="card" id="playbook11Box"></div>
+          </div>
+          <div class="card" id="rulebook3Box"></div>
+          <div class="grid-2" id="factorCards"></div>
+          <div class="card">
+            <h2 data-i18n="h_chart">Structural Price Map</h2>
+            <div class="tabs" id="chartSeg" style="margin-bottom:8px;">
+              <button class="tab-btn active" data-tf="h4" data-i18n="tf_h4">4H Execution</button>
+              <button class="tab-btn" data-tf="d1" data-i18n="tf_d1">1D Context Bias</button>
+            </div>
+            <div id="chartBox"></div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h2 data-i18n="h_levels">Identified 4H / 1D Structural Levels</h2>
+              <dl class="kv" id="levelsKv"></dl>
+            </div>
+            <div class="card">
+              <h2 data-i18n="h_macro">Scheduled USD High-Impact Releases (≤ 60m Blackout)</h2>
+              <div id="macroCalBox"></div>
+            </div>
+          </div>
+        </div>
+      </details>
     </section>
 
     <!-- TAB 3: SPOT MAGNET MONITOR (DIBSE) -->
@@ -294,6 +314,6 @@
   <script src="traps.js?v=2"></script>
   <script src="sr_map.js?v=8"></script>
   <script src="prompts.js?v=2"></script>
-  <script src="app.js?v=43"></script>
+  <script src="app.js?v=44"></script>
 </body>
 </html>

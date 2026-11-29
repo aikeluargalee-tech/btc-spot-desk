@@ -275,7 +275,10 @@ function renderRegimeTab() {
 
       $("regimeBeginnerBox").innerHTML = `
         <div class="hub-card-top" style="margin-bottom:8px;">
-          <h2 style="margin:0;border:0;padding:0;">5-Second Plain-English Read</h2>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="badge">PART A</span>
+            <h2 style="margin:0;border:0;padding:0;">5-Second Plain-English Read</h2>
+          </div>
           <span class="badge ${regCls}">${esc(sr.code)} · ${esc(sr.bias || "NEUTRAL")}</span>
         </div>
         <div class="reject-box" style="margin-bottom:10px;">
@@ -1423,7 +1426,7 @@ function renderPageHeader(viewId = ACTIVE_VIEW) {
   }
   const vEl = $("pageVerdictBadge");
   if (vEl) {
-    if (meta.badge) {
+    if (meta.badge && viewId !== "regime") {
       vEl.textContent = meta.badge;
       vEl.className = "badge" + (meta.badgeCls ? " " + meta.badgeCls : "");
     } else {
@@ -1611,15 +1614,11 @@ function showHub() {
 }
 
 function syncModuleChrome(tabId = ACTIVE_VIEW) {
-  const showCopy = tabId === "signal" || tabId === "regime";
+  const showCopy = tabId === "signal";
   $("moduleChrome")?.classList.toggle("hidden", !showCopy);
   const btn = $("btnCopyAi");
   if (!btn) return;
-  if (tabId === "regime") {
-    btn.textContent = "[Copy Plain-English Regime Prompt + JSON]";
-  } else {
-    btn.textContent = window.DeskI18n ? window.DeskI18n.t("copy_ai") : "[Copy AI Analysis Prompt + JSON]";
-  }
+  btn.textContent = window.DeskI18n ? window.DeskI18n.t("copy_ai") : "[Copy AI Analysis Prompt + JSON]";
 }
 
 function activateTab(tabId) {
@@ -2237,24 +2236,33 @@ function bindEvents() {
     const msg = window.DeskI18n ? window.DeskI18n.t("raw_copied") : "Copied compact Telemetry JSON (spot/shield verdicts stripped).";
     copyTextWithFeedback(serializeTelemetryCompact(raw), msg, "auditExportMsg");
   };
-  $("btnCopyAi").onclick = () => {
-    let promptText = "";
-    if (ACTIVE_VIEW === "regime") {
-      const regimeJson = buildRegimePlainPayload(STATE);
-      if (!regimeJson) return;
-      promptText = REGIME_EXPLAINER_AI_PROMPT_TEMPLATE.replace("{{REGIME_JSON_PAYLOAD}}", JSON.stringify(regimeJson, null, 2));
-    } else {
-      const raw = buildRawTelemetryPacket(STATE);
-      if (!raw) return;
-      promptText = MASTER_QUANT_PROMPT_TEMPLATE.replace("{{RAW_JSON_PAYLOAD}}", serializeTelemetryCompact(raw));
-    }
+  const copyRegimePlainPrompt = (msgTargetId = "regimeAiMsg") => {
+    const regimeJson = buildRegimePlainPayload(STATE);
+    if (!regimeJson) return;
+    let promptText = REGIME_EXPLAINER_AI_PROMPT_TEMPLATE.replace("{{REGIME_JSON_PAYLOAD}}", JSON.stringify(regimeJson, null, 2));
     const meta = window.DeskI18n?.getMeta();
     if (meta && meta.code !== "en") {
       promptText = `**Response Language:** Respond strictly in ${meta.aiName} while keeping all BTC prices, levels, and JSON field values exact.\n\n` + promptText;
     }
-    const msg = ACTIVE_VIEW === "regime"
-      ? "Copied Plain-English Regime Prompt + JSON!"
-      : (window.DeskI18n ? window.DeskI18n.t("ai_copied") : "Copied! Paste into ChatGPT, Gemini, Claude, Grok, DeepSeek, or Kimi.");
+    copyTextWithFeedback(promptText, "Copied Plain-English Regime Prompt + JSON!", msgTargetId);
+  };
+  if ($("btnCopyRegimeAi")) {
+    $("btnCopyRegimeAi").onclick = () => copyRegimePlainPrompt("regimeAiMsg");
+  }
+  if ($("regimeAdvancedDetails")) {
+    $("regimeAdvancedDetails").addEventListener("toggle", () => {
+      if ($("regimeAdvancedDetails").open) renderChart();
+    });
+  }
+  $("btnCopyAi").onclick = () => {
+    const raw = buildRawTelemetryPacket(STATE);
+    if (!raw) return;
+    let promptText = MASTER_QUANT_PROMPT_TEMPLATE.replace("{{RAW_JSON_PAYLOAD}}", serializeTelemetryCompact(raw));
+    const meta = window.DeskI18n?.getMeta();
+    if (meta && meta.code !== "en") {
+      promptText = `**Response Language:** Respond strictly in ${meta.aiName} while keeping all BTC prices, levels, and JSON field values exact.\n\n` + promptText;
+    }
+    const msg = window.DeskI18n ? window.DeskI18n.t("ai_copied") : "Copied! Paste into ChatGPT, Gemini, Claude, Grok, DeepSeek, or Kimi.";
     copyTextWithFeedback(promptText, msg);
   };
   if ($("btnCopySpotAi")) {
