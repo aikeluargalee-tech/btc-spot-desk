@@ -1090,16 +1090,23 @@ ${JSON.stringify(packet, null, 2)}
 
     const radar = evaluateLiveRadar(LAST_STATE);
     const tl = radar.trafficLight || { color: "GREEN", cls: "up", label: "Clear" };
-    const activeNames = (radar.active || []).slice(0, 2).map((t) => `#${t.id} ${t.title}`).join(", ") || "None triggered";
-    const watchNames = (radar.watch || []).slice(0, 2).map((t) => `#${t.id} ${t.title}`).join(", ") || "None on watch";
-    const leadTitle = radar.active.length > 0
-      ? `${radar.active.length} Market Trap(s) Active — Slow Down`
-      : radar.watch.length > 0
-        ? `${radar.watch.length} Caution Watch(es) — Stay Selective`
+    const mapIds = (ids) => (ids || []).map((id) => ({
+      id,
+      title: itemById(id)?.short || itemById(id)?.title || `Trap #${id}`,
+      reason: radar.alertsById?.[id]?.reason || "",
+    }));
+    const activeList = mapIds(radar.activeIds);
+    const watchList = mapIds(radar.watchIds);
+    const activeNames = activeList.slice(0, 2).map((t) => `#${t.id} ${t.title}`).join(", ") || "None triggered";
+    const watchNames = watchList.slice(0, 2).map((t) => `#${t.id} ${t.title}`).join(", ") || "None on watch";
+    const leadTitle = activeList.length > 0
+      ? `${activeList.length} Market Trap(s) Active — Slow Down`
+      : watchList.length > 0
+        ? `${watchList.length} Caution Watch(es) — Stay Selective`
         : "No Major Market Traps Triggered";
-    const leadBody = radar.active.length > 0
+    const leadBody = activeList.length > 0
       ? `Active warning(s): ${activeNames}. Double-check your entry in Part C before buying or selling.`
-      : radar.watch.length > 0
+      : watchList.length > 0
         ? `Watchlist item(s): ${watchNames}. Avoid rushing into mid-range entries.`
         : "Live trap rules show normal conditions. Still use the Part C scanner before placing any order.";
 
@@ -1111,7 +1118,7 @@ ${JSON.stringify(packet, null, 2)}
               <span class="badge part-a-badge">PART A</span>
               <h2 class="regime-part-title-dark">Are Any Bitcoin Traps Active Right Now?</h2>
             </div>
-            <span class="badge ${escHtml(tl.cls)}">${escHtml(tl.color)} · ${radar.active.length} ACTIVE</span>
+            <span class="badge ${escHtml(tl.cls)}">${escHtml(tl.color)} · ${activeList.length} ACTIVE</span>
           </div>
           <p class="regime-part-sub">Automated platform rules only — calculated strictly from live market numbers (no AI judgment).</p>
         </div>
@@ -1127,12 +1134,12 @@ ${JSON.stringify(packet, null, 2)}
             </div>
             <div class="stat">
               <div class="k" style="font-size:12px;">Active Traps Now</div>
-              <div class="v" style="font-size:12px;">${radar.active.length} Triggered</div>
+              <div class="v" style="font-size:12px;">${activeList.length} Triggered</div>
               <div class="hint" style="font-size:12px;">${escHtml(activeNames)}</div>
             </div>
             <div class="stat">
               <div class="k" style="font-size:12px;">Caution Watchlist</div>
-              <div class="v" style="font-size:12px;">${radar.watch.length} On Watch</div>
+              <div class="v" style="font-size:12px;">${watchList.length} On Watch</div>
               <div class="hint" style="font-size:12px;">${escHtml(watchNames)}</div>
             </div>
           </div>
@@ -1195,11 +1202,16 @@ ${JSON.stringify(packet, null, 2)}
     host.addEventListener("click", (e) => {
       if (e.target.closest("#btnCopyTrapsAi")) {
         const radar = evaluateLiveRadar(LAST_STATE);
+        const mapTrap = (id) => ({
+          id,
+          title: itemById(id)?.short || itemById(id)?.title || `Trap #${id}`,
+          reason: radar.alertsById?.[id]?.reason || "",
+        });
         const payload = {
           updated_at_utc: LAST_STATE?.updated_at_utc ?? null,
           traffic_light: radar.trafficLight,
-          active_traps: (radar.active || []).map((t) => ({ id: t.id, title: t.title, reason: t.reason })),
-          watch_traps: (radar.watch || []).map((t) => ({ id: t.id, title: t.title, reason: t.reason })),
+          active_traps: (radar.activeIds || []).map(mapTrap),
+          watch_traps: (radar.watchIds || []).map(mapTrap),
         };
         const prompt = `### ROLE & OBJECTIVE\nAct as a patient Bitcoin Spot Coach explaining active market traps to a beginner.\nSTRICT RULE: No futures leverage calls or financial advice. Explain in 4 short plain-English bullets what the triggered traps mean and what mistake to avoid right now.\n\n\`\`\`json\n${JSON.stringify(payload, null, 2)}\n\`\`\``;
         const msgEl = document.getElementById("trapsAiMsg");
