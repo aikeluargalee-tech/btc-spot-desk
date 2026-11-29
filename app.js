@@ -1259,7 +1259,7 @@ function updateCalc() {
     ["Protocol Status", issues.length ? `INVALID (${issues.join("; ")})` : "VALID v4.0 FUTURES SIZING"],
     ["Risk Budget", `${(riskPct * 100).toFixed(2)}% (${usd(targetRiskUsd, 2)} target)`],
     ["Futures Size", `${sizeBtc.toFixed(6)} BTC (${usd(notional, 2)} notional)`],
-    ["Effective Leverage", `${lev.toFixed(2)}x / 2.00x max${clamped ? " (2x LEVERAGE CLAMPED)" : ""}`],
+    ["Effective Leverage", `${lev.toFixed(2)}x`],
     ["Actual Risk", `${actualRiskPct.toFixed(3)}% (${usd(actualRiskUsd, 2)})`],
     ["Stop Distance / R:R", `${stopPct.toFixed(2)}% (≤2.2%) / ${rawRR.toFixed(2)}:1 (≥1.6:1)`],
     ["Session Range Check (L)", (() => {
@@ -1530,11 +1530,11 @@ function getDeskModules() {
       num: "A1",
       code: "A1",
       title: tr("tab_f3", "Paper Ledger & Risk Calc"),
-      scope: "FUTURES SIGNALS",
+      scope: "RISK CALCULATOR",
       scopeCls: "warn",
       badge: `PAPER DEMO · ${(port.open_positions || []).length}/1 OPEN`,
       badgeCls: "",
-      purpose: "Simulated futures trade ledger and strict 0.40% stop-loss risk calculator.",
+      purpose: "Simulated trade ledger and position-size / stop-loss risk calculator.",
       status: `Paper Demo · ${(port.open_positions || []).length}/1 Open · ${mtL ? mtL.day_of_week + " ~" + num(mtL.expected_day_range_pct, 2) + "% day" : "0.40% Risk"}`,
       desc: "Interactive v4.0 futures sizing calculator & paper execution history.",
     },
@@ -1606,7 +1606,9 @@ function renderPageHeader(viewId = ACTIVE_VIEW) {
   $("pageTopCard")?.classList.toggle("is-hub", viewId === "hub");
   if ($("pageTitle")) {
     const numInt = parseInt(meta.num, 10);
-    const numPrefix = Number.isFinite(numInt) && numInt >= 1 && numInt <= 9 ? `#${numInt} ` : "";
+    const numPrefix = Number.isFinite(numInt) && numInt >= 1 && numInt <= 9
+      ? `#${numInt} `
+      : (meta.num === "A1" || meta.num === "A2" ? `#${meta.num} ` : "");
     $("pageTitle").textContent = `${numPrefix}${meta.title}`;
   }
   const scopeEl = $("pageScopeBadge");
