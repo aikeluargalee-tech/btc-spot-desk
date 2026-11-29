@@ -276,7 +276,7 @@ function renderRegimeTab() {
       $("regimeBeginnerBox").innerHTML = `
         <div class="hub-card-top" style="margin-bottom:8px;">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span class="badge">PART A</span>
+            <span class="badge part-a-badge">PART A</span>
             <h2 style="margin:0;border:0;padding:0;">What Is Bitcoin Doing Right Now?</h2>
           </div>
           <span class="badge ${regCls}">${esc(sr.code)} · ${esc(sr.bias || "NEUTRAL")}</span>
