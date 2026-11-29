@@ -1409,7 +1409,9 @@ function renderPageHeader(viewId = ACTIVE_VIEW) {
   const mods = getDeskModules();
   const meta = mods[viewId] || mods.hub;
   $("pageTopCard")?.classList.toggle("is-hub", viewId === "hub");
-  if ($("pageTitle")) $("pageTitle").textContent = meta.title;
+  if ($("pageTitle")) {
+    $("pageTitle").textContent = viewId === "regime" ? `#1 ${meta.title}` : meta.title;
+  }
   const scopeEl = $("pageScopeBadge");
   if (scopeEl) {
     if (meta.scope) {
