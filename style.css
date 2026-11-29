@@ -2618,20 +2618,32 @@ svg.chart {
   overflow-y: auto;
 }
 
-#regimeBeginnerBox {
-  border-left: 4px solid #1d4ed8;
-  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+.regime-part-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.regime-part-banner {
+  background: linear-gradient(135deg, #1b1f26 0%, #2c323c 100%);
+  color: #f1f5f9;
+  padding: 10px 12px;
+  border-bottom: 1px solid #0e1116;
+}
+
+.regime-part-banner-card {
+  border: 1px solid #0e1116;
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+
+.regime-part-body {
+  padding: 10px 12px;
+  font-size: 12px;
 }
 
 .part-a-badge {
   background: #1d4ed8;
   color: #ffffff;
   border-color: #1e3a8a;
-}
-
-.regime-ai-card {
-  border-left: 4px solid #0f766e;
-  background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
 }
 
 .part-b-badge {
@@ -2651,56 +2663,38 @@ svg.chart {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 6px;
-}
-
-.regime-part-title {
-  margin: 0;
-  border: 0;
-  padding: 0;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--text);
-  overflow-wrap: anywhere;
+  margin-bottom: 4px;
 }
 
 .regime-part-title-dark {
+  margin: 0;
+  border: 0;
+  padding: 0;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: #ffffff;
   line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
-.regime-part-copy {
-  margin: 0 0 8px;
-  font-size: 11px;
-  color: var(--text);
-  line-height: 1.42;
+.regime-part-sub {
+  margin: 0;
+  font-size: 12px;
+  color: #cbd5e1;
+  line-height: 1.38;
+}
+
+.regime-part-card .btn,
+.regime-part-card .stat .k,
+.regime-part-card .stat .v,
+.regime-part-card .stat .hint {
+  font-size: 12px;
 }
 
 .regime-advanced-section {
   margin-top: 12px;
-}
-
-.regime-advanced-summary {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  background: linear-gradient(135deg, #1b1f26 0%, #2c323c 100%);
-  color: #f1f5f9;
-  border: 1px solid #0e1116;
-  box-shadow: 3px 3px 0 var(--shadow);
-  padding: 10px 12px;
-}
-
-.regime-advanced-hint {
-  font-size: 11px;
-  color: #cbd5e1;
-  line-height: 1.35;
 }
 
 .regime-advanced-body {

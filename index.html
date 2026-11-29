@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=38">
+  <link rel="stylesheet" href="style.css?v=39">
 </head>
 <body>
   <div class="wrap">
@@ -127,25 +127,29 @@
     <section class="tab-panel" id="tab-regime">
       <div class="card" id="regimeBeginnerBox"></div>
 
-      <div class="card regime-ai-card" id="regimeAiBox">
-        <div class="regime-part-head">
-          <span class="badge part-b-badge">PART B</span>
-          <h2 class="regime-part-title">Ask AIs for More Accurate Deep Analysis</h2>
+      <div class="card regime-part-card" id="regimeAiBox">
+        <div class="regime-part-banner">
+          <div class="regime-part-head">
+            <span class="badge part-b-badge">PART B</span>
+            <h2 class="regime-part-title-dark">Ask an AI for a Deeper Breakdown</h2>
+          </div>
+          <p class="regime-part-sub">Copy this packet into ChatGPT, Gemini, Claude, Grok, DeepSeek, or Kimi for a fuller, context-aware explanation beyond fixed rules.</p>
         </div>
-        <p class="regime-part-copy">Paste into ChatGPT, Gemini, Claude, Grok, DeepSeek, Kimi, or any AI for direct verdict &amp; Q&amp;A.</p>
-        <div class="actions">
-          <button type="button" class="btn btn-primary" id="btnCopyRegimeAi">[Copy Plain-English Regime Prompt + JSON]</button>
-          <span class="mut" id="regimeAiMsg" style="align-self:center;"></span>
+        <div class="regime-part-body">
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="btnCopyRegimeAi">[Copy Plain-English Regime Prompt + JSON]</button>
+            <span class="mut" id="regimeAiMsg" style="align-self:center;font-size:12px;"></span>
+          </div>
         </div>
       </div>
 
       <div class="regime-advanced-section" id="regimeAdvancedSection">
-        <div class="regime-advanced-summary">
-          <div class="regime-part-head" style="margin-bottom:2px;">
+        <div class="regime-part-banner regime-part-banner-card">
+          <div class="regime-part-head">
             <span class="badge part-c-badge">PART C</span>
-            <span class="regime-part-title-dark">Advanced Charts, Regime Matrix &amp; Candle Signals</span>
+            <h2 class="regime-part-title-dark">Advanced Charts, Regime Matrix &amp; Candle Signals</h2>
           </div>
-          <span class="regime-advanced-hint">Full 5-state radar, 4H/1D price map, candle patterns &amp; structural levels</span>
+          <p class="regime-part-sub">Full 5-state radar, 4H/1D price map, candle patterns &amp; structural levels.</p>
         </div>
         <div class="regime-advanced-body">
           <div class="card" id="stateOfRegimeBox"></div>
@@ -318,6 +322,6 @@
   <script src="traps.js?v=2"></script>
   <script src="sr_map.js?v=8"></script>
   <script src="prompts.js?v=2"></script>
-  <script src="app.js?v=46"></script>
+  <script src="app.js?v=47"></script>
 </body>
 </html>

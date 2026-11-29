@@ -273,32 +273,38 @@ function renderRegimeTab() {
         ? `${(sr.spot_taker_buy_ratio_24h * 100).toFixed(1)}% Taker Buys`
         : "—";
 
+      $("regimeBeginnerBox").className = "card regime-part-card";
       $("regimeBeginnerBox").innerHTML = `
-        <div class="hub-card-top" style="margin-bottom:8px;">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span class="badge part-a-badge">PART A</span>
-            <h2 style="margin:0;border:0;padding:0;">What Is Bitcoin Doing Right Now?</h2>
+        <div class="regime-part-banner">
+          <div class="hub-card-top" style="margin-bottom:4px;">
+            <div class="regime-part-head" style="margin-bottom:0;">
+              <span class="badge part-a-badge">PART A</span>
+              <h2 class="regime-part-title-dark">What Is Bitcoin Doing Right Now?</h2>
+            </div>
+            <span class="badge ${regCls}">${esc(sr.code)} · ${esc(sr.bias || "NEUTRAL")}</span>
           </div>
-          <span class="badge ${regCls}">${esc(sr.code)} · ${esc(sr.bias || "NEUTRAL")}</span>
+          <p class="regime-part-sub">Automated platform rules only — calculated strictly from live market numbers (no AI judgment).</p>
         </div>
-        <div class="reject-box" style="margin-bottom:10px;">
-          <b>${esc(plain.title)}:</b> ${esc(plain.body)}
-        </div>
-        <div class="grid-3">
-          <div class="stat">
-            <div class="k">Trend Direction</div>
-            <div class="v" style="font-size:12px;">${esc(d1Txt)} · ${esc(h4Txt)}</div>
-            <div class="hint">1D = big picture · 4H = short-term</div>
+        <div class="regime-part-body">
+          <div class="reject-box" style="margin-bottom:10px;font-size:12px;">
+            <b>${esc(plain.title)}:</b> ${esc(plain.body)}
           </div>
-          <div class="stat">
-            <div class="k">Who Is Driving Price?</div>
-            <div class="v" style="font-size:12px;">${esc(flowPlain)}</div>
-            <div class="hint">24H Spot Flow: ${esc(spotBuyStr)}</div>
-          </div>
-          <div class="stat">
-            <div class="k">Price Swing Speed</div>
-            <div class="v" style="font-size:12px;">${esc(volPlain)}</div>
-            <div class="hint">${kp?.active_count ?? 0} Active Candle Signal(s)</div>
+          <div class="grid-3">
+            <div class="stat">
+              <div class="k" style="font-size:12px;">Trend Direction</div>
+              <div class="v" style="font-size:12px;">${esc(d1Txt)} · ${esc(h4Txt)}</div>
+              <div class="hint" style="font-size:12px;">1D = big picture · 4H = short-term</div>
+            </div>
+            <div class="stat">
+              <div class="k" style="font-size:12px;">Who Is Driving Price?</div>
+              <div class="v" style="font-size:12px;">${esc(flowPlain)}</div>
+              <div class="hint" style="font-size:12px;">24H Spot Flow: ${esc(spotBuyStr)}</div>
+            </div>
+            <div class="stat">
+              <div class="k" style="font-size:12px;">Price Swing Speed</div>
+              <div class="v" style="font-size:12px;">${esc(volPlain)}</div>
+              <div class="hint" style="font-size:12px;">${kp?.active_count ?? 0} Active Candle Signal(s)</div>
+            </div>
           </div>
         </div>
       `;
