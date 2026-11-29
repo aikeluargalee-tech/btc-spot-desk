@@ -81,7 +81,7 @@ a:hover {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   background: #0043ce;
   color: #ffffff;
   border: 1px solid var(--line-dark);
@@ -1353,9 +1353,7 @@ footer.ws-foot {
   <div class="ws-titlebar">
     <a class="ws-brand-btn" href="./" title="Return to Home Hub"><img class="ws-brand-icon" src="assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
     <div class="ws-title-right">
-      <span id="age">LOADING…</span>
-      <span class="ts" id="ts">WAITING FOR TIMESTAMP</span>
-      <a class="ws-back-btn" href="./">&#9668; BTC SPOT DESK</a>
+      <a class="ws-back-btn" href="./">&#9668; HOME</a>
     </div>
   </div>
 
@@ -1392,6 +1390,10 @@ footer.ws-foot {
         <span class="badge" id="spotCheck" title="Binance vs OKX Spot price cross-check">SPOT CHECK —</span>
       </div>
       <div class="page-purpose">Start with the 3-Verdict summary below, then click Copy to send the packet to an AI for full analysis.</div>
+      <div class="sub" style="margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:10.5px;color:#475569;">
+        <span id="age">LOADING…</span>
+        <span id="ts" style="color:#475569;">WAITING FOR TIMESTAMP</span>
+      </div>
     </div>
   </header>
 
