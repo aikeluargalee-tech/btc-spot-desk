@@ -1026,7 +1026,7 @@ ${JSON.stringify(packet, null, 2)}
         <div class="trap-reader-meta">
           <span class="trap-code">${it.id === "bonus_b1" ? "BONUS B1" : "#" + escHtml(it.code)}</span>
           <span class="badge">${escHtml(it.pillar)}</span>
-          <span class="badge">1.0x SPOT ONLY</span>
+          <span class="badge">TRAP GUARD</span>
           <span class="badge">RISK: ${(it.regime_risk || []).join(" / ")}</span>
           ${al ? `<span class="badge ${sevBadgeClass(al.status)}">LIVE: ${escHtml(al.status)}</span>` : ""}
         </div>
@@ -1130,7 +1130,7 @@ ${JSON.stringify(packet, null, 2)}
             <div class="stat">
               <div class="k" style="font-size:12px;">Trap Traffic Light</div>
               <div class="v" style="font-size:12px;">${escHtml(tl.color)} (${escHtml(tl.label || "Status")})</div>
-              <div class="hint" style="font-size:12px;">1.0x Spot Safety Gate</div>
+              <div class="hint" style="font-size:12px;">Market Safety Gate</div>
             </div>
             <div class="stat">
               <div class="k" style="font-size:12px;">Active Traps Now</div>
@@ -1177,7 +1177,7 @@ ${JSON.stringify(packet, null, 2)}
               <button type="button" class="tab-btn ${MODE === "library" ? "active" : ""}" data-trap-mode="library">2. Field Guide Library (16 Traps + B1)</button>
             </div>
             <button type="button" class="btn ${GUARDRAILS_OPEN ? "btn-primary" : ""}" id="btnToggleGuardrails">
-              ${GUARDRAILS_OPEN ? "Hide" : "Show"} 7 Non-Negotiable 1.0x Spot Guardrails
+              ${GUARDRAILS_OPEN ? "Hide" : "Show"} 7 Trading Guardrails
             </button>
           </div>
           ${renderGuardrailsDrawer()}

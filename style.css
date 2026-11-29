@@ -28,6 +28,8 @@
 
 html, body {
   margin: 0;
+  max-width: 100%;
+  overflow-x: clip;
   background-color: var(--bg);
   background-image: radial-gradient(var(--bg-grid) 1px, transparent 1px);
   background-size: 16px 16px;
@@ -41,6 +43,7 @@ html, body {
   max-width: 1140px;
   margin: 0 auto;
   padding: 12px 12px 40px;
+  min-width: 0;
 }
 
 .ws-titlebar {
@@ -669,6 +672,7 @@ header.topbar.is-hub .snap-line {
 
 .badge {
   display: inline-block;
+  max-width: 100%;
   font-size: 9.5px;
   font-weight: 700;
   padding: 1px 6px;
@@ -680,6 +684,19 @@ header.topbar.is-hub .snap-line {
   text-transform: uppercase;
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .badge {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    flex-shrink: 1;
+    text-align: left;
+  }
+  .card, .grid-2 > *, .grid-3 > *, .tab-panel {
+    min-width: 0;
+    max-width: 100%;
+  }
 }
 
 .badge.up {

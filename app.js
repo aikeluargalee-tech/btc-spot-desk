@@ -143,20 +143,20 @@ function renderSignalTab() {
     const sc0 = typeof reg.score === "number" ? reg.score : 50;
     const leadTitle = status === "FLAT"
       ? "Stand Aside — No Futures Trade Qualified"
-      : `${status} Futures Setup Qualified (Max 1:2 Isolated)`;
+      : `${status} Futures Setup Qualified`;
     const leadBody = status === "FLAT"
       ? "Current conditions fail one or more strict 9-point safety checks. Staying in cash protects your capital."
-      : `Strict 9-point rules passed with 1:2 max leverage cap and ${reg.is_weekend_utc ? "halved weekend (0.20%)" : "0.40%"} risk.`;
+      : `Strict 9-point rules passed on the 4H close (${reg.is_weekend_utc ? "weekend regime active" : "standard weekday regime"}).`;
     $("signalBeginnerBox").innerHTML = renderPartABox({
-      title: "Should I Trade Leverage Futures Right Now?",
+      title: "Should I Trade Futures Signals Right Now?",
       badgeText: `FUTURES · ${status}`,
       badgeCls: stBadge,
       leadTitle,
       leadBody,
       tiles: [
-        { k: "Active Signal", v: status === "FLAT" ? "FLAT (Wait in Cash)" : `${status} Active`, h: `Open Futures: ${(port.open_positions || []).length}/1` },
+        { k: "Active Signal", v: status === "FLAT" ? "FLAT (Wait in Cash)" : `${status} Active`, h: `Open Positions: ${(port.open_positions || []).length}` },
         { k: "4H Regime Score", v: `${num(sc0, 1)} / 100`, h: `1D Bias: ${reg.daily_bias || "—"}` },
-        { k: "Max Leverage Cap", v: "1:2 Isolated Only", h: reg.is_weekend_utc ? "Weekend Risk: 0.20% Max" : "Weekday Risk: 0.40% Max" },
+        { k: "Evaluation Cadence", v: "4H Close Signal", h: reg.is_weekend_utc ? "Weekend Mode Active" : "Weekday Mode Active" },
       ],
     });
   }
@@ -541,7 +541,7 @@ function renderSpotTab() {
         tiles: [],
       });
     }
-    $("spotDibseHeroBox").innerHTML = `<h2>Liquidation Magnets (1.0x Spot Dual-Bucket Radar)</h2><p class="mut">Spot telemetry unavailable (${esc(sm?.data_quality || "NO DATA")}).</p>`;
+    $("spotDibseHeroBox").innerHTML = `<h2>Liquidation Magnets (Dual-Bucket Radar)</h2><p class="mut">Spot telemetry unavailable (${esc(sm?.data_quality || "NO DATA")}).</p>`;
     if ($("spotLsceMagnetBox")) $("spotLsceMagnetBox").innerHTML = `<h2>LSCE Sweep Gate &amp; 6-Factor Magnet</h2><p class="mut">Unavailable</p>`;
     if ($("spotLadderBox")) $("spotLadderBox").innerHTML = `<h2>Modeled 10x–100x Liquidation Ladder</h2><p class="mut">Unavailable</p>`;
     if ($("spotTelemetryFeedsBox")) $("spotTelemetryFeedsBox").innerHTML = "";
@@ -567,7 +567,7 @@ function renderSpotTab() {
       leadTitle: `${diag.name || "Spot Regime"} (${sig})`,
       leadBody: dibse.actionable_trade_instruction || diag.plain_english_verdict || "Hold both 1.0x spot buckets until a clear sweep or regime shift triggers.",
       tiles: [
-        { k: "1.0x Spot Action", v: sig, h: `Sandbox: 10% USDT + 10% BTC` },
+        { k: "Spot Signal", v: sig, h: "Rule-based bucket status" },
         { k: "Forced-Buy Zone Above", v: nearAbove, h: "Short liquidation magnet" },
         { k: "Forced-Sell Zone Below", v: nearBelow, h: `Long magnet · ${lsceAct}` },
       ],
@@ -1412,7 +1412,7 @@ function getDeskModules() {
 
   const srInfo = window.SrMapModule?.getHubInfo
     ? window.SrMapModule.getHubInfo(STATE)
-    : { badge: "FINAL DESK", badgeCls: "warn", status: "1.0x Spot Final Decision Desk" };
+    : { badge: "FINAL DESK", badgeCls: "warn", status: "Final Decision Desk" };
 
   const HUB_INTRO_BULLETS_HTML = `<ul class="hub-intro-list">
     <li>Checks live market risks, spots common traps, and tells you in plain English whether to <b>act or stay safely in cash</b>.</li>
@@ -1439,20 +1439,20 @@ function getDeskModules() {
       num: "09",
       code: "09",
       title: tr("tab_srmap", "Final Decision Desk"),
-      scope: "1.0x SPOT ONLY",
+      scope: "DECISION DESK",
       scopeCls: "up",
       badge: srInfo.badge,
       badgeCls: srInfo.badgeCls,
-      purpose: "All-in-one 1.0x spot verdict: act, reduce size, or stay safely in cash.",
+      purpose: "All-in-one market verdict: act, reduce size, or stay safely in cash.",
       status: srInfo.status,
-      desc: "Final 1.0x Spot Decision Gate: Veto Priority + Regime & Flow Filters + S/R Staircase + Dual Magnets + Run Log.",
+      desc: "Final Decision Gate: Veto Priority + Regime & Flow Filters + S/R Staircase + Dual Magnets + Run Log.",
     },
     traps: {
       tab: "traps",
       num: "05",
       code: "05",
       title: tr("tab_traps", "Trap Checker"),
-      scope: "1.0x SPOT ONLY",
+      scope: "TRAP RADAR",
       scopeCls: "up",
       badge: trapBadge,
       badgeCls: trapBadgeCls,
@@ -1491,7 +1491,7 @@ function getDeskModules() {
       num: "04",
       code: "04",
       title: tr("tab_spot", "Liquidation Magnets"),
-      scope: "1.0x SPOT CONTEXT",
+      scope: "MAGNET RADAR",
       scopeCls: "up",
       badge: dibse.rotation || smReg.name || "SPOT",
       badgeCls: String(dibse.rotation || "").startsWith("USDT") ? "up" : "warn",
@@ -1517,7 +1517,7 @@ function getDeskModules() {
       num: "08",
       code: "08",
       title: tr("tab_f1", "Leverage Trade Signals"),
-      scope: "FUTURES · MAX 1:2 LEV",
+      scope: "FUTURES SIGNALS",
       scopeCls: "warn",
       badge: sigSt,
       badgeCls: sigCls,
@@ -1530,7 +1530,7 @@ function getDeskModules() {
       num: "A1",
       code: "A1",
       title: tr("tab_f3", "Paper Ledger & Risk Calc"),
-      scope: "FUTURES · MAX 1:2 LEV",
+      scope: "FUTURES SIGNALS",
       scopeCls: "warn",
       badge: `PAPER DEMO · ${(port.open_positions || []).length}/1 OPEN`,
       badgeCls: "",
@@ -1752,7 +1752,7 @@ function renderEntryHub() {
           <span class="badge ${esc(salamHubCls)}">${esc(salamHubBadge)}</span>
         </div>
         <div class="hub-status">&#9658; Strategy 1: Tactical Flow (Volume Profile + 1H Sweep) &middot; Strategies 2 &amp; 3: 80/20 Spot Shield (Split Bar, Risk Audit &amp; Cheat Sheet)${esc(salamStamp)}</div>
-        <div class="hub-desc">Dedicated 1.0x Spot page combining Strategy 1 (Tactical Flow) + Strategies 2 &amp; 3 (80/20 Spot Shield) in one place.</div>
+        <div class="hub-desc">Dedicated page combining Strategy 1 (Tactical Flow) + Strategies 2 &amp; 3 (Trend Shield &amp; Breakout Squeeze) in one place.</div>
       </a>
 
       <button type="button" class="hub-featured-card" data-open-tab="signal">

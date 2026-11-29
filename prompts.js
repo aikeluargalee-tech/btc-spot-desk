@@ -214,7 +214,7 @@ D. EXECUTIVE SUMMARY
           </div>
           <div class="grid-3">
             <div class="stat">
-              <div class="k" style="font-size:12px;">For 1.0x Spot Beginners</div>
+              <div class="k" style="font-size:12px;">For Spot Beginners</div>
               <div class="v" style="font-size:12px;">Spot &amp; Risk Prompts</div>
               <div class="hint" style="font-size:12px;">No leverage jargon</div>
             </div>

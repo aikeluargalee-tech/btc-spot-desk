@@ -1244,7 +1244,7 @@ ${JSON.stringify(payload, null, 2)}
           <div class="hub-card-top" style="margin-bottom:4px;">
             <div class="regime-part-head" style="margin-bottom:0;">
               <span class="badge part-a-badge">PART A</span>
-              <h2 class="regime-part-title-dark">Should I Act on 1.0x Spot Today or Wait?</h2>
+              <h2 class="regime-part-title-dark">Should I Act Today or Wait?</h2>
             </div>
             <span class="badge ${verdictBadgeCls}">${escHtml(gate.verdict || "STAND ASIDE")}</span>
           </div>
@@ -1256,7 +1256,7 @@ ${JSON.stringify(payload, null, 2)}
           </div>
           <div class="grid-3">
             <div class="stat">
-              <div class="k" style="font-size:12px;">1.0x Spot Verdict</div>
+              <div class="k" style="font-size:12px;">Final Verdict</div>
               <div class="v" style="font-size:12px;">${escHtml(gate.verdict || "STAND ASIDE")}</div>
               <div class="hint" style="font-size:12px;">${escHtml(tsPair.shortPair)}${gate.isStale ? " (STALE)" : ""}</div>
             </div>
@@ -1584,7 +1584,7 @@ ${JSON.stringify(payload, null, 2)}
     },
     getHubInfo(state) {
       const sr = state?.sr_bands;
-      if (!sr) return { badge: "FINAL DESK", badgeCls: "warn", status: "1.0x Spot Final Decision Desk Ready" };
+      if (!sr) return { badge: "FINAL DESK", badgeCls: "warn", status: "Final Decision Desk Ready" };
       const refPrice = getRefPrice(state);
       const ev = extractCrossDeskEvidence(state);
       const staircase = buildUnifiedStaircase(sr, refPrice, sr.magnet_overlaps || []);
