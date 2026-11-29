@@ -1812,7 +1812,7 @@ function showHub() {
 function syncModuleChrome() {
   const btn = $("btnCopyAi");
   if (!btn) return;
-  btn.textContent = window.DeskI18n ? window.DeskI18n.t("copy_ai") : "[Copy AI Analysis Prompt + JSON]";
+  btn.textContent = window.DeskI18n ? window.DeskI18n.t("copy_ai") : "[Copy Leverage Trade Signals Prompt + JSON]";
 }
 
 function activateTab(tabId) {

@@ -16,7 +16,7 @@
       sys_meta: "SYS: 4H-SWING · MAX LEV 1:2 · KEYS [1-9]",
       brand_title: "BTC Short-Term Futures Protocol",
       brand_badge: "v4.0 · 4H · MAX 1:2 LEV",
-      copy_ai: "[Copy AI Analysis Prompt + JSON]",
+      copy_ai: "[Copy Leverage Trade Signals Prompt + JSON]",
       ai_helper: "Paste into ChatGPT, Gemini, Claude, Grok, DeepSeek, Kimi, or any AI for direct verdict & Q&A.",
       ai_copied: "Copied! Paste into ChatGPT, Gemini, Claude, Grok, DeepSeek, or Kimi.",
       tab_f1: "Leverage Trade Signals",
