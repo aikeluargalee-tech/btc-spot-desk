@@ -971,7 +971,7 @@
             ${
               allRegimes.length
                 ? `<details class="srmap-rdefs-details" ${REGIME_DEFS_OPEN ? "open" : ""}>
-                    <summary>R1–R5 Plain-English Definitions</summary>
+                    <summary>R1–R5 Definitions</summary>
                     <div class="srmap-rdefs-list">
                       ${allRegimes.map((x) => `<div><b>${escHtml(x.code)} (${escHtml(x.name)}):</b> ${escHtml(x.criteria)}</div>`).join("")}
                     </div>
@@ -1452,33 +1452,6 @@ ${JSON.stringify(payload, null, 2)}
     }, true);
 
     host.addEventListener("click", async (e) => {
-      if (e.target.closest("#btnRefreshSrData")) {
-        if (REFRESHING_STATE) return;
-        REFRESHING_STATE = true;
-        render(LAST_STATE);
-        const res = await (INIT_OPTS.refreshState ? INIT_OPTS.refreshState() : Promise.resolve({ ok: false, error: "Refresh unavailable" }));
-        REFRESHING_STATE = false;
-        const pktAgeMin = typeof res?.updated_at_ms === "number" ? (Date.now() - res.updated_at_ms) / 60000 : null;
-        if (res?.ok && pktAgeMin != null && pktAgeMin <= 65) {
-          CORE_LIVE_SR = null;
-          CORE_LIVE_ERROR = null;
-        }
-        render(LAST_STATE);
-        const msgEl = document.getElementById("srAiMsg");
-        if (msgEl) {
-          if (res?.ok) {
-            const clickTs = _toUtcSgtParts(Date.now());
-            const pktTs = fmtUtcSgt(res.updated_at_utc);
-            msgEl.textContent = `Refreshed @ ${clickTs.shortPair} · Server packet: ${pktTs.shortPair}`;
-            msgEl.style.color = pktAgeMin != null && pktAgeMin > 65 ? "var(--warn)" : "var(--up)";
-          } else {
-            msgEl.textContent = `Refresh failed: ${res?.error || "unknown error"}`;
-            msgEl.style.color = "var(--dn)";
-          }
-        }
-        return;
-      }
-
       if (e.target.closest("#btnLoadLiveCoreSr")) {
         if (LAST_STATE) fetchLiveCoreBands(LAST_STATE);
         return;

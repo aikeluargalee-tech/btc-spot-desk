@@ -166,7 +166,8 @@ D. EXECUTIVE SUMMARY
         if (!item) return;
         const text = item.buildPrompt();
         if (typeof copyFn === "function") {
-          copyFn(text, item.copiedLabel, `promptMsg_${id}`);
+          const msgId = (btn.dataset.msgId && document.getElementById(btn.dataset.msgId)) ? btn.dataset.msgId : `promptMsg_${id}`;
+          copyFn(text, item.copiedLabel, msgId);
         } else {
           navigator.clipboard?.writeText?.(text);
         }
@@ -211,7 +212,7 @@ D. EXECUTIVE SUMMARY
         </div>
         <div class="regime-part-body">
           <div class="reject-box" style="margin-bottom:10px;font-size:12px;">
-            <b>Quick Pick:</b> New to Bitcoin? Start with a <b>Spot / Plain-English</b> prompt. Checking charts or macro? Pick a <b>Market Context</b> prompt.
+            <b>Quick Pick:</b> New to Bitcoin? Start with a <b>Spot / Beginner-friendly</b> prompt. Checking charts or macro? Pick a <b>Market Context</b> prompt.
           </div>
           <div class="grid-3">
             <div class="stat">
@@ -243,7 +244,7 @@ D. EXECUTIVE SUMMARY
         </div>
         <div class="regime-part-body">
           <div class="actions">
-            <button type="button" class="btn btn-primary" data-copy-prompt="${escHtml(DESK_PROMPTS[0]?.id || "")}">[Copy Featured Prompt: ${escHtml(DESK_PROMPTS[0]?.title || "Start Here")}]</button>
+            <button type="button" class="btn btn-primary" data-msg-id="promptsQuickMsg" data-copy-prompt="${escHtml(DESK_PROMPTS[0]?.id || "")}">[Copy Featured Prompt: ${escHtml(DESK_PROMPTS[0]?.title || "Start Here")}]</button>
             <span class="mut" id="promptsQuickMsg" style="align-self:center;font-size:12px;"></span>
           </div>
         </div>

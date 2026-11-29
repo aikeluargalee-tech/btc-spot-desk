@@ -275,7 +275,7 @@ function renderRegimeTab() {
 
   if ($("regimeBeginnerBox")) {
     if (!sr) {
-      $("regimeBeginnerBox").innerHTML = `<h2>Plain-English Market Read</h2><p class="mut">Regime data is loading or unavailable.</p>`;
+      $("regimeBeginnerBox").innerHTML = `<h2>Market Read</h2><p class="mut">Regime data is loading or unavailable.</p>`;
     } else {
       const regCls = sr.bias === "BULLISH" ? "up" : (sr.bias === "BEARISH" || sr.bias === "CAPITULATION") ? "dn" : "warn";
       const REGIME_PLAIN = {
@@ -1404,7 +1404,7 @@ function getDeskModules() {
       badgeCls: srInfo.badgeCls,
       purpose: tr("purp_srmap", "All-in-one market verdict: act, reduce size, or stay safely in cash."),
       status: srInfo.status,
-      desc: tr("purp_srmap", "Final Decision Gate: Veto Priority + Regime & Flow Filters + S/R Staircase + Dual Magnets + Run Log."),
+      desc: tr("desc_srmap", "Final Decision Gate: Veto Priority + Regime & Flow Filters + S/R Staircase + Dual Magnets + Run Log."),
     },
     traps: {
       tab: "traps",
@@ -1417,7 +1417,7 @@ function getDeskModules() {
       badgeCls: trapBadgeCls,
       purpose: tr("purp_traps", "Check if you're walking into a common BTC spot mistake before clicking Buy or Sell."),
       status: trapStatus,
-      desc: tr("purp_traps", "Check active market traps, scan your trade idea or chart call before clicking, or read the 16+1 Field Guide."),
+      desc: tr("desc_traps", "Check active market traps, scan your trade idea or chart call before clicking, or read the 16+1 Field Guide."),
     },
     news: {
       tab: "news",
@@ -1430,7 +1430,7 @@ function getDeskModules() {
       badgeCls: nmCls,
       purpose: tr("purp_news", "Track major US releases (CPI, PCE, FOMC) and market-moving BTC headlines."),
       status: `${(nm.headlines || []).length} Headlines · Next USD: ${nextEvt}`,
-      desc: tr("purp_news", "Curated BTC/macro feed, cross-asset pulse, ETF flow regime & USD event blackout calendar."),
+      desc: tr("desc_news", "Curated BTC/macro feed, cross-asset pulse, ETF flow regime & USD event blackout calendar."),
     },
     regime: {
       tab: "regime",
@@ -1443,7 +1443,7 @@ function getDeskModules() {
       badgeCls: sor.bias === "BULL" ? "up" : sor.bias === "BEAR" ? "dn" : "warn",
       purpose: tr("purp_f2", "See whether BTC is trending up, trending down, or chopping sideways on 4H and 1D."),
       status: `${sor.name || "—"} · ${kp.active_count ?? 0} ${tr("r_cand_sigs", "Active Candle Signal(s)")}`,
-      desc: tr("purp_f2", "5-State Regime Radar, 10 Kline Patterns, 11-Playbook & interactive 4H/1D chart."),
+      desc: tr("desc_f2", "5-State Regime Radar, 10 Kline Patterns, 11-Playbook & interactive 4H/1D chart."),
     },
     spot: {
       tab: "spot",
@@ -1456,7 +1456,7 @@ function getDeskModules() {
       badgeCls: String(dibse.rotation || "").startsWith("USDT") ? "up" : "warn",
       purpose: tr("purp_spot", "Spot where leveraged liquidation clusters sit so you don't get caught in a stop-hunt."),
       status: `${smReg.name || "—"} · ${etfReg?.regime ? "ETF " + etfReg.regime : "VWAP Radar"}`,
-      desc: tr("purp_spot", "5-Regime Spot Radar, LSCE sweep gate, liquidation ladder & DIBSE rotation."),
+      desc: tr("desc_spot", "5-Regime Spot Radar, LSCE sweep gate, liquidation ladder & DIBSE rotation."),
     },
     rhyme: {
       tab: "rhyme",
@@ -1469,7 +1469,7 @@ function getDeskModules() {
       badgeCls: crCls,
       purpose: tr("purp_rhyme", "Compare today's market setup against past BTC history to sanity-check your odds."),
       status: `+24h Med ${pct(cr24Med, 2)} · Project G: ${pmG?.active_cell?.reading || pmG?.status || "—"}`,
-      desc: tr("purp_rhyme", "6D microstructure analogues, 8-Cell Project G matrix & Patient Money (H)."),
+      desc: tr("desc_rhyme", "6D microstructure analogues, 8-Cell Project G matrix & Patient Money (H)."),
     },
     signal: {
       tab: "signal",
@@ -1482,7 +1482,7 @@ function getDeskModules() {
       badgeCls: sigCls,
       purpose: tr("purp_f1", "Automated 4H short-term futures swing model — advanced only."),
       status: `4H ${num(reg.score, 1)}/100 (${reg.bias || "—"}) · ${mtL?.summary_line || "4H Cycle"}`,
-      desc: tr("purp_f1", "4H futures qualification checklist, order sizing & circuit breakers."),
+      desc: tr("desc_f1", "4H futures qualification checklist, order sizing & circuit breakers."),
     },
     ledger: {
       tab: "ledger",
@@ -1495,7 +1495,7 @@ function getDeskModules() {
       badgeCls: "",
       purpose: tr("purp_f3", "Simulated trade ledger and position-size / stop-loss risk calculator."),
       status: `Paper Demo · ${(port.open_positions || []).length}/1 · ${mtL ? mtL.day_of_week + " ~" + num(mtL.expected_day_range_pct, 2) + "%" : "0.40%"}`,
-      desc: tr("purp_f3", "Interactive v4.0 futures sizing calculator & paper execution history."),
+      desc: tr("desc_f3", "Interactive v4.0 futures sizing calculator & paper execution history."),
     },
     audit: {
       tab: "audit",
@@ -1508,7 +1508,7 @@ function getDeskModules() {
       badgeCls: errs.length ? "warn" : "up",
       purpose: tr("purp_f4", "System health diagnostics, raw JSON export, and Privacy Policy."),
       status: `${tr("updated_word", "Updated")} ${fmtUtcSgtCompact(STATE?.updated_at_utc)} · JSON`,
-      desc: tr("purp_f4", "Historical cycle audit log, frozen parameters & Privacy Policy."),
+      desc: tr("desc_f4", "Historical cycle audit log, frozen parameters & Privacy Policy."),
     },
     prompts: {
       tab: "prompts",
@@ -1521,7 +1521,7 @@ function getDeskModules() {
       badgeCls: "",
       purpose: tr("purp_prompts", "Standalone specialized master prompts for Grok, Perplexity, Gemini, Claude & ChatGPT — auto-stamped with UTC + SGT time."),
       status: tr("pc_prompts_stamp", "Auto-stamps exact UTC + SGT 6h window when copied."),
-      desc: tr("purp_prompts", "Curated copy-paste prompts separate from live-JSON tab tools."),
+      desc: tr("desc_prompts", "Curated copy-paste prompts separate from live-JSON tab tools."),
     },
   };
 }
@@ -1786,7 +1786,7 @@ function activateTab(tabId) {
   ACTIVE_VIEW = tabId;
   closeNavDrawer();
   $("entryHubView")?.classList.remove("active");
-  syncModuleChrome(tabId);
+  syncModuleChrome();
   document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabId}`));
   renderPageHeader(tabId);
   renderNavDrawer();
@@ -1802,7 +1802,7 @@ Act as a clear, patient Bitcoin Market Coach explaining today's BTC market envir
 STRICT RULE: Do NOT give futures leverage calls, entry/stop/target orders, or financial advice. Explain what the data means in plain, everyday English using ONLY the compact JSON below. If \`updated_at_utc\` is older than 65 minutes or key fields are \`null\`, flag that data is stale or incomplete.
 
 ### EXPLAIN IN 4 SHORT SECTIONS
-1. **Today's Market Mood (Plain English):** Explain the current regime (\`regime_code\`, \`regime_label\`, \`state_of_regime\`) and whether BTC is trending up, trending down, or moving sideways — and why.
+1. **Today's Market Mood (Simple Terms):** Explain the current regime (\`regime_code\`, \`regime_label\`, \`state_of_regime\`) and whether BTC is trending up, trending down, or moving sideways — and why.
 2. **Trend & Speed Check (EMAs & RSI):** Explain where price sits vs. the 4H/1D trend lines (\`ema20_4h\`, \`ema50_4h\`, \`ema50_d\`, \`ema200_d\`) and whether momentum (\`rsi_4h\`, \`rsi_d\`) looks stretched, weak, or balanced.
 3. **Key Price Zones & Candle Clues:** Summarize the nearest support/resistance zones (\`vpoc_7d\`, \`vah_7d\`, \`val_7d\`, \`vpoc_30d\`) and any active candle patterns (\`kline_patterns\`, \`pattern_state_flags\`) in 2–3 simple bullets.
 4. **What a Beginner Should Watch Next:** Give 2 clear "if price closes above X / below Y" things to watch over the next 24h (education only — no trade sizing or leverage).
@@ -1906,7 +1906,7 @@ Act as a clear, patient Bitcoin Market Coach explaining today's News & Macro bac
 STRICT RULE: Do NOT give futures leverage calls, entry/stop/target orders, or financial advice. Explain what the macro numbers, ETF flows, and headlines mean in plain, everyday English using ONLY the compact JSON below. If \`updated_at_utc\` is older than 65 minutes or key fields are \`null\`, flag that data is stale or incomplete.
 
 ### EXPLAIN IN 4 SHORT SECTIONS
-1. **Wall Street Mood (Plain English):** Explain what \`DXY\`, \`VIX\`, \`US10Y\`, \`SPX\`, and \`NDX\` are doing and whether that helps or hurts Bitcoin today.
+1. **Wall Street Mood (Simple Terms):** Explain what \`DXY\`, \`VIX\`, \`US10Y\`, \`SPX\`, and \`NDX\` are doing and whether that helps or hurts Bitcoin today.
 2. **Economic Calendar Risk:** Explain the next high-impact USD release (\`next_high_impact\`) and whether \`blackout_active\` means big sudden swings could happen soon.
 3. **Institutional ETFs & Crypto Sentiment:** Summarize \`cmc_etf\` (1D/5D BTC ETF flows), \`stables\`, and \`cmc_fear_greed\` in simple terms.
 4. **Headline Check (Signal vs. Noise):** Pick the 2–3 most important headlines from \`headlines\` and explain why they matter (or if they are just noise).
@@ -1916,55 +1916,6 @@ STRICT RULE: Do NOT give futures leverage calls, entry/stop/target orders, or fi
 ### COMPACT NEWS & MACRO TELEMETRY (JSON)
 \`\`\`json
 {{NEWS_JSON_PAYLOAD}}
-\`\`\``;
-
-const NEWS_MACRO_AI_PROMPT_TEMPLATE = `### ROLE & OBJECTIVE
-Act as an Institutional Cross-Asset Macro & Bitcoin Catalyst Strategist auditing the live **News & Macro Packet**.
-STRICT GUARDRAIL: Separate hard macro/flow catalysts from media noise using ONLY the telemetry provided below. Never invent prices, economic prints, or headlines. Audit and independently verify any summary status labels (\`macro_bias.status\`, driver tones) directly from raw \`cross_asset\` and \`crypto_pulse\` values — explicitly state where you disagree, and conclude \`insufficient data\` if feeds are stale or sparse.
-
-Deliver a concise 6-part briefing:
-1. **Freshness & Null Audit:** Check \`updated_at_utc\` age (warn if \`> 65m\`) and list any \`null\` / missing fields and what they prevent concluding.
-2. **Macro Risk Backdrop (\`cross_asset\` vs \`macro_bias\`):** Independently assess \`DXY\`, \`US10Y\`, \`VIX\`, \`SPX\`, and \`NDX\` 1D/ROC10 moves and state whether you agree or disagree with \`macro_bias.status\`.
-3. **Event Risk & Blackout Audit (\`calendar_usd\`):** Highlight the next HIGH-impact USD release (forecast vs. previous, countdown), whether \`blackout_active\` is triggered, and expected volatility timing.
-4. **Crypto Capital Flows (\`crypto_pulse\`):** Audit CMC Global Metrics (\`btc_dominance_pct\`, \`total_market_cap_24h_pct\`), CMC Fear & Greed, Altcoin Season Index, CMC/Farside BTC & ETH Spot ETF flows, \`etf_flow_regime\`, 7D stablecoin liquidity, and Deribit DVOL.
-5. **Headline Catalyst Synthesis (\`headlines\`):** Group the top price-moving catalysts (ETF flows, Fed/rates, derivatives liquidations, regulation) and flag conflicting narratives.
-6. **Tactical Desk Takeaway & Falsification (<= 90 words):** Summarize whether macro catalysts argue for continuation, mean-reversion, waiting through USD releases, or \`insufficient data\`, and state what macro print or cross-asset break would falsify your view.
-
-### LIVE NEWS & MACRO TELEMETRY (JSON)
-\`\`\`json
-{{NEWS_JSON_PAYLOAD}}
-\`\`\``;
-
-const CORTEX_RHYME_AI_PROMPT_TEMPLATE = `### ROLE & OBJECTIVE
-Act as an Empirical Quantitative Microstructure Statistician auditing telemetry from **S2 CORTEX-RHYME v1.2.0 (MOD 63)**.
-STRICT GUARDRAIL: Publish ONLY observational historical conditioning statistics and tail-risk interpretation. **NEVER issue a trade directive, leverage size, or entry permission.** Conclude \`insufficient data\` or \`pure noise\` when statistical separation fails.
-
-Evaluate the state-space payload strictly using these rules:
-1. **Freshness, Nulls & Sample Quality Gate:** Check \`meta.as_of_utc\` age (warn if \`> 65m\`), list any \`null\`/\`UNKNOWN\` fields, verify \`diagnostics.sample_quality\` (\`solid\` / \`moderate\` / \`thin\`), \`diagnostics.analogues_found\`, \`diagnostics.total_archive_bars\`, \`diagnostics.history_days\`, \`diagnostics.avg_vector_distance\`, and \`diagnostics.fallback_triggered\`. If \`thin\` or \`UNKNOWN\` regime, lead with a clear warning.
-2. **Baseline-Adjusted Horizons (+4h, +24h, +72h):** Compare \`after_similar_setups\` (\`median_pct\`, \`up_share\`) side-by-side against \`baseline_all_hours\` via \`edge_vs_baseline\` (\`up_share_lift_pts\`, \`lift_se_pts\`, \`lift_z_score\`, \`median_lift_pct\`). Explicitly note if outcomes differ materially from random hours (\`|lift_z_score| >= 2.0\`) or look like sampling noise.
-3. **Payoff & Tail Asymmetry:** Contrast \`median_up_pct\` vs. \`median_down_pct\` and \`tail_skew_ratio\` to flag upside or downside fat-tail cliffs.
-4. **200D SMA Regime Context & Falsification:** Interpret \`current_state.raw_metrics\`, \`z_vector\`, \`patient_money_h\` (including \`carry_apr_pct\`), whether \`current_state.regime_context.trend_regime\` aligns with the archive, and what shift would falsify any historical skew.
-
-### LIVE CORTEX-RHYME TELEMETRY (JSON)
-\`\`\`json
-{{RHYME_JSON_PAYLOAD}}
-\`\`\``;
-
-const SPOT_MAGNET_AI_PROMPT_TEMPLATE = `### ROLE & OBJECTIVE
-Act as an Institutional Quantitative Spot Bitcoin Strategist auditing **BTC Magnet Monitor (DIBSE Dual-Sleeve Protocol)**.
-Pre-computed DIBSE conclusions (\`dibse\`, \`lsce.action_verdict\`, \`regime_diagnosis\`) are intentionally stripped so you derive your own independent state classification strictly from raw metrics (Strict **1.0x Spot-Only**: 10% USDT Sleeve + 10% BTC Sleeve, 80% Core untouched). If feeds are stale or ambiguous, state \`HOLD BOTH SLEEVES / INSUFFICIENT DATA\`.
-
-Answer these 6 audit questions strictly from the raw JSON telemetry:
-1. **Freshness & Null Audit:** Check \`updated_at_utc\` age (flag stale if \`> 65m\`) and list every \`null\` / \`unavailable\` field and what it prevents concluding.
-2. **Independent Regime Derivation:** Evaluate \`metrics\` (price vs. Daily/Weekly VWAP, Spot CVD Ratio + 7D/14D slopes, Coinbase Premium bps, Funding/OI, and L2 Book Depth) — does raw evidence independently support **Loop A (\`USDT -> BTC\`)**, **Loop B (\`BTC -> USDT\`)**, or **Hold Both Sleeves**?
-3. **Modelled LSCE & 10x–100x Magnet Pull:** Inspect \`lsce\` (side, sweep_depth_pct, spot_absorption on modelled shelves) and \`magnets\` / \`cmc_liquidations\` — which liquidity cluster exerts dominant pull, and is sweep absorption genuine or fragile?
-4. **Futures Trap Check:** Compare Spot CVD against Perp Funding/OI/Basis — is upside Spot-Led or Fragile Leverage?
-5. **DIBSE Execution Zones & Falsification:** Propose Loop A accumulation or Loop B trim zones with sizing factor (\`0.0x–1.0x\` of the 10% sleeve), plus the exact invalidation condition that falsifies your read.
-6. **Quick Mobile Summary (<= 80 words):** Crisp bullet summary of your independent verdict.
-
-### LIVE SPOT MAGNET TELEMETRY (JSON)
-\`\`\`json
-{{SPOT_JSON_PAYLOAD}}
 \`\`\``;
 
 const MASTER_QUANT_PROMPT_TEMPLATE = `### ROLE & OBJECTIVE
@@ -2292,7 +2243,7 @@ function serializeTelemetryCompact(raw) {
 }
 
 async function copyTextWithFeedback(text, label, msgId = "actionMsg") {
-  const msgEl = $(msgId);
+  const msgEl = $(msgId) || $("actionMsg") || document.createElement("span");
   const prev = msgEl.textContent;
   let copied = false;
   try {
@@ -2314,7 +2265,7 @@ async function copyTextWithFeedback(text, label, msgId = "actionMsg") {
       document.body.removeChild(ta);
     } catch {}
   }
-  msgEl.textContent = copied ? label : "Clipboard blocked — open F4 Audit tab to Download .JSON.";
+  msgEl.textContent = copied ? label : tr("copy_blocked", "Clipboard blocked — open #A2 Audit tab to Download .JSON.");
   msgEl.style.color = copied ? "var(--up)" : "var(--dn)";
   setTimeout(() => {
     msgEl.textContent = prev;
@@ -2366,7 +2317,12 @@ function bindEvents() {
       showHub();
       return;
     }
-    const map = { "1": "signal", "2": "regime", "3": "spot", "4": "rhyme", "5": "news", "7": "ledger", "8": "audit", "9": "traps", "m": "srmap", "M": "srmap", "p": "prompts", "P": "prompts" };
+    if (e.key === "7") {
+      const lg = window.DeskI18n?.getLang?.() || "en";
+      location.href = "salam.html" + (lg !== "en" ? "?lang=" + lg : "");
+      return;
+    }
+    const map = { "1": "regime", "2": "news", "3": "rhyme", "4": "spot", "5": "traps", "6": "prompts", "8": "signal", "9": "srmap", "a": "ledger", "A": "ledger", "s": "audit", "S": "audit", "m": "srmap", "M": "srmap", "p": "prompts", "P": "prompts" };
     if (map[e.key]) activateTab(map[e.key]);
   });
   if ($("newsCatSeg")) {

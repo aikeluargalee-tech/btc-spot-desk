@@ -1202,38 +1202,15 @@ ${JSON.stringify(packet, null, 2)}
 
     host.addEventListener("click", (e) => {
       if (e.target.closest("#btnCopyTrapsAi")) {
-        const radar = evaluateLiveRadar(LAST_STATE);
-        const mapTrap = (id) => {
-          const it = itemById(id);
-          return {
-            id,
-            title: it?.short_title || it?.title || `Trap #${id}`,
-            core_mistake: it?.core_mistake || "",
-            key_defense: it?.key_defense || "",
-            reason: radar.alertsById?.[id]?.reason || "",
-          };
-        };
-        const sor = LAST_STATE?.state_of_regime;
-        const payload = {
-          updated_at_utc: LAST_STATE?.updated_at_utc ?? null,
-          live_spot_price: LAST_STATE?.ticker?.price ?? null,
-          state_of_regime: sor ? { code: sor.code ?? null, name: sor.name ?? null, bias: sor.bias ?? null } : null,
-          traffic_light: radar.trafficLight,
-          active_traps: (radar.activeIds || []).map(mapTrap),
-          watch_traps: (radar.watchIds || []).map(mapTrap),
-        };
-        const meta = window.DeskI18n?.getMeta();
-        const langPrefix = meta && meta.code !== "en"
-          ? `**Response Language:** Respond strictly in ${meta.aiName} while keeping all BTC prices and JSON values exact.\n\n`
-          : "";
-        const prompt = `${langPrefix}### ROLE & OBJECTIVE\nAct as a clear, patient Bitcoin Market Coach explaining active market traps to a beginner.\nSTRICT RULE: No futures leverage calls or financial advice. Explain in 4 short bullets what the triggered traps mean, why they matter at the current price/regime, and what mistake to avoid right now.\n\n\`\`\`json\n${JSON.stringify(payload, null, 2)}\n\`\`\``;
+        const scan = scanUserDecision(LAST_STATE, FORM);
+        const promptText = buildTrapAuditAiPrompt(LAST_STATE, scan);
         const copiedTxt = window.DeskI18n?.t("copied_traps_ai", "Copied Trap Check Prompt + JSON!") || "Copied Trap Check Prompt + JSON!";
         const failTxt = window.DeskI18n?.t("copy_failed", "Copy failed — please allow clipboard access.") || "Copy failed — please allow clipboard access.";
         if (INIT_OPTS.copyWithFeedback) {
-          INIT_OPTS.copyWithFeedback(prompt, copiedTxt, "trapsAiMsg");
+          INIT_OPTS.copyWithFeedback(promptText, copiedTxt, "trapsAiMsg");
         } else {
           const msgEl = document.getElementById("trapsAiMsg");
-          navigator.clipboard?.writeText(prompt).then(() => {
+          navigator.clipboard?.writeText(promptText).then(() => {
             if (msgEl) msgEl.textContent = copiedTxt;
           }).catch(() => {
             if (msgEl) msgEl.textContent = failTxt;
@@ -1302,7 +1279,7 @@ ${JSON.stringify(packet, null, 2)}
         const scan = scanUserDecision(LAST_STATE, FORM);
         const promptText = buildTrapAuditAiPrompt(LAST_STATE, scan);
         if (INIT_OPTS.copyWithFeedback) {
-          INIT_OPTS.copyWithFeedback(promptText, "Copied Trap-Audit AI Prompt + 16+1 Rubric + Live JSON!", "trapAiMsg");
+          INIT_OPTS.copyWithFeedback(promptText, (window.DeskI18n?.t("copied_trap_audit_ai", "Copied Trap-Audit AI Prompt + 16+1 Rubric + Live JSON!") || "Copied Trap-Audit AI Prompt + 16+1 Rubric + Live JSON!"), "trapAiMsg");
         }
       }
     });
