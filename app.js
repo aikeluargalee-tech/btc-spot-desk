@@ -848,6 +848,18 @@ function fmtAgeMin(m) {
 function renderNewsTab() {
   const nm = STATE.news_macro;
   if (!nm) {
+    if ($("newsBeginnerBox")) {
+      $("newsBeginnerBox").innerHTML = `
+        <div class="regime-part-banner">
+          <div class="regime-part-head">
+            <span class="badge part-a-badge">PART A</span>
+            <h2 class="regime-part-title-dark">What Is Macro &amp; News Saying Right Now?</h2>
+          </div>
+          <p class="regime-part-sub">Automated platform rules only — calculated strictly from live market &amp; calendar numbers (no AI judgment).</p>
+        </div>
+        <div class="regime-part-body"><p class="mut" style="margin:0;font-size:12px;">News &amp; Macro telemetry not yet generated in this snapshot.</p></div>
+      `;
+    }
     $("newsMacroHeroBox").innerHTML = `<h2>News &amp; Macro Desk</h2><p class="mut">News &amp; Macro telemetry not yet generated in this snapshot.</p>`;
     $("newsCryptoPulseBox").innerHTML = "";
     $("newsCalendarBox").innerHTML = "";
@@ -860,6 +872,72 @@ function renderNewsTab() {
   const stCls = status === "RISK_ON" ? "up" : status === "RISK_OFF" ? "dn" : "warn";
   const nextHigh = mb.next_high_impact;
   const xa = nm.cross_asset || {};
+
+  if ($("newsBeginnerBox")) {
+    const cp0 = nm.crypto_pulse || {};
+    const ce0 = cp0.cmc_etf || {};
+    const st0 = cp0.stables || {};
+    const fg0 = cp0.cmc_fear_greed || {};
+    const macroPlain = status === "RISK_ON"
+      ? {
+          title: "Supportive Macro Backdrop",
+          body: "Stocks, dollar, and volatility are leaning supportive for Bitcoin right now, with no immediate macro headwind.",
+        }
+      : status === "RISK_OFF"
+        ? {
+            title: "Cautious / Risk-Off Backdrop",
+            body: "A firmer US dollar, higher yields, or elevated volatility is putting pressure on risk assets like Bitcoin.",
+          }
+        : {
+            title: "Mixed Macro Signals",
+            body: "Traditional markets (dollar, yields, and stocks) are sending mixed signals — neither a strong tailwind nor a clear panic.",
+          };
+    const evTileVal = mb.blackout_active ? "BLACKOUT ACTIVE (≤60m)" : "Clear (No ≤60m Blackout)";
+    const evTileHint = nextHigh
+      ? `Next: ${nextHigh.title} (${nextHigh.minutes_away > 0 ? "in " + Math.round(nextHigh.minutes_away) + "m" : Math.round(nextHigh.minutes_away) + "m"})`
+      : "No major USD release in next 7d";
+    const wallStVal = status === "RISK_ON" ? "Supportive (Risk-On)" : status === "RISK_OFF" ? "Cautious (Risk-Off)" : "Mixed / Neutral";
+    const dxyVal = xa.dxy?.value != null ? `DXY ${num(xa.dxy.value, 2)}` : "DXY —";
+    const vixVal = xa.vix?.value != null ? `VIX ${num(xa.vix.value, 2)}` : "VIX —";
+    const etf5Val = ce0.btc_5d_sum_usd_m != null ? `5D BTC ETF: $${num(ce0.btc_5d_sum_usd_m, 1)}M` : "5D BTC ETF: —";
+    const st7Val = st0.chg7d_pct != null ? `Stables 7D: ${pct(st0.chg7d_pct, 2)}` : "Stables 7D: —";
+    const fgVal = fg0.score != null ? `F&G: ${fg0.score}/100` : "F&G: —";
+
+    $("newsBeginnerBox").innerHTML = `
+      <div class="regime-part-banner">
+        <div class="hub-card-top" style="margin-bottom:4px;">
+          <div class="regime-part-head" style="margin-bottom:0;">
+            <span class="badge part-a-badge">PART A</span>
+            <h2 class="regime-part-title-dark">What Is Macro &amp; News Saying Right Now?</h2>
+          </div>
+          <span class="badge ${stCls}">MACRO · ${esc(status.replace("_", "-"))}</span>
+        </div>
+        <p class="regime-part-sub">Automated platform rules only — calculated strictly from live market &amp; calendar numbers (no AI judgment).</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">
+          <b>${esc(macroPlain.title)}:</b> ${esc(macroPlain.body)}
+        </div>
+        <div class="grid-3">
+          <div class="stat">
+            <div class="k" style="font-size:12px;">Economic Event Risk</div>
+            <div class="v" style="font-size:12px;">${esc(evTileVal)}</div>
+            <div class="hint" style="font-size:12px;">${esc(evTileHint)}</div>
+          </div>
+          <div class="stat">
+            <div class="k" style="font-size:12px;">Wall Street Mood</div>
+            <div class="v" style="font-size:12px;">${esc(wallStVal)}</div>
+            <div class="hint" style="font-size:12px;">${esc(dxyVal)} · ${esc(vixVal)}</div>
+          </div>
+          <div class="stat">
+            <div class="k" style="font-size:12px;">Institutional ETF &amp; Stables</div>
+            <div class="v" style="font-size:12px;">${esc(etf5Val)}</div>
+            <div class="hint" style="font-size:12px;">${esc(st7Val)} · ${esc(fgVal)}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
 
   const tileMeta = [
     ["DXY", xa.dxy, 2, false],
@@ -1413,7 +1491,8 @@ function renderPageHeader(viewId = ACTIVE_VIEW) {
   const meta = mods[viewId] || mods.hub;
   $("pageTopCard")?.classList.toggle("is-hub", viewId === "hub");
   if ($("pageTitle")) {
-    $("pageTitle").textContent = viewId === "regime" ? `#1 ${meta.title}` : meta.title;
+    const numPrefix = viewId === "regime" ? "#1 " : viewId === "news" ? "#2 " : "";
+    $("pageTitle").textContent = `${numPrefix}${meta.title}`;
   }
   const scopeEl = $("pageScopeBadge");
   if (scopeEl) {
@@ -1426,7 +1505,7 @@ function renderPageHeader(viewId = ACTIVE_VIEW) {
   }
   const vEl = $("pageVerdictBadge");
   if (vEl) {
-    if (meta.badge && viewId !== "regime") {
+    if (meta.badge && viewId !== "regime" && viewId !== "news") {
       vEl.textContent = meta.badge;
       vEl.className = "badge" + (meta.badgeCls ? " " + meta.badgeCls : "");
     } else {
@@ -1698,6 +1777,23 @@ function buildRegimePlainPayload(fullState) {
     fng_value: fullState.extras?.fng_value ?? null,
   };
 }
+
+const NEWS_PLAIN_AI_PROMPT_TEMPLATE = `### ROLE & OBJECTIVE
+Act as a clear, patient Bitcoin Market Coach explaining today's News & Macro backdrop to a beginner.
+STRICT RULE: Do NOT give futures leverage calls, entry/stop/target orders, or financial advice. Explain what the macro numbers, ETF flows, and headlines mean in plain, everyday English using ONLY the compact JSON below. If \`updated_at_utc\` is older than 65 minutes or key fields are \`null\`, flag that data is stale or incomplete.
+
+### EXPLAIN IN 4 SHORT SECTIONS
+1. **Wall Street Mood (Plain English):** Explain what \`DXY\`, \`VIX\`, \`US10Y\`, \`SPX\`, and \`NDX\` are doing and whether that helps or hurts Bitcoin today.
+2. **Economic Calendar Risk:** Explain the next high-impact USD release (\`next_high_impact\`) and whether \`blackout_active\` means big sudden swings could happen soon.
+3. **Institutional ETFs & Crypto Sentiment:** Summarize \`cmc_etf\` (1D/5D BTC ETF flows), \`stables\`, and \`cmc_fear_greed\` in simple terms.
+4. **Headline Check (Signal vs. Noise):** Pick the 2–3 most important headlines from \`headlines\` and explain why they matter (or if they are just noise).
+
+---
+
+### COMPACT NEWS & MACRO TELEMETRY (JSON)
+\`\`\`json
+{{NEWS_JSON_PAYLOAD}}
+\`\`\``;
 
 const NEWS_MACRO_AI_PROMPT_TEMPLATE = `### ROLE & OBJECTIVE
 Act as an Institutional Cross-Asset Macro & Bitcoin Catalyst Strategist auditing the live **News & Macro Packet**.
@@ -2180,12 +2276,12 @@ function bindEvents() {
           summary: h.summary,
         })),
       };
-      let promptText = NEWS_MACRO_AI_PROMPT_TEMPLATE.replace("{{NEWS_JSON_PAYLOAD}}", JSON.stringify(packet, null, 2));
+      let promptText = NEWS_PLAIN_AI_PROMPT_TEMPLATE.replace("{{NEWS_JSON_PAYLOAD}}", JSON.stringify(packet, null, 2));
       const meta = window.DeskI18n?.getMeta();
       if (meta && meta.code !== "en") {
         promptText = `**Response Language:** Respond strictly in ${meta.aiName} while keeping all macro numbers, dates, and headline facts exact.\n\n` + promptText;
       }
-      copyTextWithFeedback(promptText, "Copied News & Macro AI Prompt + JSON!", "newsActionMsg");
+      copyTextWithFeedback(promptText, "Copied Plain-English News & Macro Prompt + JSON!", "newsActionMsg");
     };
   }
   if ($("rhymeLensSeg")) {

@@ -222,25 +222,48 @@
 
     <!-- TAB 5: NEWS & MACRO -->
     <section class="tab-panel" id="tab-news">
-      <div class="actions" style="margin-bottom:10px;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <button class="btn btn-primary" id="btnCopyNewsAi">[Copy News &amp; Macro AI Prompt + JSON]</button>
-          <span class="mut" id="newsActionMsg">Keyless CMC News/Global Pulse + Macro Calendar + CNBC/Fed Wire.</span>
+      <div class="card regime-part-card" id="newsBeginnerBox"></div>
+
+      <div class="card regime-part-card" id="newsAiBox">
+        <div class="regime-part-banner">
+          <div class="regime-part-head">
+            <span class="badge part-b-badge">PART B</span>
+            <h2 class="regime-part-title-dark">Ask an AI for a Deeper Breakdown</h2>
+          </div>
+          <p class="regime-part-sub">Copy this packet into ChatGPT, Gemini, Claude, Grok, DeepSeek, or Kimi for a fuller, context-aware explanation beyond fixed rules.</p>
         </div>
-        <div class="tabs" id="newsCatSeg" style="margin:0;">
-          <button class="tab-btn active" data-cat="ALL">All</button>
-          <button class="tab-btn" data-cat="BTC_ETF">BTC / ETF</button>
-          <button class="tab-btn" data-cat="FED_MACRO">Fed / Macro</button>
-          <button class="tab-btn" data-cat="DERIVS_LIQ">Derivs / Liq</button>
-          <button class="tab-btn" data-cat="REGULATION">Regulation</button>
+        <div class="regime-part-body">
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="btnCopyNewsAi">[Copy Plain-English News &amp; Macro Prompt + JSON]</button>
+            <span class="mut" id="newsActionMsg" style="align-self:center;font-size:12px;"></span>
+          </div>
         </div>
       </div>
-      <div class="card" id="newsMacroHeroBox"></div>
-      <div class="grid-2">
-        <div class="card" id="newsCryptoPulseBox"></div>
-        <div class="card" id="newsCalendarBox"></div>
+
+      <div class="regime-advanced-section" id="newsAdvancedSection">
+        <div class="regime-part-banner regime-part-banner-card">
+          <div class="regime-part-head">
+            <span class="badge part-c-badge">PART C</span>
+            <h2 class="regime-part-title-dark">Advanced Macro Radar, ETF Flows &amp; News Headlines</h2>
+          </div>
+          <p class="regime-part-sub">Full cross-asset tape, CoinMarketCap pulse, USD economic calendar &amp; filtered headlines.</p>
+        </div>
+        <div class="regime-advanced-body">
+          <div class="card" id="newsMacroHeroBox"></div>
+          <div class="grid-2">
+            <div class="card" id="newsCryptoPulseBox"></div>
+            <div class="card" id="newsCalendarBox"></div>
+          </div>
+          <div class="tabs" id="newsCatSeg" style="margin-bottom:10px;">
+            <button class="tab-btn active" data-cat="ALL">All</button>
+            <button class="tab-btn" data-cat="BTC_ETF">BTC / ETF</button>
+            <button class="tab-btn" data-cat="FED_MACRO">Fed / Macro</button>
+            <button class="tab-btn" data-cat="DERIVS_LIQ">Derivs / Liq</button>
+            <button class="tab-btn" data-cat="REGULATION">Regulation</button>
+          </div>
+          <div class="card" id="newsWireBox"></div>
+        </div>
       </div>
-      <div class="card" id="newsWireBox"></div>
     </section>
 
     <!-- TAB 7: PAPER LEDGER & RISK CALCULATOR -->
@@ -322,6 +345,6 @@
   <script src="traps.js?v=2"></script>
   <script src="sr_map.js?v=8"></script>
   <script src="prompts.js?v=2"></script>
-  <script src="app.js?v=47"></script>
+  <script src="app.js?v=48"></script>
 </body>
 </html>
