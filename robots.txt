@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aikeluargalee-tech.github.io/btc-spot-desk/sitemap.xml

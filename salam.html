@@ -4,8 +4,44 @@
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#e5e7eb">
-<title>3 Strategies Verdicts · BTC Desktop v4</title>
+<meta name="theme-color" content="#0043ce">
+<meta name="description" content="Page #7 3 Strategies Verdicts: Strategy 1 Tactical Flow (S/R + Volume Profile + Order Flow), Strategy 2 (4H Trend Shield 120D EMA), and Strategy 3 (1D Breakout Squeeze) with AI data packet.">
+<meta name="robots" content="index, follow">
+<title>#7 3 Strategies Verdicts · BTC Desktop v4</title>
+<link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/salam.html">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="#7 3 Strategies Verdicts · BTC Desktop v4">
+<meta property="og:description" content="Three independent Bitcoin strategy verdicts combining Tactical Flow, 4H Trend Shield (120D EMA), and 1D TTM Breakout Squeeze.">
+<meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/salam.html">
+<meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "#7 3 Strategies Verdicts — BTC Desktop v4",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/salam.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web, Android, iOS",
+      "description": "Combines Tactical Flow (S/R + Volume Profile + CVD), 4H Trend Shield (120D EMA + Rolling VWAP), and 1D Breakout Squeeze verdicts.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "Dataset",
+      "name": "BTC Desktop v4 — 3 Strategies Data Hub",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/data/SALAM_DATA_HUB.json",
+      "distribution": [
+        { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://aikeluargalee-tech.github.io/btc-spot-desk/data/SALAM_DATA_HUB.json" },
+        { "@type": "DataDownload", "encodingFormat": "text/markdown", "contentUrl": "https://aikeluargalee-tech.github.io/btc-spot-desk/data/SALAM_DATA_HUB.md" }
+      ]
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -2964,6 +3000,9 @@ setInterval(load, 60000);
 setInterval(tickLive, 15000);
 load().then(tickLive);
 seedHistory().then(renderAlert);
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
 </script>
 </body>
 </html>

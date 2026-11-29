@@ -1,0 +1,59 @@
+{
+  "id": "/btc-spot-desk/",
+  "name": "BTC Desktop v4 — Bitcoin Market & Risk Workstation",
+  "short_name": "BTC Desktop v4",
+  "description": "Live Bitcoin market regimes, macro catalysts, historical analogues, liquidation magnets, trap checker, 3 strategies verdicts, and structured decision desk.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#e4e4df",
+  "theme_color": "#0043ce",
+  "categories": ["finance", "utilities"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "#1 Regime & Kline Patterns",
+      "short_name": "#1 Regime",
+      "url": "./?tab=regime",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "#5 Trap Checker",
+      "short_name": "#5 Traps",
+      "url": "./?tab=traps",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "#7 3 Strategies Verdicts",
+      "short_name": "#7 Strategies",
+      "url": "./salam.html",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "#9 Final Decision Desk",
+      "short_name": "#9 Decision",
+      "url": "./?tab=srmap",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

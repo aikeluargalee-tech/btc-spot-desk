@@ -1,0 +1,35 @@
+# BTC Desktop v4
+
+> Live Bitcoin market regime, macro catalyst, liquidation magnet, trap-checking, and multi-strategy decision workstation. Built for plain-English clarity alongside institutional closed-candle telemetry and copy-ready AI analysis packets.
+
+- Live App: https://aikeluargalee-tech.github.io/btc-spot-desk/
+- 3 Strategies Verdicts Page (#7): https://aikeluargalee-tech.github.io/btc-spot-desk/salam.html
+- Privacy Policy & Data Disclosure: https://aikeluargalee-tech.github.io/btc-spot-desk/privacy.html
+- Source Repository: https://github.com/aikeluargalee-tech/btc-spot-desk
+
+## Core Pages & Tools
+
+- `#1 Regime & Kline Patterns` (`./?tab=regime`): Classifies Bitcoin into Regimes R1–R5 (`R1` Trend Bull, `R2` Sideways Chop, `R3` Compression Squeeze, `R4` Cascade/Deleveraging, `R5` Distribution/Bear) using 4H/1D EMAs, RSI, ATR, and candle patterns.
+- `#2 News & Macro` (`./?tab=news`): Cross-asset risk tape (`DXY`, `US10Y`, `VIX`, `SPX`, `NDX`), CoinMarketCap global metrics, BTC/ETH Spot ETF net flows, USD economic release calendar (`<= 60m` blackout checks), and curated crypto/macro headlines.
+- `#3 Market History Check` (`./?tab=rhyme`): State-space historical analogue engine comparing today's volatility, carry, and microstructure against 730+ days of BTC history (`+4h`, `+24h`, `+72h` median outcomes and `up_share`).
+- `#4 Liquidation Magnets` (`./?tab=spot`): CoinMarketCap Hyperliquid exact liquidation clusters + modeled 10x–100x liquidation ladder, LSCE sweep detection, and DIBSE dual-bucket regime diagnostics.
+- `#5 Trap Checker` (`./?tab=traps`): Live radar + interactive decision scanner against 16 recurring Bitcoin market/behavioral traps plus Bonus B1 (prophecy vs. invalidation check).
+- `#6 AI Prompts Hub` (`./?tab=prompts`): Standalone AI research prompts including the live-timestamped **BTC Disruption Scanner (6H Shock + 72H Calendar)**.
+- `#7 3 Strategies Verdicts` (`./salam.html`): Combines Strategy 1 (Tactical Flow S/R + Volume Profile + CVD), Strategy 2 (4H Trend Shield using 120D EMA + 15D Rolling VWAP), and Strategy 3 (1D TTM Volatility Squeeze).
+- `#8 Leverage Trade Signals` (`./?tab=signal`): 9-point 4H close futures qualification checklist, risk sizing calculator, and circuit breaker status.
+- `#9 Final Decision Desk` (`./?tab=srmap`): All-in-one decision gate combining Veto checks, Regime & Flow filters, unified `1W/1D/4H/1H` closed-candle ATR support/resistance staircase, and CMC vs. Modeled liquidation clusters.
+- `#A1 Paper Ledger & Risk Calc` (`./?tab=ledger`): Interactive position-size / stop-loss risk calculator and paper trade review ledger.
+- `#A2 Audit Log & Config` (`./?tab=audit`): Cycle history, compact raw telemetry JSON export, and data-feed diagnostics.
+
+## Methodology & Data Integrity Principles
+
+1. **Measured vs. Modeled Separation:** Exchange prices, closed OHLCV bars, OKX/Deribit/Kraken/Hyperliquid open interest and funding rates, CoinMarketCap ETF flows, and CoinMarketCap Hyperliquid liquidation maps are labeled as measured data. Modeled leverage ladders (`10x–100x`) and theoretical stops are labeled as estimates and never summed with measured clusters.
+2. **Strict Closed-Candle & Freshness Gates:** Indicators evaluate closed `1H`, `4H`, and `1D` bars; packets older than `65 minutes` are flagged as stale rather than failing open.
+3. **UTC + SGT (UTC+8) Dual Timestamps:** Scheduled backend snapshots run every 30 minutes (`:07` and `:37` UTC) via GitHub Actions with `5s–15s` live ticker polling in the browser.
+
+## Machine-Readable Endpoints (AAO / Read-Only JSON & Markdown)
+
+- Primary Market State JSON: https://aikeluargalee-tech.github.io/btc-spot-desk/data/state.json
+- 3 Strategies Verdicts JSON: https://aikeluargalee-tech.github.io/btc-spot-desk/data/SALAM_DATA_HUB.json
+- 3 Strategies Verdicts AI Packet (Markdown): https://aikeluargalee-tech.github.io/btc-spot-desk/data/SALAM_DATA_HUB.md
+- 16+1 Spot Trap Field Guide JSON: https://aikeluargalee-tech.github.io/btc-spot-desk/data/spot_traps.json
