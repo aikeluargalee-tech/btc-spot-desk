@@ -14,6 +14,9 @@
   - Macro Events, DXY & Spot ETF Flows: https://aikeluargalee-tech.github.io/btc-spot-desk/guides/macro-events-dxy-etf-flows.html
   - Spot vs. Perp CVD & BTC-Unit OI: https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-vs-perp-cvd-open-interest.html
   - Auditing BTC Data With AI Prompts: https://aikeluargalee-tech.github.io/btc-spot-desk/guides/how-to-use-ai-prompts-for-btc.html
+  - Closed Candles vs. Intraday Wicks: https://aikeluargalee-tech.github.io/btc-spot-desk/guides/closed-candle-rules-vs-wicks.html
+  - Position Sizing & Stop-Loss Math: https://aikeluargalee-tech.github.io/btc-spot-desk/guides/position-sizing-stop-loss-math.html
+  - Weekends & US ETF Liquidity Sessions: https://aikeluargalee-tech.github.io/btc-spot-desk/guides/bitcoin-market-hours-weekends.html
 - 17 Bitcoin Market Traps Field Guide: https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-traps/
 - Market Structure Glossary: https://aikeluargalee-tech.github.io/btc-spot-desk/guides/glossary.html
 - Methodology & Trust Documentation: https://aikeluargalee-tech.github.io/btc-spot-desk/guides/methodology.html

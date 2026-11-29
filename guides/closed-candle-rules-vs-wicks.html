@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="Why intraday candle wicks trick traders into premature breakouts and panic sells, and how waiting for 1H/4H/1D candle closes prevents fakeouts.">
+  <meta name="robots" content="index, follow">
+  <title>Closed Candles vs. Intraday Wicks: Why Wicks Trap Traders — BTC Desktop v4 Guide</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/closed-candle-rules-vs-wicks.html">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/png" href="../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Closed Candles vs. Intraday Wicks: Why Wicks Trap Traders — BTC Desktop v4 Guide">
+  <meta property="og:description" content="Why intraday candle wicks trick traders into premature breakouts and panic sells, and how waiting for 1H/4H/1D candle closes prevents fakeouts.">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/closed-candle-rules-vs-wicks.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Closed Candles vs. Intraday Wicks: Why Wicks Trap Traders",
+      "description": "Why intraday candle wicks trick traders into premature breakouts and panic sells, and how waiting for 1H/4H/1D candle closes prevents fakeouts.",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/guides/closed-candle-rules-vs-wicks.html",
+      "dateModified": "2026-11-29",
+      "author": {
+        "@type": "Organization",
+        "name": "BTC Desktop v4"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BTC Desktop v4",
+          "item": "https://aikeluargalee-tech.github.io/btc-spot-desk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://aikeluargalee-tech.github.io/btc-spot-desk/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Closed Candles vs. Intraday Wicks: Why Wicks Trap Traders",
+          "item": "https://aikeluargalee-tech.github.io/btc-spot-desk/guides/closed-candle-rules-vs-wicks.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why do Bitcoin candles often poke above resistance and immediately drop back down?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stops from early short sellers cluster right above obvious resistance. Market orders buy through those stops, absorb into resting supply, and snap back inside the range before the bar closes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which timeframe close matters most for swing decisions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1D and 4H closes define higher-timeframe support/resistance control, while 1H closes act only as short-term confirmation once 4H structure aligns."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../" style="text-decoration:none;"><img class="ws-brand-icon" src="../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../?tab=srmap" style="text-decoration:none;">#9 Desk</a>
+        <a class="ws-ctrl-btn" href="../salam.html" style="text-decoration:none;">#7 Strategies</a>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>Closed Candles vs. Intraday Wicks: Why Wicks Trap Traders</h1>
+          <span class="badge">BEGINNER · STRUCTURE</span>
+        </div>
+        <div class="page-purpose">Why intraday candle wicks trick traders into premature breakouts and panic sells, and how waiting for 1H/4H/1D candle closes prevents fakeouts.</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../">[Home Hub]</a>
+      <a class="btn" href="../guides/">[All Guides]</a>
+      <a class="btn" href="../guides/spot-traps/">[17 Market Traps]</a>
+      <a class="btn" href="../guides/glossary.html">[Glossary]</a>
+      <a class="btn" href="../guides/methodology.html">[Methodology]</a>
+      <a class="btn" href="../faq.html">[FAQ]</a>
+    </div>
+
+    <div class="card regime-part-card">
+      <div class="regime-part-banner">
+        <div class="regime-part-head">
+          <span class="badge part-a-badge">50-WORD TL;DR</span>
+          <h2 class="regime-part-title-dark">Closed Candles vs. Intraday Wicks: Why Wicks Trap Traders</h2>
+        </div>
+        <p class="regime-part-sub">Direct answer &amp; quick link to live BTC Desktop v4 data.</p>
+      </div>
+      <div class="regime-part-body">
+        <div class="reject-box" style="margin-bottom:10px;font-size:12px;">A candle wick only proves price briefly visited a level during the bar — often sweeping leveraged stops before reversing. Waiting for a completed 1H, 4H, or 1D candle close confirms where buyers and sellers actually agreed to settle, filtering out manipulative liquidity grabs.</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../?tab=regime">[Check Closed 4H/1D Structure on #1 →]</a>
+          <a class="btn" href="./">[All Guides]</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="card guide-article">
+      <h2>1. Anatomy of a Liquidity Wick vs. a Confirmed Break</h2>
+      <div style="overflow-x:auto;margin:10px 0;">
+        <table>
+          <thead><tr><th>Signal Type</th><th>Mid-Bar Wick</th><th>Completed Candle Close</th></tr></thead>
+          <tbody>
+            <tr><td><b>Breakout Above Resistance</b></td><td>Price pokes up 0.8% mid-hour while large sellers absorb FOMO.</td><td>4H body closes decisively above the resistance zone with healthy volume.</td></tr>
+            <tr><td><b>Support Breakdown</b></td><td>Panicked long liquidations dip below support, then buyers bid it back up.</td><td>4H body closes cleanly beneath the floor, invalidating support.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>2. Simple Habit: Check the Clock Before Clicking</h2>
+      <p>Whenever a dramatic candle appears, glance at the UTC/SGT clock bar at the top of BTC Desktop v4. Ask: <i>"How many minutes are left until the current 1H or 4H bar closes?"</i> Most costly emotional mistakes happen inside the final 30 minutes of an unclosed wick.</p>
+    </article>
+
+    <div class="hub-footer">
+      <span><a href="../">Workstation</a> &middot; <a href="../guides/">Guides</a> &middot; <a href="../about.html">About</a> &middot; <a href="../faq.html">FAQ</a> &middot; <a href="../disclaimer.html">Risk Disclaimer</a> &middot; <a href="../privacy.html">Privacy Policy</a></span>
+    </div>
+  </div>
+</body>
+</html>

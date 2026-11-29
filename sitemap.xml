@@ -109,6 +109,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://aikeluargalee-tech.github.io/btc-spot-desk/guides/closed-candle-rules-vs-wicks.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aikeluargalee-tech.github.io/btc-spot-desk/guides/position-sizing-stop-loss-math.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aikeluargalee-tech.github.io/btc-spot-desk/guides/bitcoin-market-hours-weekends.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-traps/trap-01.html</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
