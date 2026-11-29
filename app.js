@@ -1610,6 +1610,18 @@ function showHub() {
   window.scrollTo(0, 0);
 }
 
+function syncModuleChrome(tabId = ACTIVE_VIEW) {
+  const showCopy = tabId === "signal" || tabId === "regime";
+  $("moduleChrome")?.classList.toggle("hidden", !showCopy);
+  const btn = $("btnCopyAi");
+  if (!btn) return;
+  if (tabId === "regime") {
+    btn.textContent = "[Copy Plain-English Regime Prompt + JSON]";
+  } else {
+    btn.textContent = window.DeskI18n ? window.DeskI18n.t("copy_ai") : "[Copy AI Analysis Prompt + JSON]";
+  }
+}
+
 function activateTab(tabId) {
   if (tabId === "hub") {
     showHub();
@@ -1618,8 +1630,7 @@ function activateTab(tabId) {
   ACTIVE_VIEW = tabId;
   closeNavDrawer();
   $("entryHubView")?.classList.remove("active");
-  const showFuturesCopy = tabId === "signal" || tabId === "regime";
-  $("moduleChrome")?.classList.toggle("hidden", !showFuturesCopy);
+  syncModuleChrome(tabId);
   document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabId}`));
   renderPageHeader(tabId);
   renderNavDrawer();
@@ -1628,6 +1639,65 @@ function activateTab(tabId) {
   if (tabId === "srmap") window.SrMapModule?.render(STATE);
   if (tabId === "prompts") window.DeskPromptsModule?.renderLibrary("promptsRoot", copyTextWithFeedback);
   window.scrollTo(0, 0);
+}
+
+const REGIME_EXPLAINER_AI_PROMPT_TEMPLATE = `### ROLE & OBJECTIVE
+Act as a clear, patient Bitcoin Market Coach explaining today's BTC market environment to a beginner.
+STRICT RULE: Do NOT give futures leverage calls, entry/stop/target orders, or financial advice. Explain what the data means in plain, everyday English using ONLY the compact JSON below. If \`updated_at_utc\` is older than 65 minutes or key fields are \`null\`, flag that data is stale or incomplete.
+
+### EXPLAIN IN 4 SHORT SECTIONS
+1. **Today's Market Mood (Plain English):** Explain the current regime (\`regime_code\`, \`regime_label\`, \`state_of_regime\`) and whether BTC is trending up, trending down, or moving sideways — and why.
+2. **Trend & Speed Check (EMAs & RSI):** Explain where price sits vs. the 4H/1D trend lines (\`ema20_4h\`, \`ema50_4h\`, \`ema50_d\`, \`ema200_d\`) and whether momentum (\`rsi_4h\`, \`rsi_d\`) looks stretched, weak, or balanced.
+3. **Key Price Zones & Candle Clues:** Summarize the nearest support/resistance zones (\`vpoc_7d\`, \`vah_7d\`, \`val_7d\`, \`vpoc_30d\`) and any active candle patterns (\`kline_patterns\`, \`pattern_state_flags\`) in 2–3 simple bullets.
+4. **What a Beginner Should Watch Next:** Give 2 clear "if price closes above X / below Y" things to watch over the next 24h (education only — no trade sizing or leverage).
+
+---
+
+### COMPACT REGIME TELEMETRY (JSON)
+\`\`\`json
+{{REGIME_JSON_PAYLOAD}}
+\`\`\``;
+
+function buildRegimePlainPayload(fullState) {
+  if (!fullState) return null;
+  const g = fullState.regime?.groups || {};
+  const ts = g.trend_structure || {};
+  const mom = g.momentum || {};
+  const vl = g.volatility_liquidity || {};
+  return {
+    updated_at_utc: fullState.updated_at_utc ?? null,
+    live_spot_price: activePrice() || fullState.ticker?.price || null,
+    change_24h_pct: fullState.ticker?.chg24_pct ?? null,
+    regime_code: fullState.regime?.code ?? null,
+    regime_label: fullState.regime?.label ?? null,
+    state_of_regime: fullState.state_of_regime
+      ? {
+          code: fullState.state_of_regime.code ?? null,
+          name: fullState.state_of_regime.name ?? null,
+          bias: fullState.state_of_regime.bias ?? null,
+        }
+      : null,
+    trend_structure: {
+      ema20_4h: ts.ema20_4h ?? null,
+      ema50_4h: ts.ema50_4h ?? null,
+      ema50_d: ts.ema50_d ?? null,
+      ema200_d: ts.ema200_d ?? null,
+      vpoc_7d: ts.vpoc_7d ?? null,
+      vah_7d: ts.vah_7d ?? null,
+      val_7d: ts.val_7d ?? null,
+      vpoc_30d: ts.vpoc_30d ?? null,
+    },
+    momentum_volatility: {
+      rsi_4h: mom.rsi_4h ?? null,
+      rsi_d: mom.rsi_d ?? null,
+      atr_4h_usd: vl.atr_4h_usd ?? null,
+      atr_4h_percentile: vl.atr_4h_percentile ?? null,
+    },
+    kline_patterns: fullState.kline_patterns ?? null,
+    pattern_state_flags: fullState.cortex_11p?.pattern_state_flags ?? null,
+    market_time_l: fullState.context_overlays?.market_time_l ?? null,
+    fng_value: fullState.extras?.fng_value ?? null,
+  };
 }
 
 const NEWS_MACRO_AI_PROMPT_TEMPLATE = `### ROLE & OBJECTIVE
@@ -2168,14 +2238,23 @@ function bindEvents() {
     copyTextWithFeedback(serializeTelemetryCompact(raw), msg, "auditExportMsg");
   };
   $("btnCopyAi").onclick = () => {
-    const raw = buildRawTelemetryPacket(STATE);
-    if (!raw) return;
-    let promptText = MASTER_QUANT_PROMPT_TEMPLATE.replace("{{RAW_JSON_PAYLOAD}}", serializeTelemetryCompact(raw));
+    let promptText = "";
+    if (ACTIVE_VIEW === "regime") {
+      const regimeJson = buildRegimePlainPayload(STATE);
+      if (!regimeJson) return;
+      promptText = REGIME_EXPLAINER_AI_PROMPT_TEMPLATE.replace("{{REGIME_JSON_PAYLOAD}}", JSON.stringify(regimeJson, null, 2));
+    } else {
+      const raw = buildRawTelemetryPacket(STATE);
+      if (!raw) return;
+      promptText = MASTER_QUANT_PROMPT_TEMPLATE.replace("{{RAW_JSON_PAYLOAD}}", serializeTelemetryCompact(raw));
+    }
     const meta = window.DeskI18n?.getMeta();
     if (meta && meta.code !== "en") {
       promptText = `**Response Language:** Respond strictly in ${meta.aiName} while keeping all BTC prices, levels, and JSON field values exact.\n\n` + promptText;
     }
-    const msg = window.DeskI18n ? window.DeskI18n.t("ai_copied") : "Copied! Paste into ChatGPT, Gemini, Claude, Grok, DeepSeek, or Kimi.";
+    const msg = ACTIVE_VIEW === "regime"
+      ? "Copied Plain-English Regime Prompt + JSON!"
+      : (window.DeskI18n ? window.DeskI18n.t("ai_copied") : "Copied! Paste into ChatGPT, Gemini, Claude, Grok, DeepSeek, or Kimi.");
     copyTextWithFeedback(promptText, msg);
   };
   if ($("btnCopySpotAi")) {
@@ -2208,6 +2287,7 @@ function bindEvents() {
   window.onDeskLangChanged = () => {
     renderHeaderLive();
     renderPageHeader(ACTIVE_VIEW);
+    syncModuleChrome(ACTIVE_VIEW);
     renderNavDrawer();
     renderEntryHub();
     if (ACTIVE_VIEW === "prompts") window.DeskPromptsModule?.renderLibrary("promptsRoot", copyTextWithFeedback);
