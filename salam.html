@@ -143,12 +143,67 @@ header.topbar {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  background: var(--panel);
+  background: linear-gradient(135deg, #e2e6ec 0%, #cfd6e0 100%);
+  color: #14181d;
   border: 1px solid var(--line-dark);
   box-shadow: 3px 3px 0 var(--shadow);
   padding: 10px 12px;
   margin-bottom: 10px;
 }
+
+.regime-part-card {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.regime-part-banner {
+  background: linear-gradient(135deg, #1b1f26 0%, #2c323c 100%);
+  color: #f1f5f9;
+  padding: 10px 12px;
+  border-bottom: 1px solid #0e1116;
+}
+
+.regime-part-banner-card {
+  border: 1px solid #0e1116;
+  box-shadow: 3px 3px 0 var(--shadow);
+  margin-bottom: 10px;
+}
+
+.regime-part-body {
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+.regime-part-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.regime-part-title-dark {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.regime-part-sub {
+  margin: 0;
+  font-size: 12px;
+  color: #cbd5e1;
+  line-height: 1.38;
+}
+
+.part-a-badge { background: #1d4ed8 !important; color: #ffffff !important; border-color: #1e3a8a !important; }
+.part-b-badge { background: #0f766e !important; color: #ffffff !important; border-color: #115e59 !important; }
+.part-c-badge { background: #d97706 !important; color: #ffffff !important; border-color: #92400e !important; }
 
 .brand {
   min-width: 0;
@@ -1188,7 +1243,7 @@ footer.ws-foot {
   <header class="topbar">
     <div class="brand">
       <div class="page-head-row">
-        <h1>3 Strategies Verdicts · 1.0x Spot Desk</h1>
+        <h1>#7 3 Strategies Verdicts · 1.0x Spot Desk</h1>
         <span class="badge fresh">SPOT ONLY · NO LEVERAGE</span>
         <span class="badge" id="spotCheck" title="Binance vs OKX Spot price cross-check">SPOT CHECK —</span>
       </div>
@@ -1209,48 +1264,77 @@ footer.ws-foot {
     <div class="b2">Waiting for verified market snapshot before showing status.</div>
   </div>
 
-  <!-- COPY & AI HANDOFF BAR -->
-  <section class="card">
-    <h2><span class="h2-title">Action Bar &amp; AI Handoff</span><span class="badge">STEP 1–3 FOR BEGINNERS</span></h2>
-    <div class="actions">
-      <button id="copy" class="btn-primary" type="button">[Copy Data Packet for AI]</button>
-      <a class="btn" href="https://github.com/aikeluargalee-tech/btc-spot-desk/actions/workflows/protocol_engine.yml" target="_blank" rel="noopener">[Run Fresh Update]</a>
-      <span id="copyState" aria-live="polite"></span>
+  <!-- PART A: AUTOMATED 3-STRATEGY READ -->
+  <section class="card regime-part-card" id="glanceScreen">
+    <div class="regime-part-banner">
+      <div class="regime-part-head" style="justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="badge part-a-badge">PART A</span>
+          <h2 class="regime-part-title-dark" style="margin:0;border:0;padding:0;background:none;">What Do the 3 Strategies Say Right Now?</h2>
+        </div>
+        <span class="badge fresh">3 VERDICTS</span>
+      </div>
+      <p class="regime-part-sub">Automated platform rules only — calculated strictly from live market numbers (no AI judgment).</p>
     </div>
-    <div class="handoff-strip">
-      <span><b>1.</b> Click Copy</span>
-      <span><b>2.</b> Open AI:</span>
-      <a class="chatlink" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
-      <a class="chatlink" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>
-      <a class="chatlink" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a>
-      <a class="chatlink" href="https://chat.deepseek.com/" target="_blank" rel="noopener">DeepSeek</a>
-      <span><b>3.</b> Paste and ask: <i>"Read this packet and give me the 3 verdicts (Strategy 1 Tactical Flow, Strategy 2 4H Trend Shield, and Strategy 3 1D Breakout Squeeze) right now."</i></span>
+    <div class="regime-part-body">
+      <div id="glanceVerdict" class="verdict-box wait">
+        <div class="verdict-main">Checking packet…</div>
+        <div class="verdict-sub">Loading latest snapshot and rules.</div>
+      </div>
+
+      <div class="verdicts-strip" id="threeVerdicts" style="margin-top:10px;margin-bottom:0;">
+        <div class="v-card" id="v1Card">
+          <div class="v-head"><span>Verdict 1 · Strategy 1 (Tactical Flow)</span><span id="v1Badge">—</span></div>
+          <div class="v-body" id="v1Body">Checking…</div>
+        </div>
+        <div class="v-card" id="v2Card">
+          <div class="v-head"><span>Verdict 2 · Strategy 2 (4H Trend Shield · 80%)</span><span id="v2Badge">—</span></div>
+          <div class="v-body" id="v2Body">Checking…</div>
+        </div>
+        <div class="v-card" id="v3Card">
+          <div class="v-head"><span>Verdict 3 · Strategy 3 (1D Breakout Squeeze · 20%)</span><span id="v3Badge">—</span></div>
+          <div class="v-body" id="v3Body">Checking…</div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- 5-SECOND QUICK GLANCE + 3 VERDICTS -->
-  <section class="card" id="glanceScreen">
-    <h2><span class="h2-title">5-Second Quick Glance · Should You Copy To AI?</span><span class="badge fresh">3 VERDICTS</span></h2>
-    <div id="glanceVerdict" class="verdict-box wait">
-      <div class="verdict-main">Checking packet…</div>
-      <div class="verdict-sub">Loading latest snapshot and rules.</div>
+  <!-- PART B: ASK AN AI FOR A DEEPER BREAKDOWN -->
+  <section class="card regime-part-card">
+    <div class="regime-part-banner">
+      <div class="regime-part-head">
+        <span class="badge part-b-badge">PART B</span>
+        <h2 class="regime-part-title-dark" style="margin:0;border:0;padding:0;background:none;">Ask an AI for a Deeper Breakdown</h2>
+      </div>
+      <p class="regime-part-sub">Copy this packet into ChatGPT, Claude, Gemini, or DeepSeek for a fuller, context-aware explanation beyond fixed rules.</p>
     </div>
-
-    <div class="verdicts-strip" id="threeVerdicts">
-      <div class="v-card" id="v1Card">
-        <div class="v-head"><span>Verdict 1 · Strategy 1 (Tactical Flow)</span><span id="v1Badge">—</span></div>
-        <div class="v-body" id="v1Body">Checking…</div>
+    <div class="regime-part-body">
+      <div class="actions">
+        <button id="copy" class="btn-primary" type="button">[Copy Data Packet for AI]</button>
+        <a class="btn" href="https://github.com/aikeluargalee-tech/btc-spot-desk/actions/workflows/protocol_engine.yml" target="_blank" rel="noopener">[Run Fresh Update]</a>
+        <span id="copyState" aria-live="polite"></span>
       </div>
-      <div class="v-card" id="v2Card">
-        <div class="v-head"><span>Verdict 2 · Strategy 2 (4H Trend Shield · 80%)</span><span id="v2Badge">—</span></div>
-        <div class="v-body" id="v2Body">Checking…</div>
-      </div>
-      <div class="v-card" id="v3Card">
-        <div class="v-head"><span>Verdict 3 · Strategy 3 (1D Breakout Squeeze · 20%)</span><span id="v3Badge">—</span></div>
-        <div class="v-body" id="v3Body">Checking…</div>
+      <div class="handoff-strip">
+        <span><b>1.</b> Click Copy</span>
+        <span><b>2.</b> Open AI:</span>
+        <a class="chatlink" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
+        <a class="chatlink" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>
+        <a class="chatlink" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a>
+        <a class="chatlink" href="https://chat.deepseek.com/" target="_blank" rel="noopener">DeepSeek</a>
+        <span><b>3.</b> Paste and ask: <i>"Read this packet and give me the 3 verdicts (Strategy 1 Tactical Flow, Strategy 2 4H Trend Shield, and Strategy 3 1D Breakout Squeeze) right now."</i></span>
       </div>
     </div>
+  </section>
 
+  <div class="regime-part-banner regime-part-banner-card">
+    <div class="regime-part-head">
+      <span class="badge part-c-badge">PART C</span>
+      <span class="regime-part-title-dark">Advanced 3-Strategy Rules, Risk Audit &amp; Checklist</span>
+    </div>
+    <p class="regime-part-sub">Full Strategy 1–3 conditions, Spot Shield risk audit, 4H/1D trend checks &amp; raw packet details.</p>
+  </div>
+
+  <section class="card">
     <div class="panel-inset" id="loc">
       <div class="panel-kicker">Where Price Sits Between Nearest Floor &amp; Ceiling</div>
       <div id="locBody">—</div>
