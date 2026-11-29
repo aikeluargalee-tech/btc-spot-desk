@@ -2645,7 +2645,9 @@ async function init() {
     },
   });
   renderAllTabsFromState();
-  showHub();
+  const initTab = new URLSearchParams(location.search).get("tab");
+  if (initTab && initTab !== "hub" && document.getElementById(`tab-${initTab}`)) activateTab(initTab);
+  else showHub();
   seedCalcFromState();
   pollLivePrice();
   setInterval(pollLivePrice, 5000);

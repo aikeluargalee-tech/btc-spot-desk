@@ -169,6 +169,167 @@ a:hover {
   text-decoration: underline;
 }
 
+.ws-title-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ws-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #ffffff;
+  color: #0043ce;
+  border: 1px solid var(--line-dark);
+  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #c7cbd4;
+  padding: 3px 8px;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.ws-ctrl-btn:hover { background: var(--panel); }
+
+.ws-menu-btn { padding: 4px 8px; }
+
+.burger-icon {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 15px;
+}
+
+.burger-icon span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: #0043ce;
+}
+
+.hidden { display: none !important; }
+
+.nav-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 24, 29, 0.45);
+  z-index: 45;
+}
+
+.nav-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: min(340px, 88vw);
+  background: var(--panel);
+  border-left: 2px solid var(--line-dark);
+  box-shadow: -4px 0 0 rgba(27, 32, 38, 0.25);
+  z-index: 50;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: #0043ce;
+  color: #ffffff;
+  border-bottom: 1.5px solid var(--line-dark);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.nav-drawer-body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.nav-group-lbl {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 4px 0 2px;
+  padding-bottom: 3px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  background: var(--panel-stripe);
+  border: 1px solid var(--line);
+  padding: 7px 9px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.nav-item:hover {
+  background: #ffffff;
+  border-color: #0043ce;
+  text-decoration: none;
+}
+
+.nav-item.active {
+  background: #d6e4ff;
+  border: 1.5px solid #0043ce;
+  font-weight: 700;
+}
+
+.nav-item-main {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.nav-item-code {
+  background: var(--line-dark);
+  color: #ffffff;
+  padding: 1px 5px;
+  font-size: 9.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.nav-item.active .nav-item-code {
+  background: #0043ce;
+}
+
+.nav-drawer-foot {
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  background: var(--panel-alt);
+  font-size: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
 .lang-bar {
   display: flex;
   align-items: center;
@@ -1353,9 +1514,41 @@ footer.ws-foot {
   <div class="ws-titlebar">
     <a class="ws-brand-btn" href="./" title="Return to Home Hub"><img class="ws-brand-icon" src="assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
     <div class="ws-title-right">
-      <a class="ws-back-btn" href="./">&#9668; HOME</a>
+      <button type="button" class="ws-ctrl-btn ws-menu-btn" id="btnMenuToggle" aria-haspopup="true" aria-expanded="false" aria-label="Open Navigation Menu">
+        <span class="burger-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
     </div>
   </div>
+
+  <div class="nav-backdrop hidden" id="navBackdrop"></div>
+  <aside class="nav-drawer hidden" id="navDrawer" aria-label="Workstation Navigation">
+    <div class="nav-drawer-head">
+      <span>Workstation Modules</span>
+      <button type="button" class="ws-ctrl-btn" id="btnNavClose" aria-label="Close Menu">&#10005;</button>
+    </div>
+    <div class="nav-drawer-body">
+      <a class="nav-item" href="./">
+        <span class="nav-item-main"><span class="nav-item-code">HOME</span><span>Command Hub</span></span>
+      </a>
+      <div class="nav-group-lbl">Step-by-Step Analysis (01 → 06)</div>
+      <a class="nav-item" href="./?tab=regime"><span class="nav-item-main"><span class="nav-item-code">01</span><span>Regime &amp; Kline Patterns</span></span></a>
+      <a class="nav-item" href="./?tab=news"><span class="nav-item-main"><span class="nav-item-code">02</span><span>News &amp; Macro</span></span></a>
+      <a class="nav-item" href="./?tab=rhyme"><span class="nav-item-main"><span class="nav-item-code">03</span><span>Market History Check</span></span></a>
+      <a class="nav-item" href="./?tab=spot"><span class="nav-item-main"><span class="nav-item-code">04</span><span>Liquidation Magnets</span></span></a>
+      <a class="nav-item" href="./?tab=traps"><span class="nav-item-main"><span class="nav-item-code">05</span><span>Trap Checker</span></span></a>
+      <a class="nav-item" href="./?tab=prompts"><span class="nav-item-main"><span class="nav-item-code">06</span><span>AI Prompts Hub</span></span></a>
+      <div class="nav-group-lbl">Final Verdicts &amp; Execution (07 → 09)</div>
+      <a class="nav-item active" href="salam.html"><span class="nav-item-main"><span class="nav-item-code">07</span><span>3 Strategies Verdicts</span></span></a>
+      <a class="nav-item" href="./?tab=signal"><span class="nav-item-main"><span class="nav-item-code">08</span><span>Leverage Trade Signals</span></span></a>
+      <a class="nav-item" href="./?tab=srmap"><span class="nav-item-main"><span class="nav-item-code">09</span><span>Final Decision Desk</span></span></a>
+      <div class="nav-group-lbl">Advanced (A1 · A2)</div>
+      <a class="nav-item" href="./?tab=ledger"><span class="nav-item-main"><span class="nav-item-code">A1</span><span>Paper Ledger &amp; Risk Calc</span></span></a>
+      <a class="nav-item" href="./?tab=audit"><span class="nav-item-main"><span class="nav-item-code">A2</span><span>Audit Log &amp; Config</span></span></a>
+    </div>
+    <div class="nav-drawer-foot">
+      <a href="privacy.html">Privacy Policy &amp; Data Disclosure</a>
+    </div>
+  </aside>
 
   <div class="lang-bar" id="langBar" role="group" aria-label="Language">
     <button type="button" class="lang-btn active" data-lang="en" title="English (EN)" aria-label="English"><img src="assets/flags/en.png?v=1" width="24" height="16" alt="EN"></button>
@@ -2690,6 +2883,21 @@ try {
     });
   });
 } catch (_) {}
+
+  $('btnMenuToggle')?.addEventListener('click', () => {
+    const open = $('navDrawer')?.classList.contains('hidden');
+    $('navDrawer')?.classList.toggle('hidden', !open);
+    $('navBackdrop')?.classList.toggle('hidden', !open);
+    $('btnMenuToggle')?.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  const closeNav07 = () => {
+    $('navDrawer')?.classList.add('hidden');
+    $('navBackdrop')?.classList.add('hidden');
+    $('btnMenuToggle')?.setAttribute('aria-expanded', 'false');
+  };
+  $('btnNavClose')?.addEventListener('click', closeNav07);
+  $('navBackdrop')?.addEventListener('click', closeNav07);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNav07(); });
 
 setInterval(() => { renderAlert(); paintAge(); }, 15000);
 setInterval(load, 60000);
