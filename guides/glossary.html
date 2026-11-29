@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0043ce">
+  <meta name="description" content="Plain-English definitions of Bitcoin trading terms: Market Regimes R1-R5, Liquidation Magnets, VPOC/VAH/VAL, 120D EMA Shield, TTM Squeeze, Spot CVD, and Liquidity Sweeps.">
+  <meta name="robots" content="index, follow">
+  <title>Bitcoin Market Structure &amp; Trading Glossary — BTC Desktop v4</title>
+  <link rel="canonical" href="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/glossary.html">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/png" href="../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Bitcoin Market Structure &amp; Trading Glossary — BTC Desktop v4">
+  <meta property="og:description" content="Plain-English definitions of Bitcoin trading terms: Market Regimes R1-R5, Liquidation Magnets, VPOC/VAH/VAL, 120D EMA Shield, TTM Squeeze, Spot CVD, and Liquidity Sweeps.">
+  <meta property="og:url" content="https://aikeluargalee-tech.github.io/btc-spot-desk/guides/glossary.html">
+  <meta property="og:image" content="https://aikeluargalee-tech.github.io/btc-spot-desk/assets/icons/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=42">
+  <style>
+    .guide-nav { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-article h2 { margin:16px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-size:13px; text-transform:uppercase; letter-spacing:0.04em; }
+    .guide-article h3 { margin:12px 0 6px; font-size:12px; color:var(--acc); }
+    .guide-article p, .guide-article li { font-size:12px; line-height:1.58; color:var(--text); }
+    .guide-article ul, .guide-article ol { padding-left:18px; margin:6px 0 10px; }
+    .guide-article li { margin-bottom:5px; }
+    .guide-article table { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .guide-article th, .guide-article td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+    .guide-article th { background:var(--panel-alt); font-weight:700; }
+    .guide-article blockquote { margin:8px 0; padding:8px 10px; background:var(--panel-stripe); border-left:3px solid var(--acc); font-size:12px; }
+    .guide-article hr { border:0; border-top:1px dashed var(--line); margin:14px 0; }
+    .guide-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+    .guide-link-card { display:block; background:var(--panel); border:1px solid var(--line-dark); box-shadow:2px 2px 0 var(--shadow); padding:10px 12px; text-decoration:none; color:var(--text); }
+    .guide-link-card:hover { background:#ffffff; border-color:var(--acc); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "DefinedTermSet",
+      "name": "BTC Desktop v4 Bitcoin Market & Trading Glossary",
+      "url": "https://aikeluargalee-tech.github.io/btc-spot-desk/guides/glossary.html",
+      "hasDefinedTerm": [
+        {
+          "@type": "DefinedTerm",
+          "name": "Market Regime (R1–R5)",
+          "description": "A 5-state classification of Bitcoin's current market structure using 4H and 1D closed candles: R1 Trend Bull, R2 Sideways Chop, R3 Compression Squeeze, R4 Cascade / Deleveraging, and R5 Distribution / Bear."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Liquidation Magnet",
+          "description": "A price zone holding concentrated leveraged long or short stop/liquidation orders. Sharp moves often accelerate toward these pockets, though markets are never guaranteed to reach any cluster."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Liquidity Sweep (Stop Run)",
+          "description": "When price briefly wicks past an obvious high or low to trigger resting stops, then closes back inside the prior range — often trapping late breakout buyers or panic sellers."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "7D / 30D VPOC, VAH, and VAL",
+          "description": "Volume Profile levels showing where the heaviest trading occurred: VPOC is the single highest-volume price ('fair value'), while VAH and VAL mark the upper and lower 70% Value Area edges."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "120D EMA Trend Shield",
+          "description": "The 120-day Exponential Moving Average used in Strategy 2 (#7 3 Strategies Verdicts) as a macro bull/bear trend gate separating risk-on uptrends from bear-market capital preservation."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "TTM Volatility Squeeze",
+          "description": "A volatility compression state tracked in Strategy 3 (#7) when Bollinger Bands tighten inside Keltner Channels, signaling a coiled market preparing for expansion."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Spot vs. Perp CVD",
+          "description": "Cumulative Volume Delta measuring net market buys minus market sells across spot order books versus perpetual futures — helping spot genuine accumulation vs. leveraged chasing."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "BTC-Unit Open Interest",
+          "description": "Total open futures contracts measured in Bitcoin units rather than USD notional, preventing rising BTC price alone from disguising falling or flat contract positioning."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Funding Rate Extreme",
+          "description": "Perpetual swap funding payments moving sharply above or below baseline (~0.01%/8h), indicating one-sided leveraged crowding vulnerable to a squeeze."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "USD Macro Blackout",
+          "description": "A 60-minute safety window before scheduled Tier-1 US economic releases (CPI, PCE, FOMC, NFP) where sudden headline whipsaws distort technical levels."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Closed-Candle Invalidation",
+          "description": "Waiting for an actual 1H, 4H, or 1D bar to close beyond a key level before declaring support or resistance broken, filtering out manipulative intraday wicks."
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "False Breakout (Upthrust / Spring)",
+          "description": "A candle poke beyond range support or resistance on weak real flow or thin session liquidity that snaps back inside the range by candle close."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Market Regime (R1–R5) in Bitcoin trading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A 5-state classification of Bitcoin's current market structure using 4H and 1D closed candles: R1 Trend Bull, R2 Sideways Chop, R3 Compression Squeeze, R4 Cascade / Deleveraging, and R5 Distribution / Bear."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Liquidation Magnet in Bitcoin trading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A price zone holding concentrated leveraged long or short stop/liquidation orders. Sharp moves often accelerate toward these pockets, though markets are never guaranteed to reach any cluster."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Liquidity Sweep (Stop Run) in Bitcoin trading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When price briefly wicks past an obvious high or low to trigger resting stops, then closes back inside the prior range — often trapping late breakout buyers or panic sellers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is 7D / 30D VPOC, VAH, and VAL in Bitcoin trading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Volume Profile levels showing where the heaviest trading occurred: VPOC is the single highest-volume price ('fair value'), while VAH and VAL mark the upper and lower 70% Value Area edges."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is 120D EMA Trend Shield in Bitcoin trading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The 120-day Exponential Moving Average used in Strategy 2 (#7 3 Strategies Verdicts) as a macro bull/bear trend gate separating risk-on uptrends from bear-market capital preservation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is TTM Volatility Squeeze in Bitcoin trading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A volatility compression state tracked in Strategy 3 (#7) when Bollinger Bands tighten inside Keltner Channels, signaling a coiled market preparing for expansion."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ws-titlebar">
+      <a class="ws-brand-btn" href="../" style="text-decoration:none;"><img class="ws-brand-icon" src="../assets/btc-desktop-v4-icon.png?v=1" width="22" height="22" alt="BTC Desktop v4"><span>BTC Desktop v4</span></a>
+      <div class="ws-title-right">
+        <a class="ws-ctrl-btn" href="../?tab=srmap" style="text-decoration:none;">#9 Desk</a>
+        <a class="ws-ctrl-btn" href="../salam.html" style="text-decoration:none;">#7 Strategies</a>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="page-head-row">
+          <h1>Bitcoin Market Structure Glossary</h1>
+          <span class="badge">12 CORE TERMS · AEO</span>
+        </div>
+        <div class="page-purpose">Concise 40–60 word plain-English explanations of every technical concept used across BTC Desktop v4.</div>
+      </div>
+    </header>
+
+    <div class="guide-nav">
+      <a class="btn" href="../">[Home Hub]</a>
+      <a class="btn" href="../guides/">[All Guides]</a>
+      <a class="btn" href="../guides/spot-traps/">[17 Market Traps]</a>
+      <a class="btn" href="../guides/glossary.html">[Glossary]</a>
+      <a class="btn" href="../guides/methodology.html">[Methodology]</a>
+    </div>
+
+    <div class="guide-grid">
+<div class="stat"><div class="k" style="font-size:13px;color:var(--acc);">Market Regime (R1–R5)</div><div class="hint" style="font-size:12px;color:var(--text);margin-top:4px;line-height:1.5;">A 5-state classification of Bitcoin&#x27;s current market structure using 4H and 1D closed candles: R1 Trend Bull, R2 Sideways Chop, R3 Compression Squeeze, R4 Cascade / Deleveraging, and R5 Distribution / Bear.</div></div>
+<div class="stat"><div class="k" style="font-size:13px;color:var(--acc);">Liquidation Magnet</div><div class="hint" style="font-size:12px;color:var(--text);margin-top:4px;line-height:1.5;">A price zone holding concentrated leveraged long or short stop/liquidation orders. Sharp moves often accelerate toward these pockets, though markets are never guaranteed to reach any cluster.</div></div>
+<div class="stat"><div class="k" style="font-size:13px;color:var(--acc);">Liquidity Sweep (Stop Run)</div><div class="hint" style="font-size:12px;color:var(--text);margin-top:4px;line-height:1.5;">When price briefly wicks past an obvious high or low to trigger resting stops, then closes back inside the prior range — often trapping late breakout buyers or panic sellers.</div></div>
+<div class="stat"><div class="k" style="font-size:13px;color:var(--acc);">7D / 30D VPOC, VAH, and VAL</div><div class="hint" style="font-size:12px;color:var(--text);margin-top:4px;line-height:1.5;">Volume Profile levels showing where the heaviest trading occurred: VPOC is the single highest-volume price (&#x27;fair value&#x27;), while VAH and VAL mark the upper and lower 70% Value Area edges.</div></div>
+<div class="stat"><div class="k" style="font-size:13px;color:var(--acc);">120D EMA Trend Shield</div><div class="hint" style="font-size:12px;color:var(--text);margin-top:4px;line-height:1.5;">The 120-day Exponential Moving Average used in Strategy 2 (#7 3 Strategies Verdicts) as a macro bull/bear trend gate separating risk-on uptrends from bear-market capital preservation.</div></div>
+<div class="stat"><div class="k" style="font-size:13px;color:var(--acc);">TTM Volatility Squeeze</div><div class="hint" style="font-size:12px;color:var(--text);margin-top:4px;line-height:1.5;">A volatility compression state tracked in Strategy 3 (#7) when Bollinger Bands tighten inside Keltner Channels, signaling a coiled market preparing for expansion.</div></div>
+<div class="stat"><div class="k" style="font-size:13px;color:var(--acc);">Spot vs. Perp CVD</div><div class="hint" style="font-size:12px;color:var(--text);margin-top:4px;line-height:1.5;">Cumulative Volume Delta measuring net market buys minus market sells across spot order books versus perpetual futures — helping spot genuine accumulation vs. leveraged chasing.</div></div>
+<div class="stat"><div class="k" style="font-size:13px;color:var(--acc);">BTC-Unit Open Interest</div><div class="hint" style="font-size:12px;color:var(--text);margin-top:4px;line-height:1.5;">Total open futures contracts measured in Bitcoin units rather than USD notional, preventing rising BTC price alone from disguising falling or flat contract positioning.</div></div>
+<div class="stat"><div class="k" style="font-size:13px;color:var(--acc);">Funding Rate Extreme</div><div class="hint" style="font-size:12px;color:var(--text);margin-top:4px;line-height:1.5;">Perpetual swap funding payments moving sharply above or below baseline (~0.01%/8h), indicating one-sided leveraged crowding vulnerable to a squeeze.</div></div>
+<div class="stat"><div class="k" style="font-size:13px;color:var(--acc);">USD Macro Blackout</div><div class="hint" style="font-size:12px;color:var(--text);margin-top:4px;line-height:1.5;">A 60-minute safety window before scheduled Tier-1 US economic releases (CPI, PCE, FOMC, NFP) where sudden headline whipsaws distort technical levels.</div></div>
+<div class="stat"><div class="k" style="font-size:13px;color:var(--acc);">Closed-Candle Invalidation</div><div class="hint" style="font-size:12px;color:var(--text);margin-top:4px;line-height:1.5;">Waiting for an actual 1H, 4H, or 1D bar to close beyond a key level before declaring support or resistance broken, filtering out manipulative intraday wicks.</div></div>
+<div class="stat"><div class="k" style="font-size:13px;color:var(--acc);">False Breakout (Upthrust / Spring)</div><div class="hint" style="font-size:12px;color:var(--text);margin-top:4px;line-height:1.5;">A candle poke beyond range support or resistance on weak real flow or thin session liquidity that snaps back inside the range by candle close.</div></div>
+    </div>
+
+    <div class="hub-footer">
+      <span><a href="../">BTC Desktop v4 Live Workstation</a> &middot; <a href="../privacy.html">Privacy Policy &amp; Data Disclosure</a></span>
+    </div>
+  </div>
+</body>
+</html>

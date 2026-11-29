@@ -1688,7 +1688,7 @@ function renderNavDrawer() {
       ${["ledger", "audit"].map(renderNavItem).join("")}
     </div>
     <div class="nav-drawer-foot">
-      <a href="privacy.html" data-i18n="privacy_lbl">${esc(tr("privacy_lbl", "Privacy Policy & Data Disclosure"))}</a>
+      <span><a href="guides/">Guides</a> · <a href="privacy.html" data-i18n="privacy_lbl">${esc(tr("privacy_lbl", "Privacy Policy & Data Disclosure"))}</a></span>
       <span class="mut">KEYS [0/ESC]</span>
     </div>
   `;
@@ -1797,7 +1797,7 @@ function renderEntryHub() {
     </details>
 
     <div class="hub-footer">
-      <span><a href="privacy.html" data-i18n="privacy_lbl">${esc(tr("privacy_lbl", "Privacy Policy & Data Disclosure"))}</a></span>
+      <span><a href="guides/">Guides &amp; Glossary</a> &middot; <a href="guides/spot-traps/">17 Market Traps</a> &middot; <a href="guides/methodology.html">Methodology</a> &middot; <a href="privacy.html" data-i18n="privacy_lbl">${esc(tr("privacy_lbl", "Privacy Policy & Data Disclosure"))}</a></span>
     </div>
   `;
 }

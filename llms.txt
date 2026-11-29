@@ -4,6 +4,10 @@
 
 - Live App: https://aikeluargalee-tech.github.io/btc-spot-desk/
 - 3 Strategies Verdicts Page (#7): https://aikeluargalee-tech.github.io/btc-spot-desk/salam.html
+- Guides & Learning Center: https://aikeluargalee-tech.github.io/btc-spot-desk/guides/
+- 17 Bitcoin Market Traps Field Guide: https://aikeluargalee-tech.github.io/btc-spot-desk/guides/spot-traps/
+- Market Structure Glossary: https://aikeluargalee-tech.github.io/btc-spot-desk/guides/glossary.html
+- Methodology & Trust Documentation: https://aikeluargalee-tech.github.io/btc-spot-desk/guides/methodology.html
 - Privacy Policy & Data Disclosure: https://aikeluargalee-tech.github.io/btc-spot-desk/privacy.html
 - Source Repository: https://github.com/aikeluargalee-tech/btc-spot-desk
 
