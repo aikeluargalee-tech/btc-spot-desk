@@ -212,23 +212,23 @@ D. EXECUTIVE SUMMARY
         </div>
         <div class="regime-part-body">
           <div class="reject-box" style="margin-bottom:10px;font-size:12px;">
-            <b>Quick Pick:</b> New to Bitcoin? Start with a <b>Spot / Beginner-friendly</b> prompt. Checking charts or macro? Pick a <b>Market Context</b> prompt.
+            ${escHtml(tr("pr_quick_pick", "Quick Pick: New to Bitcoin? Start with a Spot / Beginner-friendly prompt."))}
           </div>
           <div class="grid-3">
             <div class="stat">
-              <div class="k" style="font-size:12px;">For Spot Beginners</div>
-              <div class="v" style="font-size:12px;">Spot &amp; Risk Prompts</div>
-              <div class="hint" style="font-size:12px;">No leverage jargon</div>
+              <div class="k" style="font-size:12px;">${escHtml(tr("pr_k1", "For Spot Beginners"))}</div>
+              <div class="v" style="font-size:12px;">${escHtml(tr("pr_v1", "Spot & Risk Prompts"))}</div>
+              <div class="hint" style="font-size:12px;">${escHtml(tr("pr_h1", "Clear risk framing"))}</div>
             </div>
             <div class="stat">
-              <div class="k" style="font-size:12px;">Supported AI Chats</div>
+              <div class="k" style="font-size:12px;">${escHtml(tr("pr_k2", "Supported AI Chats"))}</div>
               <div class="v" style="font-size:12px;">ChatGPT · Gemini · Claude</div>
-              <div class="hint" style="font-size:12px;">Also Grok, DeepSeek &amp; Kimi</div>
+              <div class="hint" style="font-size:12px;">${escHtml(tr("pr_h2", "Also Grok, DeepSeek & Kimi"))}</div>
             </div>
             <div class="stat">
-              <div class="k" style="font-size:12px;">Time Stamp</div>
-              <div class="v" style="font-size:12px;">Auto UTC + SGT</div>
-              <div class="hint" style="font-size:12px;">Stamps current time on copy</div>
+              <div class="k" style="font-size:12px;">${escHtml(tr("pr_k3", "Time Stamp"))}</div>
+              <div class="v" style="font-size:12px;">${escHtml(tr("pr_v3", "Auto UTC + SGT"))}</div>
+              <div class="hint" style="font-size:12px;">${escHtml(tr("pr_h3", "Stamps current time on copy"))}</div>
             </div>
           </div>
         </div>
@@ -244,7 +244,7 @@ D. EXECUTIVE SUMMARY
         </div>
         <div class="regime-part-body">
           <div class="actions">
-            <button type="button" class="btn btn-primary" data-msg-id="promptsQuickMsg" data-copy-prompt="${escHtml(DESK_PROMPTS[0]?.id || "")}">[Copy Featured Prompt: ${escHtml(DESK_PROMPTS[0]?.title || "Start Here")}]</button>
+            <button type="button" class="btn btn-primary" data-msg-id="promptsQuickMsg" data-copy-prompt="${escHtml(DESK_PROMPTS[0]?.id || "")}">${escHtml(tr("pr_feat_btn", "[Copy Featured Prompt]"))}</button>
             <span class="mut" id="promptsQuickMsg" style="align-self:center;font-size:12px;"></span>
           </div>
         </div>
@@ -262,8 +262,8 @@ D. EXECUTIVE SUMMARY
           <div class="card">
             <div class="prompt-shelf-head">
               <div>
-                <h2>Master Prompt Collection</h2>
-                <div class="mut">Standalone specialized prompts (separate from individual page JSON tools).</div>
+                <h2>${escHtml(tr("pr_col_h", "Master Prompt Collection"))}</h2>
+                <div class="mut">${escHtml(tr("pr_col_sub", "Standalone specialized prompts."))}</div>
               </div>
               <div class="prompt-cat-bar" role="group" aria-label="Prompt Categories">
                 ${categories
@@ -277,7 +277,7 @@ D. EXECUTIVE SUMMARY
               </div>
             </div>
             <div class="prompt-intro-bar">
-              <b>How to use:</b> Pick a specialized prompt below &rarr; click <b>Copy</b> (auto-stamps live <code>UTC + SGT</code> time) &rarr; paste into one of the recommended live AI links.
+              ${escHtml(tr("pr_how", "Pick a specialized prompt below and click Copy."))}
             </div>
             <div class="prompt-shelf-list">
           ${visible
@@ -298,11 +298,11 @@ D. EXECUTIVE SUMMARY
                     <span class="mut" id="promptMsg_${escHtml(p.id)}" style="align-self:center;">${escHtml(tr("pc_prompts_stamp", "Auto-stamps exact UTC + SGT 6h window when copied."))}</span>
                   </div>
                   <div class="prompt-handoff">
-                    <span class="mut"><b>Best with live search:</b></span>
+                    <span class="mut"><b>${escHtml(tr("pr_best_search", "Best with live search:"))}</b></span>
                     ${p.aiLinks.map((a) => `<a class="prompt-chatlink" href="${escHtml(a.url)}" target="_blank" rel="noopener">${escHtml(a.label)}</a>`).join("")}
                   </div>
                   <details class="prompt-preview-drawer" data-prompt-preview="${escHtml(p.id)}" ${isOpen ? "open" : ""}>
-                    <summary>Preview Prompt Template</summary>
+                    <summary>${escHtml(tr("pr_preview", "Preview Prompt Template"))}</summary>
                     <pre class="prompt-preview-pre" data-preview-pre="${escHtml(p.id)}">${isOpen ? escHtml(p.buildPrompt()) : ""}</pre>
                   </details>
                 </div>

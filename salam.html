@@ -1937,7 +1937,7 @@ footer.ws-foot {
   </footer>
 </div>
 
-<script src="lang.js?v=17"></script>
+<script src="lang.js?v=18"></script>
 <script>
 const $ = id => document.getElementById(id);
 
@@ -2931,9 +2931,10 @@ async function copyPacket() {
       if (!ok) throw clipErr;
     }
     const stamp = (t.match(/\*\*Timestamp:\*\*\s*([0-9:\- ]+)UTC/) || [])[1];
-    flash(`COPIED ${(t.length / 1024).toFixed(1)} KB${stamp ? ' · PACKET ' + stamp.trim() + ' UTC' : ''}`);
+    const cpWord = window.DeskI18n?.t('s7_copied', 'COPIED') || 'COPIED';
+    flash(`${cpWord} ${(t.length / 1024).toFixed(1)} KB${stamp ? ' · ' + stamp.trim() + ' UTC' : ''}`);
   } catch (e) {
-    flash('COPY FAILED: ' + e.message, true);
+    flash((window.DeskI18n?.t('s7_fail', 'COPY FAILED:') || 'COPY FAILED:') + ' ' + e.message, true);
   }
 }
 
@@ -2942,7 +2943,7 @@ $('copy').addEventListener('click', copyPacket);
 const drawers = () => [...document.querySelectorAll('details.drawer')];
 function syncToggleLabel() {
   const allOpen = drawers().every(d => d.open);
-  $('toggleAll').textContent = allOpen ? '[-] Collapse All Details' : '[+] Expand All Details';
+  $('toggleAll').textContent = allOpen ? (window.DeskI18n?.t('s7_collapse', '[-] Collapse All Details') || '[-] Collapse All Details') : (window.DeskI18n?.t('s7_expand', '[+] Expand All Details') || '[+] Expand All Details');
 }
 drawers().forEach(d => d.addEventListener('toggle', syncToggleLabel));
 $('toggleAll').addEventListener('click', () => {
@@ -2972,7 +2973,7 @@ function tickLiveClock07() {
     $('snapMeta07').textContent = `${pfx} ${hhmmUtc} / ${hhmmSgt} (${inPfx} ${waitLabel})`;
   }
 }
-window.onDeskLangChanged = () => { tickLiveClock07(); };
+window.onDeskLangChanged = () => { tickLiveClock07(); syncToggleLabel(); };
 window.DeskI18n?.init();
 tickLiveClock07();
 setInterval(tickLiveClock07, 1000);

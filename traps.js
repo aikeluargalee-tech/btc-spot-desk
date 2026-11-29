@@ -19,6 +19,7 @@
     flags: new Set(),
   };
 
+  const _tt = (k, fb) => (window.DeskI18n?.t(k, fb) || fb);
   const SITUATION_CHIPS = [
     { id: "flag_chase_1h", trapId: "trap_01", label: "Chasing a fast 1H green candle" },
     { id: "flag_mid_candle", trapId: "trap_02", label: "Entering before candle closes" },
@@ -801,48 +802,48 @@ ${JSON.stringify(packet, null, 2)}
       <div class="card">
         <div class="trap-sec-head">
           <div>
-            <h2>Pre-Trade Decision &amp; Analysis Scanner ("Scan Before You Click")</h2>
-            <p class="mut" style="margin:3px 0 0;">Check what you're about to do, paste any chart target or trading idea, and cross-check it instantly against all 16 Spot Traps + B1 + live BTC telemetry.</p>
+            <h2>${escHtml(_tt("ts_title", "Pre-Trade Decision & Analysis Scanner"))}</h2>
+            <p class="mut" style="margin:3px 0 0;">${escHtml(_tt("ts_sub", "Check what you're about to do and cross-check it against all 16 Spot Traps + B1."))}</p>
           </div>
-          <button type="button" class="btn btn-primary" id="btnCopyTrapAi">[Copy Trap-Audit AI Prompt + Live JSON]</button>
+          <button type="button" class="btn btn-primary" id="btnCopyTrapAi">${escHtml(_tt("ts_copy_btn", "[Copy Trap-Audit AI Prompt + Live JSON]"))}</button>
         </div>
-        <div class="mut" id="trapAiMsg" style="margin-bottom:8px;">Works offline right here — or copy the full prompt + rubric into ChatGPT, Gemini, Claude, Grok, DeepSeek, or Kimi.</div>
+        <div class="mut" id="trapAiMsg" style="margin-bottom:8px;">${escHtml(_tt("ts_offline", "Works offline right here."))}</div>
 
         <div class="trap-scanner-form">
           <div class="trap-field-group">
-            <div class="trap-kicker">1. WHAT ARE YOU CONSIDERING RIGHT NOW?</div>
+            <div class="trap-kicker">${escHtml(_tt("ts_k1", "1. WHAT ARE YOU CONSIDERING RIGHT NOW?"))}</div>
             <div class="trap-action-pills" id="trapActionPills">
               ${ACTION_OPTIONS.map(
-                (a) => `<button type="button" class="tab-btn ${FORM.action === a.id ? "active" : ""}" data-trap-action="${escHtml(a.id)}">${escHtml(a.label)}</button>`
+                (a) => `<button type="button" class="tab-btn ${FORM.action === a.id ? "active" : ""}" data-trap-action="${escHtml(a.id)}">${escHtml(_tt({BUY_SPOT:"act_buy",SELL_TRIM:"act_sell",SET_STOP:"act_stop",AUDIT_CALL:"act_audit"}[a.id], a.label))}</button>`
               ).join("")}
             </div>
           </div>
 
           <div class="trap-field-group">
-            <div class="trap-kicker">2. OPTIONAL NUMBERS (FOR INSTANT STOP / TARGET / MAGNET MATH CHECK)</div>
+            <div class="trap-kicker">${escHtml(_tt("ts_k2", "2. OPTIONAL NUMBERS"))}</div>
             <div class="trap-num-row">
-              <label class="field"><span>Planned Entry / Check Price ($)</span><input type="number" id="trapScanEntry" step="50" placeholder="${placeholderPrice}" value="${escHtml(FORM.entry)}"></label>
-              <label class="field"><span>Planned Stop / Invalidation ($)</span><input type="number" id="trapScanStop" step="50" placeholder="e.g. 58500" value="${escHtml(FORM.stop)}"></label>
-              <label class="field"><span>Target Price ($)</span><input type="number" id="trapScanTarget" step="50" placeholder="e.g. 64500" value="${escHtml(FORM.target)}"></label>
+              <label class="field"><span>${escHtml(_tt("ts_lbl_entry", "Planned Entry / Check Price ($)"))}</span><input type="number" id="trapScanEntry" step="50" placeholder="${placeholderPrice}" value="${escHtml(FORM.entry)}"></label>
+              <label class="field"><span>${escHtml(_tt("ts_lbl_stop", "Planned Stop / Invalidation ($)"))}</span><input type="number" id="trapScanStop" step="50" placeholder="e.g. 58500" value="${escHtml(FORM.stop)}"></label>
+              <label class="field"><span>${escHtml(_tt("ts_lbl_target", "Target Price ($)"))}</span><input type="number" id="trapScanTarget" step="50" placeholder="e.g. 64500" value="${escHtml(FORM.target)}"></label>
             </div>
           </div>
 
           <div class="trap-field-group">
-            <div class="trap-kicker">3. CHECK ANY SITUATION THAT MATCHES WHAT YOU SEE OR FEEL</div>
+            <div class="trap-kicker">${escHtml(_tt("ts_k3", "3. CHECK ANY SITUATION THAT MATCHES"))}</div>
             <div class="trap-check-grid" id="trapCheckGrid">
               ${SITUATION_CHIPS.map(
                 (c) => `
                 <label class="trap-chk-pill ${FORM.flags.has(c.id) ? "checked" : ""}">
                   <input type="checkbox" data-trap-flag="${escHtml(c.id)}" ${FORM.flags.has(c.id) ? "checked" : ""}>
-                  <span>${escHtml(c.label)}</span>
+                  <span>${escHtml(_tt("chip_" + c.id, c.label))}</span>
                 </label>`
               ).join("")}
             </div>
           </div>
 
           <div class="trap-field-group">
-            <div class="trap-kicker">4. PASTE YOUR ANALYSIS OR AN EXTERNAL CHART CALL / TWEET (OPTIONAL)</div>
-            <textarea id="trapScanText" class="trap-textarea" rows="3" placeholder="Example: BTC looks cheap after dropping! Saw someone say descending triangle targets $19K by Friday, thinking to buy the dip with a tight stop below the 1H low...">${escHtml(FORM.text)}</textarea>
+            <div class="trap-kicker">${escHtml(_tt("ts_k4", "4. PASTE YOUR ANALYSIS (OPTIONAL)"))}</div>
+            <textarea id="trapScanText" class="trap-textarea" rows="3" placeholder="${escHtml(_tt("ts_ph_text", "Example: BTC looks cheap after dropping..."))}">${escHtml(FORM.text)}</textarea>
           </div>
 
           <div class="actions">
@@ -871,11 +872,11 @@ ${JSON.stringify(packet, null, 2)}
     return `
       <div class="trap-sec-head" style="margin-bottom:8px;">
         <div>
-          <h2>Scanner Audit Report (${scan.hits.length} Match${scan.hits.length === 1 ? "" : "es"})</h2>
+          <h2>${escHtml(_tt("ts_report", "Scanner Audit Report"))} (${scan.hits.length})</h2>
           ${msParts.length ? `<div class="mut" style="margin-top:2px;"><b>${escHtml(msParts.join(" · "))}</b></div>` : ""}
         </div>
         <span class="badge ${scan.hits.some((h) => h.severity === "HIGH") ? "dn" : scan.hits.length ? "warn" : "up"}">
-          ${scan.hits.some((h) => h.severity === "HIGH") ? "HIGH CAUTION ADVISED" : scan.hits.length ? "REVIEW CHECKS BELOW" : "NO OBVIOUS TRAP MATCHED"}
+          ${scan.hits.some((h) => h.severity === "HIGH") ? _tt("ts_hc", "HIGH CAUTION ADVISED") : scan.hits.length ? _tt("ts_review", "REVIEW CHECKS BELOW") : _tt("ts_none", "NO OBVIOUS TRAP MATCHED")}
         </span>
       </div>
       ${
@@ -902,7 +903,7 @@ ${JSON.stringify(packet, null, 2)}
                         ${h.reasons.map((r) => `<li>${escHtml(r)}</li>`).join("")}
                       </ul>
                       <div class="trap-hit-defense">
-                        <b>10-Sec Defense:</b> ${formatInlineMd(it.key_defense)}
+                        <b>${escHtml(_tt("ts_defense", "10-Sec Defense:"))}</b> ${formatInlineMd(it.key_defense)}
                       </div>
                       <div class="trap-hit-steps">
                         ${(it.quick_steps || [])
@@ -916,14 +917,14 @@ ${JSON.stringify(packet, null, 2)}
                           .join("")}
                       </div>
                       <div class="trap-hit-actions">
-                        <button type="button" class="btn" data-open-trap="${escHtml(it.id)}">[Read Full Guide #${escHtml(it.code)} &rarr;]</button>
+                        <button type="button" class="btn" data-open-trap="${escHtml(it.id)}">[${escHtml(_tt("ts_read_guide", "Read Full Guide"))} #${escHtml(it.code)} &rarr;]</button>
                       </div>
                     </div>
                   `;
                 })
                 .join("")}
             </div>`
-          : `<p class="mut" style="margin:6px 0 0;">No acute trap flags matched your current inputs — keep guardrails active and check Phase 1 traffic light before sizing.</p>`
+          : `<p class="mut" style="margin:6px 0 0;">${escHtml(_tt("ts_no_flags", "No acute trap flags matched your current inputs."))}</p>`
       }
     `;
   }

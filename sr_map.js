@@ -881,6 +881,8 @@
     `;
   }
 
+  const _tsr = (k, fb) => (window.DeskI18n?.t(k, fb) || fb);
+
   function renderDecisionHero(gate, plan) {
     return `
       <div class="card srmap-decision-hero ${gate.postureCls}">
@@ -898,7 +900,7 @@
               <input type="checkbox" id="chkDisruptionVeto" ${plan.disruptionVeto ? "checked" : ""}>
               <span>Disruption Veto (Outage / Shock)</span>
             </label>
-            <button type="button" class="btn" id="btnScanDisruption6h">[Scan 6H Shocks &rarr;]</button>
+            <button type="button" class="btn" id="btnScanDisruption6h">${escHtml(_tsr("sr_btn_6h", "[Scan 6H Shocks →]"))}</button>
             <button type="button" class="btn btn-primary" id="btnLogSrRun">[Log This Run]</button>
           </div>
         </div>
@@ -953,8 +955,8 @@
       <div class="card">
         <div class="srmap-sec-head" style="margin-bottom:8px;">
           <div>
-            <h2>Block 2 · Selective Cross-Desk Evidence</h2>
-            <div class="mut">1.0x Spot 1H–4H timing layer only — combines Trend, Flows/Premium, Events &amp; Historical Odds without clutter.</div>
+            <h2>${escHtml(_tsr("sr_b2_h", "Block 2 · Selective Cross-Desk Evidence"))}</h2>
+            <div class="mut">${escHtml(_tsr("sr_b2_sub", "1H–4H timing layer only — combines Trend, Flows/Premium, Events & Historical Odds."))}</div>
           </div>
           <span class="badge">SCOPE: 1H–4H TIMING ONLY</span>
         </div>
@@ -1019,15 +1021,15 @@
     return `
       <details class="card srmap-plan-drawer" id="srPlanDetails" ${PLAN_OPEN ? "open" : ""}>
         <summary class="srmap-guide-summary">
-          <span>Block 5 · My 1.0x Spot Plan &amp; Persistent Run Journal (${logRows.length} Saved Run${logRows.length === 1 ? "" : "s"})</span>
+          <span>${escHtml(_tsr("sr_b5_h", "Block 5 · My BTC Plan & Persistent Run Journal"))} (${logRows.length})</span>
           <span class="badge">BTC ${plan.btcPct}% / USDT ${usdtPct}%</span>
         </summary>
         <div class="srmap-plan-body">
           <div class="srmap-plan-grid">
-            <label class="field"><span>Current BTC Sleeve (%)</span><input type="number" id="planBtcPct" min="0" max="100" step="5" value="${escHtml(plan.btcPct)}"></label>
-            <label class="field"><span>Max Single Tranche (%)</span><input type="number" id="planMaxTranche" min="5" max="100" step="5" value="${escHtml(plan.maxTranchePct)}"></label>
-            <label class="field"><span>Cash Target on Floor Break (%)</span><input type="number" id="planCashTarget" min="0" max="100" step="5" value="${escHtml(plan.cashTargetPct)}"></label>
-            <label class="field"><span>Cash Parking Venue</span><input type="text" id="planParking" value="${escHtml(plan.parking)}"></label>
+            <label class="field"><span>${escHtml(_tsr("sr_plan_btc", "Current BTC Sleeve (%)"))}</span><input type="number" id="planBtcPct" min="0" max="100" step="5" value="${escHtml(plan.btcPct)}"></label>
+            <label class="field"><span>${escHtml(_tsr("sr_plan_tranche", "Max Single Tranche (%)"))}</span><input type="number" id="planMaxTranche" min="5" max="100" step="5" value="${escHtml(plan.maxTranchePct)}"></label>
+            <label class="field"><span>${escHtml(_tsr("sr_plan_cash", "Cash Target on Floor Break (%)"))}</span><input type="number" id="planCashTarget" min="0" max="100" step="5" value="${escHtml(plan.cashTargetPct)}"></label>
+            <label class="field"><span>${escHtml(_tsr("sr_plan_park", "Cash Parking Venue"))}</span><input type="text" id="planParking" value="${escHtml(plan.parking)}"></label>
           </div>
           <label class="field" style="margin-top:8px;">
             <span>Optional Extra Chart Note (e.g. TradingView 1D AVWAP Z-score or 1W Heatmap peak)</span>
@@ -1037,9 +1039,9 @@
           <div class="actions" style="margin-top:10px;justify-content:space-between;flex-wrap:wrap;gap:6px;">
             <span class="mut" id="srLogMsg">Runs are saved locally in your browser (1.0x Spot accountability &amp; 4H/1D outcome tracking).</span>
             <div class="actions">
-              <button type="button" class="btn btn-primary" id="btnLogSrRun2">[+ Log Current Run]</button>
-              <button type="button" class="btn" id="btnExportSrLog">[Export Log .JSON]</button>
-              <button type="button" class="btn" id="btnClearSrLog">[Clear Log]</button>
+              <button type="button" class="btn btn-primary" id="btnLogSrRun2">${escHtml(_tsr("sr_btn_log", "[+ Log Current Run]"))}</button>
+              <button type="button" class="btn" id="btnExportSrLog">${escHtml(_tsr("sr_btn_exp", "[Export Log .JSON]"))}</button>
+              <button type="button" class="btn" id="btnClearSrLog">${escHtml(_tsr("sr_btn_clr", "[Clear Log]"))}</button>
             </div>
           </div>
 
@@ -1256,19 +1258,19 @@ ${JSON.stringify(payload, null, 2)}
           </div>
           <div class="grid-3">
             <div class="stat">
-              <div class="k" style="font-size:12px;">Final Verdict</div>
+              <div class="k" style="font-size:12px;">${escHtml(_tsr("sr_k_verdict", "Final Verdict"))}</div>
               <div class="v" style="font-size:12px;">${escHtml(gate.verdict || "STAND ASIDE")}</div>
               <div class="hint" style="font-size:12px;">${escHtml(tsPair.shortPair)}${gate.isStale ? " (STALE)" : ""}</div>
             </div>
             <div class="stat">
-              <div class="k" style="font-size:12px;">Nearest Floor Below</div>
+              <div class="k" style="font-size:12px;">${escHtml(_tsr("sr_k_floor", "Nearest Floor Below"))}</div>
               <div class="v" style="font-size:12px;">${supFirst ? fmtUsd(supFirst.mid, 0) : "—"}</div>
-              <div class="hint" style="font-size:12px;">${supFirst ? escHtml(supFirst.tf || "Support") : "No nearby floor"}</div>
+              <div class="hint" style="font-size:12px;">${supFirst ? escHtml(supFirst.tf || "Support") : _tsr("sr_no_floor", "No nearby floor")}</div>
             </div>
             <div class="stat">
-              <div class="k" style="font-size:12px;">Nearest Ceiling Above</div>
+              <div class="k" style="font-size:12px;">${escHtml(_tsr("sr_k_ceil", "Nearest Ceiling Above"))}</div>
               <div class="v" style="font-size:12px;">${resFirst ? fmtUsd(resFirst.mid, 0) : "—"}</div>
-              <div class="hint" style="font-size:12px;">${resFirst ? escHtml(resFirst.tf || "Resistance") : "No nearby ceiling"}</div>
+              <div class="hint" style="font-size:12px;">${resFirst ? escHtml(resFirst.tf || "Resistance") : _tsr("sr_no_ceil", "No nearby ceiling")}</div>
             </div>
           </div>
         </div>
@@ -1330,7 +1332,7 @@ ${JSON.stringify(payload, null, 2)}
                   <h2>Magnet Overlap Alert (${overlaps.length} Nearby)</h2>
                   <div class="mut">A large liquidation cluster sits just behind a short-term S/R band — watch for wick sweeps before acting.</div>
                 </div>
-                <button type="button" class="btn" id="btnSrOpenTrap05">[Open Trap #05 Guide in #5 &rarr;]</button>
+                <button type="button" class="btn" id="btnSrOpenTrap05">${escHtml(_tsr("sr_btn_trap05", "[Open Trap #05 Guide in #5 →]"))}</button>
               </div>
               <ul class="srmap-overlap-list">
                 ${overlaps.map((o) => `<li>${escHtml(o.message)}</li>`).join("")}
