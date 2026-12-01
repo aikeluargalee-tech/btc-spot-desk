@@ -1582,7 +1582,7 @@ function renderPageHeader(viewId = ACTIVE_VIEW) {
   $("pageTopCard")?.classList.toggle("is-hub", viewId === "hub");
   if ($("pageTitle")) {
     const numInt = parseInt(meta.num, 10);
-    const numPrefix = Number.isFinite(numInt) && numInt >= 1 && numInt <= 9
+    const numPrefix = Number.isFinite(numInt) && numInt >= 1 && numInt <= 10
       ? `#${numInt} `
       : (meta.num === "A1" || meta.num === "A2" ? `#${meta.num} ` : "");
     $("pageTitle").textContent = `${numPrefix}${meta.title}`;
@@ -1599,7 +1599,7 @@ function renderPageHeader(viewId = ACTIVE_VIEW) {
   const vEl = $("pageVerdictBadge");
   if (vEl) {
     const numInt = parseInt(meta.num, 10);
-    const hideTopVerdict = Number.isFinite(numInt) && numInt >= 1 && numInt <= 9;
+    const hideTopVerdict = Number.isFinite(numInt) && numInt >= 1 && numInt <= 10;
     if (meta.badge && !hideTopVerdict) {
       vEl.textContent = meta.badge;
       vEl.className = "badge" + (meta.badgeCls ? " " + meta.badgeCls : "");
