@@ -65,8 +65,10 @@ class TestRegimeKlineCli(unittest.TestCase):
         levels = [
             {"price": 55000.0, "label": "30D VAL", "kind": "volume"},
             {"price": 58900.0, "label": "7D VAL", "kind": "volume"},
-            {"price": 59400.0, "label": "7D VPOC", "kind": "volume"},
+            {"price": 59400.0, "label": "7D Tactical VPOC", "kind": "volume"},
+            {"price": 60400.0, "label": "4H Swing High #3", "kind": "resistance"},
             {"price": 60700.0, "label": "7D VAH", "kind": "volume"},
+            {"price": 61200.0, "label": "4H Swing Low #2", "kind": "support"},
             {"price": 61500.0, "label": "Prior 4H High", "kind": "resistance"},
             {"price": 69000.0, "label": "30D VAH", "kind": "volume"},
         ]
@@ -85,6 +87,8 @@ class TestRegimeKlineCli(unittest.TestCase):
 
         sups = card["structural_levels"]["nearest_supports"]
         ress = card["structural_levels"]["nearest_resistances"]
+        self.assertTrue(all(s["kind"] != "resistance" for s in sups))
+        self.assertTrue(all(r["kind"] != "support" for r in ress))
         self.assertEqual([s["price"] for s in sups], [59400.0, 58900.0, 55000.0])
         self.assertEqual([r["price"] for r in ress], [60700.0, 61500.0, 69000.0])
 

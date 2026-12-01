@@ -180,16 +180,27 @@ def evaluate_live_radar(state: dict[str, Any] | None) -> dict[str, Any]:
     basis = m.get("futures_basis_annualized_pct")
     etf5 = etf.get("sum5_usd_m")
     etf1 = etf.get("latest_usd_m")
-    if (_is_num(etf5) and float(etf5) <= -500.0) or (_is_num(basis) and _is_num(us10y) and float(basis) < float(us10y)):
+    basis_compressed = _is_num(basis) and _is_num(us10y) and float(basis) < float(us10y)
+    deep_backwardation = _is_num(basis) and float(basis) <= -2.0
+    etf_bleeding = (_is_num(etf5) and float(etf5) < 0) or (_is_num(etf1) and float(etf1) < 0)
+    if (_is_num(etf5) and float(etf5) <= -500.0) or deep_backwardation or (basis_compressed and etf_bleeding):
         parts: list[str] = []
         if _is_num(etf5):
             parts.append(f"5D ETF ${float(etf5):.1f}M (settled {etf.get('latest_date') or '—'})")
-        if _is_num(basis) and _is_num(us10y):
+        if basis_compressed:
             parts.append(f"Futures Basis {_fmt_pct(basis)} < US10Y {float(us10y):.2f}%")
+        elif deep_backwardation:
+            parts.append(f"Futures Basis {_fmt_pct(basis)} (<= -2% backwardation)")
         parts.append("Today's unprinted US ETF session remains T+1 pending")
         add_alert("trap_12", "ACTIVE", " · ".join(parts))
-    elif _is_num(etf1) and float(etf1) < 0:
-        add_alert("trap_12", "WATCH", f"Latest settled ({etf.get('latest_date') or '—'}) ETF outflow ${float(etf1):.1f}M — watch T+1 lag.")
+    elif (_is_num(etf1) and float(etf1) < 0) or basis_compressed:
+        wparts: list[str] = []
+        if _is_num(etf1) and float(etf1) < 0:
+            wparts.append(f"Latest settled ({etf.get('latest_date') or '—'}) ETF outflow ${float(etf1):.1f}M")
+        if basis_compressed:
+            note = "compressed arb carry, no 5D ETF bleed yet" if not etf_bleeding else "compressed carry"
+            wparts.append(f"Futures Basis {_fmt_pct(basis)} < US10Y {float(us10y):.2f}% ({note})")
+        add_alert("trap_12", "WATCH", f"{' · '.join(wparts)} — watch T+1 ETF lag.")
 
     # #15 Cheap Price & Capital Paralysis (RED / AMBER regime)
     if tl["color"] == "RED":

@@ -86,6 +86,34 @@ class TestTrapCheckerCli(unittest.TestCase):
         radar2 = tc.evaluate_live_radar(s)
         self.assertEqual(radar2["alerts_by_id"]["trap_05"]["status"], "WATCH")
 
+    def test_trap_12_basis_discrimination(self):
+        # Compressed basis (+2% < US10Y 4.2%) with positive ETFs -> WATCH (not ACTIVE)
+        s1 = _base_state()
+        s1["spot_magnet"]["metrics"]["futures_basis_annualized_pct"] = 2.0
+        s1["etf"] = {"sum5_usd_m": 200.0, "latest_usd_m": 50.0, "latest_date": "1 Dec"}
+        r1 = tc.evaluate_live_radar(s1)
+        self.assertEqual(r1["alerts_by_id"]["trap_12"]["status"], "WATCH")
+
+        # Deep backwardation (<= -2.0%) even with positive ETFs -> ACTIVE
+        s2 = _base_state()
+        s2["spot_magnet"]["metrics"]["futures_basis_annualized_pct"] = -2.5
+        s2["etf"] = {"sum5_usd_m": 200.0, "latest_usd_m": 50.0, "latest_date": "1 Dec"}
+        r2 = tc.evaluate_live_radar(s2)
+        self.assertEqual(r2["alerts_by_id"]["trap_12"]["status"], "ACTIVE")
+
+        # Compressed basis (-0.5% < US10Y) with negative ETFs -> ACTIVE
+        s3 = _base_state()
+        s3["spot_magnet"]["metrics"]["futures_basis_annualized_pct"] = -0.5
+        s3["etf"] = {"sum5_usd_m": -100.0, "latest_usd_m": 10.0, "latest_date": "1 Dec"}
+        r3 = tc.evaluate_live_radar(s3)
+        self.assertEqual(r3["alerts_by_id"]["trap_12"]["status"], "ACTIVE")
+
+        # Heavy 5D ETF outflow (<= -500) -> ACTIVE
+        s4 = _base_state()
+        s4["etf"] = {"sum5_usd_m": -600.0, "latest_usd_m": -50.0, "latest_date": "1 Dec"}
+        r4 = tc.evaluate_live_radar(s4)
+        self.assertEqual(r4["alerts_by_id"]["trap_12"]["status"], "ACTIVE")
+
     def test_scan_user_decision_math_and_text(self):
         s = _base_state()
         scan = tc.scan_user_decision(

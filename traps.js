@@ -316,14 +316,21 @@
     const basis = m.futures_basis_annualized_pct;
     const etf5 = etf.sum5_usd_m;
     const etf1 = etf.latest_usd_m;
-    if ((typeof etf5 === "number" && etf5 <= -500) || (typeof basis === "number" && typeof us10y === "number" && basis < us10y)) {
+    const basisCompressed = typeof basis === "number" && typeof us10y === "number" && basis < us10y;
+    const deepBackwardation = typeof basis === "number" && basis <= -2.0;
+    const etfBleeding = (typeof etf5 === "number" && etf5 < 0) || (typeof etf1 === "number" && etf1 < 0);
+    if ((typeof etf5 === "number" && etf5 <= -500) || deepBackwardation || (basisCompressed && etfBleeding)) {
       const parts = [];
       if (typeof etf5 === "number") parts.push(`5D ETF $${etf5.toFixed(1)}M (settled ${etf.latest_date || "—"})`);
-      if (typeof basis === "number" && typeof us10y === "number") parts.push(`Futures Basis ${fmtPct(basis)} < US10Y ${us10y.toFixed(2)}%`);
+      if (basisCompressed) parts.push(`Futures Basis ${fmtPct(basis)} < US10Y ${us10y.toFixed(2)}%`);
+      else if (deepBackwardation) parts.push(`Futures Basis ${fmtPct(basis)} (<= -2% backwardation)`);
       parts.push("Today's unprinted US ETF session remains T+1 pending");
       addAlert("trap_12", "ACTIVE", parts.join(" · "));
-    } else if (typeof etf1 === "number" && etf1 < 0) {
-      addAlert("trap_12", "WATCH", `Latest settled (${etf.latest_date || "—"}) ETF outflow $${etf1.toFixed(1)}M — watch T+1 lag.`);
+    } else if ((typeof etf1 === "number" && etf1 < 0) || basisCompressed) {
+      const wparts = [];
+      if (typeof etf1 === "number" && etf1 < 0) wparts.push(`Latest settled (${etf.latest_date || "—"}) ETF outflow $${etf1.toFixed(1)}M`);
+      if (basisCompressed) wparts.push(`Futures Basis ${fmtPct(basis)} < US10Y ${us10y.toFixed(2)}% (${etfBleeding ? "compressed carry" : "compressed arb carry, no 5D ETF bleed yet"})`);
+      addAlert("trap_12", "WATCH", `${wparts.join(" · ")} — watch T+1 ETF lag.`);
     }
 
     // #15 Cheap Price & Capital Paralysis (RED regime)

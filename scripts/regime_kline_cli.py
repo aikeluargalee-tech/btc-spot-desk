@@ -21,6 +21,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from engine.config import load_config  # noqa: E402
 from engine.data_fetcher import fetch_all_market_data  # noqa: E402
+from engine.indicators import volume_profile  # noqa: E402
 from engine.kline_playbook_engine import compute_regime_and_kline_playbook  # noqa: E402
 from engine.regime_engine import compute_regime  # noqa: E402
 from engine.signal_engine import identify_structural_levels  # noqa: E402
@@ -43,13 +44,32 @@ def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
 def _extract_structural_levels(
     levels: list[dict[str, Any]],
     btc_price: float | None,
+    klines: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    volume_profile: dict[str, float] = {}
+    vp: dict[str, float] = {}
+    label_alias = {"7D Tactical VPOC": "7D VPOC"}
     for lvl in levels:
-        label = lvl.get("label")
+        label = label_alias.get(lvl.get("label"), lvl.get("label"))
         price = lvl.get("price")
         if label in VP_LABELS and isinstance(price, (int, float)):
-            volume_profile[label] = float(price)
+            vp[label] = float(price)
+
+    if isinstance(klines, dict):
+        h1 = klines.get("1h") or []
+        h4 = klines.get("4h") or []
+        d1 = klines.get("1d") or []
+        if len(h1) >= 24 or h4:
+            vp7 = volume_profile(h1[-168:] if len(h1) >= 24 else h4[-42:], bin_width=50.0)
+            if vp7:
+                vp.setdefault("7D VAH", float(vp7["vah"]))
+                vp.setdefault("7D VPOC", float(vp7["poc"]))
+                vp.setdefault("7D VAL", float(vp7["val"]))
+        if d1:
+            vp30 = volume_profile(d1[-30:], bin_width=100.0)
+            if vp30:
+                vp.setdefault("30D VAH", float(vp30["vah"]))
+                vp.setdefault("30D VPOC", float(vp30["poc"]))
+                vp.setdefault("30D VAL", float(vp30["val"]))
 
     supports: list[dict[str, Any]] = []
     resistances: list[dict[str, Any]] = []
@@ -58,21 +78,22 @@ def _extract_structural_levels(
             px = lvl.get("price")
             if not isinstance(px, (int, float)):
                 continue
+            kind = str(lvl.get("kind") or "").lower()
             item = {
                 "price": float(px),
                 "label": lvl.get("label") or "",
                 "kind": lvl.get("kind") or "",
                 "dist_pct": round(((float(px) - btc_price) / btc_price) * 100.0, 2),
             }
-            if px < btc_price:
+            if px < btc_price and kind != "resistance":
                 supports.append(item)
-            elif px > btc_price:
+            elif px > btc_price and kind != "support":
                 resistances.append(item)
         supports.sort(key=lambda x: x["price"], reverse=True)
         resistances.sort(key=lambda x: x["price"])
 
     return {
-        "volume_profile": volume_profile,
+        "volume_profile": vp,
         "nearest_supports": supports[:4],
         "nearest_resistances": resistances[:4],
     }
@@ -129,7 +150,7 @@ def build_regime_kline_card(
 
     active_patterns = _flatten_kline_patterns(by_tf)
     active_flags = _extract_active_l2_flags(l2_flags)
-    structural = _extract_structural_levels(levels or [], btc_price)
+    structural = _extract_structural_levels(levels or [], btc_price, klines=klines)
 
     state_of_regime = {
         "code": sor_raw.get("code"),
