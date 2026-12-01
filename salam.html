@@ -1626,10 +1626,10 @@ footer.ws-foot {
   <div class="live-bar live-bar-standalone" id="liveTickerBanner">
     <div>
       <span class="dot" id="liveDot"></span>
-      <span id="livetag">LIVE</span>
+      <span id="livetag" data-i18n="s7_live">LIVE</span>
     </div>
     <div id="live">—</div>
-    <div id="pkt">packet loading…</div>
+    <div id="pkt" data-i18n="s7_pkt_loading">packet loading…</div>
   </div>
 
   <header class="topbar">
@@ -1637,12 +1637,12 @@ footer.ws-foot {
       <div class="page-head-row">
         <h1>#7 <span data-i18n="tab_salam">3 Strategies Verdicts</span></h1>
         <span class="badge fresh" data-i18n="scope_salam">3 STRATEGIES</span>
-        <span class="badge" id="spotCheck" title="Binance vs OKX Spot price cross-check">SPOT CHECK —</span>
+        <span class="badge" id="spotCheck" title="Binance vs OKX Spot price cross-check"><span data-i18n="s7_spot_check">SPOT CHECK</span> —</span>
       </div>
       <div class="page-purpose" data-i18n="purp_salam">Start with the 3-Verdict summary below, then click Copy to send the packet to an AI for full analysis.</div>
       <div class="sub" style="margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:10.5px;color:#475569;">
-        <span id="age">LOADING…</span>
-        <span id="ts" style="color:#475569;">WAITING FOR TIMESTAMP</span>
+        <span id="age" data-i18n="s7_loading">LOADING…</span>
+        <span id="ts" style="color:#475569;" data-i18n="s7_waiting_ts">WAITING FOR TIMESTAMP</span>
       </div>
     </div>
   </header>
@@ -1702,13 +1702,13 @@ footer.ws-foot {
         <span id="copyState" aria-live="polite"></span>
       </div>
       <div class="handoff-strip">
-        <span><b>1.</b> Click Copy</span>
-        <span><b>2.</b> Open AI:</span>
+        <span><b>1.</b> <span data-i18n="s7_step1_copy">Click Copy</span></span>
+        <span><b>2.</b> <span data-i18n="s7_step2_open">Open AI:</span></span>
         <a class="chatlink" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
         <a class="chatlink" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>
         <a class="chatlink" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a>
         <a class="chatlink" href="https://chat.deepseek.com/" target="_blank" rel="noopener">DeepSeek</a>
-        <span><b>3.</b> Paste and ask: <i>"Read this packet and give me the 3 verdicts (Strategy 1 Tactical Flow, Strategy 2 4H Trend Shield, and Strategy 3 1D Breakout Squeeze) right now."</i></span>
+        <span><b>3.</b> <span data-i18n="s7_step3_ask">Paste and ask:</span> <i data-i18n="s7_step3_prompt">"Read this packet and give me the 3 verdicts (Strategy 1 Tactical Flow, Strategy 2 4H Trend Shield, and Strategy 3 1D Breakout Squeeze) right now."</i></span>
       </div>
     </div>
   </section>
@@ -1723,25 +1723,25 @@ footer.ws-foot {
 
   <section class="card">
     <div class="panel-inset" id="loc">
-      <div class="panel-kicker">Where Price Sits Between Nearest Floor &amp; Ceiling</div>
+      <div class="panel-kicker" data-i18n="s7_loc_kicker">Where Price Sits Between Nearest Floor &amp; Ceiling</div>
       <div id="locBody">—</div>
       <div id="posGauge"></div>
     </div>
 
     <div class="grid-3">
       <div class="check-item" id="alertCard">
-        <div class="check-head"><span>1. 5-Min Speed</span><span>Alert +/-$500</span></div>
+        <div class="check-head"><span data-i18n="s7_speed_title">1. 5-Min Speed</span><span data-i18n="s7_speed_alert">Alert +/-$500</span></div>
         <div id="alertBig">—</div>
         <div class="alertrow" id="alertTiers"></div>
-        <div id="alertNote">Waiting for price history…</div>
+        <div id="alertNote" data-i18n="s7_speed_wait">Waiting for price history…</div>
       </div>
       <div class="check-item">
-        <div class="check-head"><span>2. Last-Hour Break</span><span>Poke &amp; Bounce</span></div>
+        <div class="check-head"><span data-i18n="s7_break_title">2. Last-Hour Break</span><span data-i18n="s7_break_sub">Poke &amp; Bounce</span></div>
         <div id="sweep">—</div>
       </div>
       <div class="check-item">
-        <div class="check-head"><span>3. Tactical Flow Buy / Sell</span><span>Rule Check</span></div>
-        <div id="quickStatus">Checking…</div>
+        <div class="check-head"><span data-i18n="s7_flow_title">3. Tactical Flow Buy / Sell</span><span data-i18n="s7_flow_sub">Rule Check</span></div>
+        <div id="quickStatus" data-i18n="s7_checking">Checking…</div>
       </div>
     </div>
   </section>
@@ -1750,13 +1750,13 @@ footer.ws-foot {
   <section class="card read" id="readCard">
     <h2><span class="h2-title" data-i18n="s7_plain_rules">What Strategy 1 Rules Say (Clear Rules Summary)</span><span class="badge" data-i18n="s7_rules_badge">RULES ONLY · NO FORECAST</span></h2>
     <div id="read">
-      <div class="rrow"><span class="rkey">STATUS</span><span class="rval">Loading rule check…</span></div>
+      <div class="rrow"><span class="rkey" data-i18n="s7_status_lbl">STATUS</span><span class="rval" data-i18n="s7_loading_rule">Loading rule check…</span></div>
     </div>
   </section>
 
   <!-- SUPPORTING DATA DRAWERS -->
   <div class="drawers-head">
-    <span class="drawers-title">Supporting Data Drawers</span>
+    <span class="drawers-title" data-i18n="s7_drawers_title">Supporting Data Drawers</span>
     <button id="toggleAll" type="button">[+] Expand All Details</button>
   </div>
 
@@ -1764,22 +1764,22 @@ footer.ws-foot {
   <details class="drawer" open>
     <summary>
       <span class="sum-left" data-i18n="s7_shield_summary">Strategies 2 &amp; 3 · 80/20 Spot Shield (4H Trend + 1D Squeeze)</span>
-      <span class="sum-meta" id="sumSleeves">Loading strategies…</span>
+      <span class="sum-meta" id="sumSleeves" data-i18n="s7_loading_strat">Loading strategies…</span>
     </summary>
     <div class="drawer-body">
-      <div class="plain-hint"><b>In plain English:</b> Two rule-based Spot engines tested on 5.9 years of Bitcoin history. They use closed Binance Spot candles only and stay active even when futures data is down.</div>
+      <div class="plain-hint" data-i18n="s7_plain_hint">In plain English: Two rule-based Spot engines tested on 5.9 years of Bitcoin history. They use closed Binance Spot candles only and stay active even when futures data is down.</div>
       <div class="subcard" id="shieldSplitBox" style="margin-bottom:10px;">
-        <div class="subcard-head"><span>80/20 Spot Shield Posture</span><span class="chip">LOADING…</span></div>
-        <div class="dimv">Calculating combined 80/20 allocation…</div>
+        <div class="subcard-head"><span data-i18n="s7_shield_posture">80/20 Spot Shield Posture</span><span class="chip" data-i18n="s7_loading">LOADING…</span></div>
+        <div class="dimv" data-i18n="s7_calc_alloc">Calculating combined 80/20 allocation…</div>
       </div>
       <div class="grid-2">
         <div class="subcard" id="sleeve1Box">
-          <div class="subcard-head"><span>Strategy 2 · 4H Trend Shield (80%)</span><span class="chip">—</span></div>
-          <div class="dimv">Loading Strategy 2…</div>
+          <div class="subcard-head"><span data-i18n="s7_s2_head">Strategy 2 · 4H Trend Shield (80%)</span><span class="chip">—</span></div>
+          <div class="dimv" data-i18n="s7_loading_s2">Loading Strategy 2…</div>
         </div>
         <div class="subcard" id="sleeve2Box">
-          <div class="subcard-head"><span>Strategy 3 · 1D Breakout Squeeze (20%)</span><span class="chip">—</span></div>
-          <div class="dimv">Loading Strategy 3…</div>
+          <div class="subcard-head"><span data-i18n="s7_s3_head">Strategy 3 · 1D Breakout Squeeze (20%)</span><span class="chip">—</span></div>
+          <div class="dimv" data-i18n="s7_loading_strat">Loading Strategy 3…</div>
         </div>
       </div>
       <div class="note">
@@ -1937,7 +1937,7 @@ footer.ws-foot {
   </footer>
 </div>
 
-<script src="lang.js?v=18"></script>
+<script src="lang.js?v=19"></script>
 <script>
 const $ = id => document.getElementById(id);
 
@@ -1984,6 +1984,10 @@ async function seedHistory() {
     const rows = await r.json();
     for (const k of rows) histPush(Number(k[6]), Number(k[4]));
   } catch (e) { /* degrades to "since page opened" */ }
+}
+
+function _t7(key, fb) {
+  return window.DeskI18n ? window.DeskI18n.t(key, fb) : fb;
 }
 
 function move5m() {
@@ -2080,7 +2084,7 @@ async function tickLive() {
   liveOK = false;
   $('live').textContent = isNum(packetPrice) ? '$' + fmt(packetPrice) : '—';
   $('live').classList.add('frozen');
-  $('livetag').textContent = 'SNAPSHOT';
+  $('livetag').textContent = _t7('s7_snapshot', 'SNAPSHOT');
   $('livetag').classList.add('snap');
   $('liveDot').classList.remove('live');
   $('pkt').textContent = isNum(packetPrice)
@@ -2106,8 +2110,8 @@ function renderGlance() {
   const box = $('glanceVerdict');
   if (!lastPacket) {
     box.className = 'verdict-box wait';
-    box.innerHTML = `<div class="verdict-main">Checking packet…</div>
-      <div class="verdict-sub">Waiting for verified market data before giving a read.</div>`;
+    box.innerHTML = `<div class="verdict-main">${esc(_t7('s7_glance_checking', 'Checking packet…'))}</div>
+      <div class="verdict-sub">${esc(_t7('s7_ban_unk_s', 'Waiting for the packet to finish loading.'))}</div>`;
     return;
   }
 
@@ -2127,23 +2131,24 @@ function renderGlance() {
   if (suspended) {
     if (s1Buy || s2Buy || s1Flip || s2Flip) {
       const fired = [];
-      if (s1Buy) fired.push(`Strategy 2 (4H Trend Shield) signaled BUY (+1)${s1Flip ? ' [NEW FLIP]' : ''}`);
-      else if (s1Flip) fired.push(`Strategy 2 new ${s1.state.last_transition && s1.state.last_transition.type === 'STOP_LOSS' ? 'STOP-LOSS' : esc(s1.state.action)} on latest bar`);
-      if (s2Buy) fired.push(`Strategy 3 (1D Breakout Squeeze) signaled BUY (+1)${s2Flip ? ' [NEW FLIP]' : ''}`);
-      else if (s2Flip) fired.push(`Strategy 3 new ${s2.state.last_transition && s2.state.last_transition.type === 'STOP_LOSS' ? 'STOP-LOSS' : esc(s2.state.action)} on latest bar`);
+      if (s1Buy) fired.push(`Strategy 2 (4H Trend Shield) BUY (+1)${s1Flip ? ' [NEW]' : ''}`);
+      else if (s1Flip) fired.push(`Strategy 2 ${s1.state.last_transition && s1.state.last_transition.type === 'STOP_LOSS' ? 'STOP-LOSS' : esc(s1.state.action)}`);
+      if (s2Buy) fired.push(`Strategy 3 (1D Breakout Squeeze) BUY (+1)${s2Flip ? ' [NEW]' : ''}`);
+      else if (s2Flip) fired.push(`Strategy 3 ${s2.state.last_transition && s2.state.last_transition.type === 'STOP_LOSS' ? 'STOP-LOSS' : esc(s2.state.action)}`);
+      const activeCount = (s1Buy ? 1 : 0) + (s2Buy ? 1 : 0);
       box.className = 'verdict-box active';
-      box.innerHTML = `<div class="verdict-main">DECISION: SPOT SHIELD TRIGGERED (STRATEGY 1 INCOMPLETE) — COPY TO AI</div>
-        <div class="verdict-sub">${fired.join(' · ')}. Strategy 1 tactical rules stay paused while futures flow is incomplete.</div>`;
+      box.innerHTML = `<div class="verdict-main">${esc(_t7('s7_glance_shield', 'DECISION: SPOT SHIELD TRIGGERED — {n}/2 SLEEVES IN TRADE').replace('{n}', String(activeCount)))}</div>
+        <div class="verdict-sub">${fired.join(' · ')}</div>`;
       return;
     }
     const why = state === 'PARTIAL'
-      ? `Futures data is from yesterday${d.perp_dump ? ' (' + esc(d.perp_dump.date) + ')' : ''}, so Strategy 1 trade plans are paused.`
+      ? _t7('s7_ban_part_s', 'Spot prices are live, so Strategies 2 and 3 work normally. Strategy 1 is limited until futures data reconnects.')
       : state === 'NONE'
-        ? 'Futures buying/selling data is currently missing, so only Strategy 1 price levels are shown.'
-        : 'The packet arrived without a valid status flag and cannot be trusted.';
+        ? _t7('s7_ban_none_s', 'Data failed to load. Wait for the next refresh or run update_now.py.')
+        : _t7('s7_ban_unk_s', 'Waiting for the packet to finish loading.');
     box.className = state === 'PARTIAL' ? 'verdict-box wait' : 'verdict-box stop';
-    box.innerHTML = `<div class="verdict-main">DECISION: WAIT — DATA IS INCOMPLETE (NO NEED TO COPY YET)</div>
-      <div class="verdict-sub">${why} Neither Strategy 2 nor Strategy 3 triggered a new flip on the latest bar.</div>`;
+    box.innerHTML = `<div class="verdict-main">${esc(_t7('s7_glance_wait', 'DECISION: WAIT — DATA IS INCOMPLETE (DO NOT TRADE OR COPY YET)'))}</div>
+      <div class="verdict-sub">${esc(why)}</div>`;
     return;
   }
 
@@ -2165,36 +2170,35 @@ function renderGlance() {
   const nearEdge = (supDist !== null && supDist <= 1.5) || (resDist !== null && resDist <= 1.5);
 
   const reasons = [];
-  if (s1Buy) reasons.push(`Strategy 2 (4H Trend Shield) signaled BUY (+1)${s1Flip ? ' [NEW FLIP]' : ''}`);
-  else if (s1Flip) reasons.push(`Strategy 2 new ${s1.state.last_transition && s1.state.last_transition.type === 'STOP_LOSS' ? 'STOP-LOSS' : esc(s1.state.action)} on latest bar`);
-  if (s2Buy) reasons.push(`Strategy 3 (1D Breakout Squeeze) signaled BUY (+1)${s2Flip ? ' [NEW FLIP]' : ''}`);
-  else if (s2Flip) reasons.push(`Strategy 3 new ${s2.state.last_transition && s2.state.last_transition.type === 'STOP_LOSS' ? 'STOP-LOSS' : esc(s2.state.action)} on latest bar`);
-  if (liveHit) reasons.push(`5-minute move hit ${m.move >= 0 ? '+' : '-'}${money(Math.abs(m.move))}`);
-  if (bullSweep) reasons.push(`Bullish sweep detected near ${fmt(sw.level)}`);
-  if (bearSweep) reasons.push(`Bearish sweep detected near ${fmt(sw.level)}`);
-  if (gap !== null && gap <= 0) reasons.push(`Price is inside or above the sell zone (${fmt(resHi)})`);
+  if (s1Buy) reasons.push(`Strategy 2 BUY (+1)${s1Flip ? ' [NEW]' : ''}`);
+  else if (s1Flip) reasons.push(`Strategy 2 ${s1.state.last_transition && s1.state.last_transition.type === 'STOP_LOSS' ? 'STOP-LOSS' : esc(s1.state.action)}`);
+  if (s2Buy) reasons.push(`Strategy 3 BUY (+1)${s2Flip ? ' [NEW]' : ''}`);
+  else if (s2Flip) reasons.push(`Strategy 3 ${s2.state.last_transition && s2.state.last_transition.type === 'STOP_LOSS' ? 'STOP-LOSS' : esc(s2.state.action)}`);
+  if (liveHit) reasons.push(`5m ${m.move >= 0 ? '+' : '-'}${money(Math.abs(m.move))}`);
+  if (bullSweep) reasons.push(`Bullish sweep @ ${fmt(sw.level)}`);
+  if (bearSweep) reasons.push(`Bearish sweep @ ${fmt(sw.level)}`);
+  if (gap !== null && gap <= 0) reasons.push(`>= ${fmt(resHi)}`);
   else if (d.inside_band) {
     const ib = bandBounds(d.inside_band);
-    if (ib) reasons.push(`Price is sitting inside a watched price zone (${fmt(ib.lo)}-${fmt(ib.hi)})`);
+    if (ib) reasons.push(`${fmt(ib.lo)}-${fmt(ib.hi)}`);
   } else if (nearEdge) {
-    if (resDist !== null && resDist <= 1.5) reasons.push(`Price is within ${resDist.toFixed(1)}% of the sell ceiling (${fmt(resHi)})`);
-    if (supDist !== null && supDist <= 1.5) reasons.push(`Price is within ${supDist.toFixed(1)}% of the buy floor (${fmt(supLo)})`);
+    if (resDist !== null && resDist <= 1.5) reasons.push(`Res ${resDist.toFixed(1)}% (${fmt(resHi)})`);
+    if (supDist !== null && supDist <= 1.5) reasons.push(`Sup ${supDist.toFixed(1)}% (${fmt(supLo)})`);
   }
 
   if (reasons.length) {
     box.className = 'verdict-box active';
-    box.innerHTML = `<div class="verdict-main">DECISION: ACTIVE MOMENT — GOOD TIME TO COPY TO AI</div>
-      <div class="verdict-sub">${reasons.join(' · ')}.</div>`;
+    box.innerHTML = `<div class="verdict-main">${esc(_t7('s7_glance_active', 'DECISION: ACTIVE MOMENT — GOOD TIME TO COPY TO AI'))}</div>
+      <div class="verdict-sub">${reasons.join(' · ')}</div>`;
   } else {
     const quietParts = [];
-    if (gap !== null) quietParts.push(`Sell zone is +${gap.toFixed(1)}% higher at ${fmt(resHi)}`);
+    if (gap !== null) quietParts.push(`+${gap.toFixed(1)}% → ${fmt(resHi)}`);
     if (supLo !== null && price !== null && price !== 0) {
-      quietParts.push(`Buy floor is ${((supLo / price - 1) * 100).toFixed(1)}% lower at ${fmt(supLo)}`);
+      quietParts.push(`${((supLo / price - 1) * 100).toFixed(1)}% → ${fmt(supLo)}`);
     }
-    quietParts.push('no dip-and-bounce trigger or Spot Shield BUY occurred');
     box.className = 'verdict-box quiet';
-    box.innerHTML = `<div class="verdict-main">DECISION: QUIET MARKET — NOTHING TRIGGERED YET</div>
-      <div class="verdict-sub">${quietParts.join(' · ')}.</div>`;
+    box.innerHTML = `<div class="verdict-main">${esc(_t7('s7_glance_quiet', 'DECISION: QUIET MARKET — NOTHING TRIGGERED YET'))}</div>
+      <div class="verdict-sub">${quietParts.join(' · ')}</div>`;
   }
 }
 
@@ -2489,7 +2493,7 @@ function render(d) {
   if (!liveOK) {
     $('live').textContent = price !== null ? '$' + fmt(price) : '—';
     $('live').classList.add('frozen');
-    $('livetag').textContent = 'SNAPSHOT';
+    $('livetag').textContent = _t7('s7_snapshot', 'SNAPSHOT');
     $('livetag').classList.add('snap');
   }
 
@@ -2520,16 +2524,16 @@ function render(d) {
   st.className = state === 'FULL' ? 'ok' : (state === 'MANUAL' || state === 'PARTIAL' ? 'warn' : 'bad');
 
   const BANNER = {
-    FULL: ['[OK] LIVE DATA — SAFE TO COPY TO AI',
-      'Prices and buying/selling data are live (spot from Binance, futures from OKX).'],
-    MANUAL: [`[OK] HAND-UPDATED DATA @ ${esc(d.manual_at) || '—'} — SAFE TO COPY TO AI`,
-      'You typed in the futures number from a screenshot and verified it yourself.'],
-    PARTIAL: ['[WAIT] HALF DATA ONLY — STRATEGY 1 PLANS LOCKED',
-      `Price levels are live, but futures data is from yesterday${d.perp_dump ? ' (' + esc(d.perp_dump.date) + ')' : ''}. Strategies 2 & 3 stay live.`],
-    NONE: ['[STOP] FUTURES DATA MISSING — STRATEGY 1 PRICE MAP ONLY',
-      'Futures buying/selling data is unavailable. Strategy 1 plans stay locked while Strategies 2 & 3 stay live.'],
-    UNKNOWN: [`[ERROR] UNREADABLE PACKET${d.exec_state ? ' (' + esc(d.exec_state) + ')' : ''} — DO NOT TRUST`,
-      'The packet arrived without a valid quality flag. Treated as unsafe: levels only, plans withheld.'],
+    FULL: [esc(_t7('s7_ban_full_t', '[OK] LIVE DATA — SAFE TO COPY TO AI')),
+      esc(_t7('s7_ban_full_s', 'Prices and buying/selling data are live (spot from Binance, futures from OKX).'))],
+    MANUAL: [esc(_t7('s7_ban_manual_t', '[OK] MANUAL REFRESH — SAFE TO COPY TO AI')),
+      esc(_t7('s7_ban_manual_s', 'Freshly captured using your Binance and OKX data.'))],
+    PARTIAL: [esc(_t7('s7_ban_part_t', '[WARN] PARTIAL DATA — SPOT LIVE, FUTURES MISSING')),
+      esc(_t7('s7_ban_part_s', 'Spot prices are live, so Strategies 2 and 3 work normally. Strategy 1 is limited until futures data reconnects.'))],
+    NONE: [esc(_t7('s7_ban_none_t', '[BLOCKED] DO NOT TRADE OR COPY TO AI YET')),
+      esc(_t7('s7_ban_none_s', 'Data failed to load. Wait for the next refresh or run update_now.py.'))],
+    UNKNOWN: [esc(_t7('s7_ban_unk_t', '[WARN] CHECKING DATA STATUS…')),
+      esc(_t7('s7_ban_unk_s', 'Waiting for the packet to finish loading.'))],
   };
   const [line1, line2] = BANNER[state];
   st.innerHTML = `<div class="b1">${line1}</div><div class="b2">${line2}</div>`;
@@ -2548,12 +2552,12 @@ function render(d) {
   const gap = (price !== null && resHi !== null && price !== 0) ? (resHi / price - 1) * 100 : null;
 
   if (suspended) {
-    $('quickStatus').innerHTML = `<span class="${state === 'PARTIAL' ? 'warn-txt' : 'dn'}">WITHHELD — DATA INCOMPLETE</span>`;
+    $('quickStatus').innerHTML = `<span class="${state === 'PARTIAL' ? 'warn-txt' : 'dn'}">${esc(_t7('s7_withheld', 'WITHHELD — DATA INCOMPLETE'))}</span>`;
   } else {
-    const buyLabel = bullSweep ? '<span class="up">BUY: ARMED</span>' : 'BUY: OFF';
+    const buyLabel = bullSweep ? `<span class="up">${esc(_t7('s7_buy_armed', 'BUY: ARMED'))}</span>` : esc(_t7('s7_buy_off', 'BUY: OFF'));
     const sellLabel = (gap !== null && gap <= 0)
-      ? '<span class="up">SELL: IN ZONE NOW</span>'
-      : gap !== null ? `SELL: WAIT (+${gap.toFixed(1)}%)` : 'SELL: NO ZONE';
+      ? `<span class="up">${esc(_t7('s7_sell_zone', 'SELL: IN ZONE NOW'))}</span>`
+      : gap !== null ? `${esc(_t7('s7_sell_wait', 'SELL: WAIT'))} (+${gap.toFixed(1)}%)` : esc(_t7('s7_sell_nozone', 'SELL: NO ZONE'));
     $('quickStatus').innerHTML = `${buyLabel} | ${sellLabel}`;
   }
 
@@ -2561,9 +2565,8 @@ function render(d) {
     const box = $('read'), el = $('readCard');
     el.className = 'card read ' + (suspended ? 'suspended' : '');
     if (suspended) {
-      box.innerHTML = `<div class="rrow"><span class="rkey">PLANS LOCKED</span><span class="rval">
-        <b>Withheld.</b> Futures buying/selling data is ${state === 'PARTIAL' ? 'yesterday\'s archive' : state === 'NONE' ? 'unavailable' : 'untrusted'},
-        so Strategy 1 rules forbid naming an entry, a stop, or a trade size. Check the live price map and Strategies 2 &amp; 3 below.</span></div>`;
+      box.innerHTML = `<div class="rrow"><span class="rkey">${esc(_t7('s7_plans_locked', 'PLANS LOCKED'))}</span><span class="rval">
+        ${esc(_t7('s7_withheld_msg', 'Withheld because live futures data is incomplete. Wait for the next automatic refresh.'))}</span></div>`;
       return;
     }
 
@@ -2794,14 +2797,16 @@ function render(d) {
 
 function paintAge() {
   if (!generated || isNaN(generated)) {
-    $('age').textContent = 'NO TIMESTAMP';
+    $('age').textContent = _t7('s7_no_ts', 'NO TIMESTAMP');
     $('age').className = 'bad';
     return;
   }
   const mins = Math.max(0, (Date.now() - generated.getTime()) / 60000);
   const h = mins / 60;
   const el = $('age');
-  el.textContent = h < 1 ? `${Math.round(mins)} MIN OLD` : `${h.toFixed(1)} H OLD`;
+  el.textContent = h < 1
+    ? _t7('s7_min_old', '{m} MIN OLD').replace('{m}', String(Math.round(mins)))
+    : _t7('s7_h_old', '{h} H OLD').replace('{h}', h.toFixed(1));
   el.className = h > 6 ? 'bad' : h > 1.5 ? 'warn' : '';
 }
 
@@ -2973,7 +2978,16 @@ function tickLiveClock07() {
     $('snapMeta07').textContent = `${pfx} ${hhmmUtc} / ${hhmmSgt} (${inPfx} ${waitLabel})`;
   }
 }
-window.onDeskLangChanged = () => { tickLiveClock07(); syncToggleLabel(); };
+window.onDeskLangChanged = () => {
+  tickLiveClock07();
+  syncToggleLabel();
+  paintAge();
+  if (lastPacket) {
+    paint(lastPacket);
+  } else {
+    renderGlance();
+  }
+};
 window.DeskI18n?.init();
 tickLiveClock07();
 setInterval(tickLiveClock07, 1000);

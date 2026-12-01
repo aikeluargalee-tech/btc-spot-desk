@@ -167,10 +167,11 @@ function renderSignalTab() {
   const mtL = STATE.context_overlays?.market_time_l;
   const mtCls = (mtL?.vol_cluster_active || mtL?.awake_state === "MON_GAP_RISK") ? "dn" : (mtL?.awake_state === "QUIET_THIN" ? "warn" : (mtL?.awake_state === "QUIET_EXEC" ? "up" : ""));
 
+  const tApp = (k, fb) => (window.DeskI18n ? window.DeskI18n.t(k, fb) : fb) || fb;
   $("signalSummary").innerHTML = `
     <div class="signal-head">
       <div class="big-num ${status === "LONG" ? "up" : status === "SHORT" ? "dn" : "warn"}">${esc(status)}</div>
-      <span class="badge ${stBadge}">${status === "FLAT" ? "NO FUTURES ENTRY" : esc(prop.entry_method || "FUTURES ACTIVE")}</span>
+      <span class="badge ${stBadge}">${status === "FLAT" ? esc(tApp("app_no_entry", "NO FUTURES ENTRY")) : esc(prop.entry_method || tApp("app_fut_active", "FUTURES ACTIVE"))}</span>
     </div>
     <p class="mut" style="margin:8px 0 4px;">Dominant 4H drivers: <b>${esc((reg.dominant_factors || []).join(" · ") || "—")}</b></p>
     <p class="mut" style="margin:0 0 6px;">1D Bias: <b>${esc(reg.daily_bias || "—")}</b> · Open Futures: <b>${(port.open_positions || []).length}/1</b> · Equity: <b>${usd(port.equity_usd, 2)}</b></p>
@@ -208,15 +209,15 @@ function renderSignalTab() {
           <div class="title">${c.id}. ${esc(c.rule)}</div>
           <div class="mut">${esc(c.detail)}</div>
         </div>
-        <span class="badge ${c.passed ? "up" : "dn"}">${c.passed ? "PASS" : "FAIL"}</span>
+        <span class="badge ${c.passed ? "up" : "dn"}">${esc(c.passed ? tApp("app_pass", "PASS") : tApp("app_fail", "FAIL"))}</span>
       </div>`
     )
     .join("");
 
   const rej = sig.rejection_reasons || [];
   $("rejectionBox").innerHTML = rej.length
-    ? `<div class="reject-box"><b class="dn">Futures Setup Rejected (${rej.length})</b><ul>${rej.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>`
-    : `<div class="mut" style="margin-top:8px;color:var(--up);">All 9 Version 4.0 futures qualification criteria satisfied.</div>`;
+    ? `<div class="reject-box"><b class="dn">${esc(tApp("app_rej_pfx", "Futures Setup Rejected"))} (${rej.length})</b><ul>${rej.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>`
+    : `<div class="mut" style="margin-top:8px;color:var(--up);">${esc(tApp("app_all9_ok", "All 9 Version 4.0 futures qualification criteria satisfied."))}</div>`;
 
   if (prop && prop.entry_price) {
     $("proposalKv").innerHTML = kv([
@@ -1429,7 +1430,7 @@ function getDeskModules() {
       badge: nmStatus,
       badgeCls: nmCls,
       purpose: tr("purp_news", "Track major US releases (CPI, PCE, FOMC) and market-moving BTC headlines."),
-      status: `${(nm.headlines || []).length} Headlines · Next USD: ${nextEvt}`,
+      status: `${(nm.headlines || []).length} ${tr("app_headlines", "Headlines")} · ${tr("app_next_usd", "Next USD:")} ${nextEvt}`,
       desc: tr("desc_news", "Curated BTC/macro feed, cross-asset pulse, ETF flow regime & USD event blackout calendar."),
     },
     regime: {

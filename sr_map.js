@@ -1317,10 +1317,10 @@ ${JSON.stringify(payload, null, 2)}
           <span class="badge">${escHtml(window.DeskI18n?.t("tap_expand", "TAP TO EXPAND") || "TAP TO EXPAND")}</span>
         </summary>
         <div class="srmap-guide-body">
-          <div><b>1. Read Block 1 First:</b> Look at the Decision Gate (<code>STAND ASIDE</code> / <code>REDUCED SIZE</code> / <code>ALIGNED</code>), why it says that, and the exact 4H candle closes needed.</div>
-          <div><b>2. Check Block 2 Filters:</b> Don't fight a Bear/RED ETF flow regime blindly; watch Coinbase Premium &amp; USD Macro Blackouts.</div>
-          <div><b>3. Block 3 Staircase + Magnets:</b> Ceilings sit above blue live BTC; Floors below. Avoid buying floors tagged <code>MAGNET BELOW</code> until they sweep &amp; reclaim (Trap #05).</div>
-          <div><b>4. Block 4–5 Plan &amp; Journal:</b> Keep <b>CMC Exact</b> separate from <b>Modeled</b> estimates, prefer <b>FRESH</b> pools, and log your 4H/1D outcomes below.</div>
+          <div>${escHtml(_tsr("sr_g_s1", "1. Read Block 1 First: Check the Decision Gate (STAND ASIDE / REDUCED SIZE / ALIGNED), why it says that, and the exact 4H closes needed."))}</div>
+          <div>${escHtml(_tsr("sr_g_s2", "2. Check Block 2 Filters: Don't fight a Bear/RED ETF flow regime blindly; watch Coinbase Premium & USD Macro Blackouts."))}</div>
+          <div>${escHtml(_tsr("sr_g_s3", "3. Block 3 Staircase + Magnets: Ceilings sit above live BTC; Floors below. Wait for sweep & reclaim on MAGNET BELOW floors (Trap #05)."))}</div>
+          <div>${escHtml(_tsr("sr_g_s4", "4. Block 4–5 Plan & Journal: Keep CMC Exact separate from Modeled estimates, prefer FRESH pools, and log your 4H/1D outcomes below."))}</div>
         </div>
       </details>
 
@@ -1344,7 +1344,7 @@ ${JSON.stringify(payload, null, 2)}
       <div class="card">
         <div class="srmap-sec-head" style="margin-bottom:8px;">
           <div>
-            <h2>Block 3 · Unified Structural Price Staircase (1W · 1D · 4H · 1H)</h2>
+            <h2>${escHtml(_tsr("sr_b3_h", "Block 3 · Unified Structural Price Staircase (1W · 1D · 4H · 1H)"))}</h2>
             <div class="mut">Top ceilings above live BTC and top floors below live BTC · Automatically merges Multi-TF Confluence zones.${CORE_LIVE_SR ? " (" + escHtml(CORE_LIVE_SR.source) + ")" : ""}</div>
             ${CORE_LIVE_ERROR ? `<div style="color:var(--dn);font-size:11px;margin-top:3px;">${escHtml(CORE_LIVE_ERROR)}</div>` : ""}
           </div>

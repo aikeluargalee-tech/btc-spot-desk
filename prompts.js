@@ -206,7 +206,7 @@ D. EXECUTIVE SUMMARY
               <span class="badge part-a-badge">PART A</span>
               <h2 class="regime-part-title-dark">${escHtml(tr("pa_prompts_title", "Which AI Prompt Should I Use?"))}</h2>
             </div>
-            <span class="badge up">${DESK_PROMPTS.length} PROMPT${DESK_PROMPTS.length === 1 ? "" : "S"} READY</span>
+            <span class="badge up">${DESK_PROMPTS.length} ${escHtml(DESK_PROMPTS.length === 1 ? tr("pr_ready_s", "PROMPT READY") : tr("pr_ready_p", "PROMPTS READY"))}</span>
           </div>
           <p class="regime-part-sub">${escHtml(tr("pa_prompts_sub", "Platform guide only — each prompt stamps live UTC + SGT time automatically when copied."))}</p>
         </div>
@@ -269,7 +269,7 @@ D. EXECUTIVE SUMMARY
                 ${categories
                   .map((cat) => {
                     const n = cat === "ALL" ? DESK_PROMPTS.length : DESK_PROMPTS.filter((p) => p.category === cat).length;
-                    const label = cat === "ALL" ? `All (${n})` : `${cat} (${n})`;
+                    const label = cat === "ALL" ? `${tr("pr_all_cat", "ALL")} (${n})` : `${cat} (${n})`;
                     const on = ACTIVE_CAT === cat ? " active" : "";
                     return `<button type="button" class="tab-btn${on}" data-prompt-cat="${escHtml(cat)}">${escHtml(label)}</button>`;
                   })

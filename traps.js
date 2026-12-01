@@ -761,17 +761,20 @@ ${JSON.stringify(packet, null, 2)}
     const tlCls = tl.color === "RED" ? "dn" : tl.color === "GREEN" ? "up" : "warn";
     const placeholderPrice = scan.refEntry ? Math.round(scan.refEntry) : 60000;
 
+    const tr5 = (k, fb) => (window.DeskI18n ? window.DeskI18n.t(k, fb) : fb) || fb;
+    const activeBadgeWord = radar.activeIds.length === 1 ? tr5("tr5_act_s", "ACTIVE TRAP") : tr5("tr5_act_p", "ACTIVE TRAPS");
+
     return `
       <div class="card trap-tl-card ${tl.color}">
         <div class="trap-tl-head">
           <div>
-            <div class="trap-kicker">LIVE SPOT TRAFFIC LIGHT &amp; TODAY'S ACTIVE TRAPS</div>
-            <div class="trap-tl-title">Phase 1 Environment: <span class="badge ${tlCls}">${escHtml(tl.label)}</span></div>
+            <div class="trap-kicker">${escHtml(tr5("tr5_kicker", "LIVE SPOT TRAFFIC LIGHT & TODAY'S ACTIVE TRAPS"))}</div>
+            <div class="trap-tl-title">${escHtml(tr5("tr5_env", "Phase 1 Environment:"))} <span class="badge ${tlCls}">${escHtml(tl.label)}</span></div>
             <div class="mut" style="margin-top:4px;">${escHtml(tl.summary)}</div>
           </div>
           <div class="trap-tl-counts">
-            <span class="badge dn">${radar.activeIds.length} ACTIVE TRAP${radar.activeIds.length === 1 ? "" : "S"}</span>
-            <span class="badge warn">${radar.watchIds.length} WATCH</span>
+            <span class="badge dn">${radar.activeIds.length} ${escHtml(activeBadgeWord)}</span>
+            <span class="badge warn">${radar.watchIds.length} ${escHtml(tr5("tr5_watch", "WATCH"))}</span>
           </div>
         </div>
         ${
@@ -789,13 +792,13 @@ ${JSON.stringify(packet, null, 2)}
                         </div>
                         <div class="trap-rc-title">${escHtml(it.short_title)}</div>
                         <div class="trap-rc-reason">${escHtml(al.reason)}</div>
-                        <div class="trap-rc-link">Read defense guide &rarr;</div>
+                        <div class="trap-rc-link">${escHtml(tr5("tr5_read_guide", "Read defense guide →"))}</div>
                       </button>
                     `;
                   })
                   .join("")}
               </div>`
-            : `<p class="mut" style="margin:8px 0 0;">No acute live traps firing right now — still verify candle closes &amp; structure before acting.</p>`
+            : `<p class="mut" style="margin:8px 0 0;">${escHtml(tr5("tr5_none_acute", "No acute live traps firing right now — still verify candle closes & structure before acting."))}</p>`
         }
       </div>
 
@@ -968,7 +971,7 @@ ${JSON.stringify(packet, null, 2)}
                 <div class="trap-card-row"><b>Defense:</b> ${formatInlineMd(it.key_defense)}</div>
                 <div class="trap-card-foot">
                   <span>Regimes: ${(it.regime_risk || []).join(" / ")}</span>
-                  <span class="trap-read-cta">Open guide &rarr;</span>
+                  <span class="trap-read-cta">${escHtml((window.DeskI18n ? window.DeskI18n.t("tr5_open_guide", "Open guide →") : "Open guide →"))}</span>
                 </div>
               </button>
             `;
@@ -983,9 +986,10 @@ ${JSON.stringify(packet, null, 2)}
       return renderReaderView(SELECTED_ID, radar);
     }
 
+    const tr5 = (k, fb) => (window.DeskI18n ? window.DeskI18n.t(k, fb) : fb) || fb;
     const filterBtns = [
-      { key: "ALL", label: `ALL (${(BUNDLE?.items || []).length})` },
-      { key: "ACTIVE", label: `ACTIVE NOW (${radar.activeIds.length + radar.watchIds.length})` },
+      { key: "ALL", label: `${tr5("tr5_all", "ALL")} (${(BUNDLE?.items || []).length})` },
+      { key: "ACTIVE", label: `${tr5("tr5_active_now", "ACTIVE NOW")} (${radar.activeIds.length + radar.watchIds.length})` },
       ...(BUNDLE?.pillars || []).map((p) => ({ key: p.key, label: `${p.short_label} (${p.count})` })),
     ];
 
@@ -997,7 +1001,7 @@ ${JSON.stringify(packet, null, 2)}
               .map((b) => `<button type="button" class="tab-btn ${PILLAR_FILTER === b.key ? "active" : ""}" data-trap-pillar="${escHtml(b.key)}">${escHtml(b.label)}</button>`)
               .join("")}
           </div>
-          <input type="search" id="trapSearchInput" class="trap-search-input" placeholder="Search traps, ETF, RSI, heatmap, weekend..." value="${escHtml(SEARCH_QUERY)}">
+          <input type="search" id="trapSearchInput" class="trap-search-input" placeholder="${escHtml(tr5("tr5_search_ph", "Search traps, ETF, RSI, heatmap, weekend..."))}" value="${escHtml(SEARCH_QUERY)}">
         </div>
       </div>
       <div id="trapLibGridHost">${renderLibraryCardsHtml(radar)}</div>
@@ -1102,17 +1106,17 @@ ${JSON.stringify(packet, null, 2)}
     const activeList = mapIds(radar.activeIds);
     const watchList = mapIds(radar.watchIds);
     const tr = (k, fb) => (window.DeskI18n ? window.DeskI18n.t(k, fb) : fb) || fb;
-    const activeNames = activeList.slice(0, 2).map((t) => `#${t.id} ${t.title}`).join(", ") || "None triggered";
-    const watchNames = watchList.slice(0, 2).map((t) => `#${t.id} ${t.title}`).join(", ") || "None on watch";
+    const activeNames = activeList.slice(0, 2).map((t) => `#${t.id} ${t.title}`).join(", ") || tr("tr5_none_trig", "None triggered");
+    const watchNames = watchList.slice(0, 2).map((t) => `#${t.id} ${t.title}`).join(", ") || tr("tr5_none_watch", "None on watch");
     const leadTitle = activeList.length > 0
-      ? `${activeList.length} Market Trap(s) Active — Slow Down`
+      ? tr("tr5_lead_act", "{n} Market Trap(s) Active — Slow Down").replace("{n}", String(activeList.length))
       : watchList.length > 0
-        ? `${watchList.length} Caution Watch(es) — Stay Selective`
-        : "No Major Market Traps Triggered";
+        ? tr("tr5_lead_watch", "{n} Caution Watch(es) — Stay Selective").replace("{n}", String(watchList.length))
+        : tr("tr5_lead_ok", "No Major Market Traps Triggered");
     const leadBody = activeList.length > 0
       ? `${tr("tr_warn_pfx", "Active warning(s):")} ${activeNames}. ${tr("tr_warn_sfx", "Double-check your entry in Part C before buying or selling.")}`
       : watchList.length > 0
-        ? `Watchlist item(s): ${watchNames}. Avoid rushing into mid-range entries.`
+        ? `${tr("tr5_watch_pfx", "Watchlist item(s):")} ${watchNames}. ${tr("tr5_watch_sfx", "Avoid rushing into mid-range entries.")}`
         : tr("tr_clear_body", "Live trap rules show normal conditions. Still use the Part C scanner before placing any order.");
 
     host.innerHTML = `
@@ -1133,18 +1137,18 @@ ${JSON.stringify(packet, null, 2)}
           </div>
           <div class="grid-3">
             <div class="stat">
-              <div class="k" style="font-size:12px;">Trap Traffic Light</div>
+              <div class="k" style="font-size:12px;">${escHtml(tr("tr5_tl_k", "Trap Traffic Light"))}</div>
               <div class="v" style="font-size:12px;">${escHtml(tl.color)} (${escHtml(tl.label || "Status")})</div>
-              <div class="hint" style="font-size:12px;">Market Safety Gate</div>
+              <div class="hint" style="font-size:12px;">${escHtml(tr("tr5_tl_hint", "Market Safety Gate"))}</div>
             </div>
             <div class="stat">
-              <div class="k" style="font-size:12px;">Active Traps Now</div>
-              <div class="v" style="font-size:12px;">${activeList.length} Triggered</div>
+              <div class="k" style="font-size:12px;">${escHtml(tr("tr5_act_k", "Active Traps Now"))}</div>
+              <div class="v" style="font-size:12px;">${activeList.length} ${escHtml(tr("tr5_trig", "Triggered"))}</div>
               <div class="hint" style="font-size:12px;">${escHtml(activeNames)}</div>
             </div>
             <div class="stat">
-              <div class="k" style="font-size:12px;">Caution Watchlist</div>
-              <div class="v" style="font-size:12px;">${watchList.length} On Watch</div>
+              <div class="k" style="font-size:12px;">${escHtml(tr("tr5_watch_k", "Caution Watchlist"))}</div>
+              <div class="v" style="font-size:12px;">${watchList.length} ${escHtml(tr("tr5_on_watch", "On Watch"))}</div>
               <div class="hint" style="font-size:12px;">${escHtml(watchNames)}</div>
             </div>
           </div>
@@ -1182,7 +1186,7 @@ ${JSON.stringify(packet, null, 2)}
               <button type="button" class="tab-btn ${MODE === "library" ? "active" : ""}" data-trap-mode="library">${escHtml(tr("tr_mode_lib", "2. Field Guide Library (16 Traps + B1)"))}</button>
             </div>
             <button type="button" class="btn ${GUARDRAILS_OPEN ? "btn-primary" : ""}" id="btnToggleGuardrails">
-              ${GUARDRAILS_OPEN ? "Hide" : "Show"} 7 Trading Guardrails
+              ${escHtml(GUARDRAILS_OPEN ? tr("tr5_hide_gr", "Hide 7 Trading Guardrails") : tr("tr5_show_gr", "Show 7 Trading Guardrails"))}
             </button>
           </div>
           ${renderGuardrailsDrawer()}
