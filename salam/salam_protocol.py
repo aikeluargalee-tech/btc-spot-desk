@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Salam Data Packet Protocol (SDPP) v1.7 — single file, standard library only.
+"""Salam Data Packet Protocol (SDPP) v1.7.1 — single file, standard library only.
 
 Fetch -> compute -> write SALAM_DATA_HUB.md. No state, no database, no dependencies.
 
@@ -19,13 +19,21 @@ from __future__ import annotations
 import argparse
 import bisect
 import enum
+import hashlib
 import json
 import math
+import os
+import pathlib
 import sys
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
+
+VERSION = "v1.7.1"
+BUILD_ID = "2026-12-02-r7-settled-etf"
+FAPI_TIMEOUT_DEFAULT = float(os.environ.get("FAPI_TIMEOUT", "5") or "5")
 
 SPOT = "https://data-api.binance.vision/api/v3"
 FAPI = "https://fapi.binance.com"
@@ -165,16 +173,17 @@ def perp_cvd_from_dump(days_back: int = 3, fetch=None):
 
 def safe(fn, label: str):
     """Run a fetch, return (value, None) or (None, reason). Never raises."""
+    t0 = time.monotonic()
     try:
         return fn(), None
     except urllib.error.HTTPError as e:
-        return None, f"{label} HTTP {e.code}"
+        return None, f"{label} HTTP {e.code} ({time.monotonic() - t0:.1f}s)"
     except urllib.error.URLError as e:
-        return None, f"{label} unreachable ({e.reason})"
+        return None, f"{label} unreachable ({e.reason}, {time.monotonic() - t0:.1f}s)"
     except (ValueError, KeyError, IndexError, TypeError) as e:
-        return None, f"{label} parse error ({type(e).__name__})"
+        return None, f"{label} parse error ({type(e).__name__}, {time.monotonic() - t0:.1f}s)"
     except Exception as e:                                    # noqa: BLE001
-        return None, f"{label} failed ({type(e).__name__})"
+        return None, f"{label} failed ({type(e).__name__}, {time.monotonic() - t0:.1f}s)"
 
 
 # ─────────────────────────────── indicators ───────────────────────────────
@@ -457,14 +466,14 @@ def _num(cell: str):
     return -v if neg else v
 
 
-def etf_flows():
-    """Farside table. A day counts only when its Total cell parses as a number.
+def etf_flows(fetch_html=None, today_utc=None):
+    """Farside table. Counts only completed settled sessions in 5D/20D windows.
 
-    The newest row is often still filling even when its Total is present, so both the
-    newest numeric day and the last completed day are reported.
+    The newest row is often still filling (0.0) on today's UTC date, so we still
+    display it as settling 1D context while excluding it from 5D/20D settled sums.
     """
     import re
-    html = get_text(FARSIDE)
+    html = fetch_html() if fetch_html else get_text(FARSIDE)
     trs = re.findall(r"<tr[^>]*>(.*?)</tr>", html, re.S)
     cells_of = lambda tr: [re.sub(r"<[^>]+>", "", c).replace("&nbsp;", " ").strip()
                            for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S)]
@@ -493,20 +502,25 @@ def etf_flows():
     if not rows:
         raise ValueError("no settled rows parsed")
     rows.sort()
-    today = datetime.now(timezone.utc).date()
+    today = today_utc or datetime.now(timezone.utc).date()
     y, mo, d = rows[-1][0]
     newest_is_today = (y, mo, d) == (today.year, today.month, today.day)
-    prev = rows[-1] if not newest_is_today else (rows[-2] if len(rows) > 1 else rows[-1])
-    last5 = rows[-5:]
+    settled_rows = rows[:-1] if (newest_is_today and len(rows) > 1) else rows
+    prev = settled_rows[-1]
+    last5 = settled_rows[-5:]
+    last20 = settled_rows[-20:]
+    month_name = {v: k for k, v in MONTHS.items()}
+    fmt_d = lambda ymd: f"{ymd[2]} {month_name[ymd[1]]} {ymd[0]}"
     return {
-        "latest_date": f"{d} {[k for k, v in MONTHS.items() if v == mo][0]} {y}",
+        "latest_date": fmt_d(rows[-1][0]),
         "one_day_m": rows[-1][1],
         "one_day_settling": newest_is_today,
-        "prev_date": f"{prev[0][2]} {[k for k, v in MONTHS.items() if v == prev[0][1]][0]} {prev[0][0]}",
+        "prev_date": fmt_d(prev[0]),
         "prev_day_m": prev[1],
-        "five_day_m": sum(v for _, v in last5),
+        "five_day_m": round(sum(v for _, v in last5), 2),
         "five_day_days": len(last5),
-        "twenty_day_m": sum(v for _, v in rows[-20:]) if len(rows) >= 20 else None,
+        "last5_rows": [{"date": fmt_d(ymd), "usd_m": round(val, 2)} for ymd, val in last5],
+        "twenty_day_m": round(sum(v for _, v in last20), 2) if len(last20) >= 20 else None,
     }
 
 
@@ -1023,7 +1037,8 @@ def sleeve2_ttm_squeeze(d1: list[dict]) -> dict:
 
 
 # ─────────────────────────────── collection ───────────────────────────────
-def collect() -> tuple[dict, list[str]]:
+def collect(fapi_timeout: float | None = None) -> tuple[dict, list[str]]:
+    fto = FAPI_TIMEOUT_DEFAULT if fapi_timeout is None else float(fapi_timeout)
     now_ms = datetime.now(timezone.utc).timestamp() * 1000
     jobs = {
         "d1": f"{SPOT}/klines?symbol=BTCUSDT&interval=1d&limit={MACRO_LOOKBACK}",
@@ -1042,7 +1057,7 @@ def collect() -> tuple[dict, list[str]]:
     problems: list[str] = []
     with ThreadPoolExecutor(max_workers=8) as pool:
         futures = {
-            k: pool.submit(safe, (lambda u=u: get_json(u, timeout=5 if u.startswith(FAPI) else 12)), k)
+            k: pool.submit(safe, (lambda u=u: get_json(u, timeout=fto if u.startswith(FAPI) else 12)), k)
             for k, u in jobs.items()
         }
         futures["etf"] = pool.submit(safe, etf_flows, "etf")
@@ -1491,7 +1506,7 @@ def render(a: dict) -> str:
           "ARCHIVE": "[BIN-DUMP]"}.get(a.get("perp_src"), "[UNAVAILABLE]")
 
     L: list[str] = []
-    L.append("# SALAM PRO MAX DATA HUB v1.7")
+    L.append(f"# SALAM PRO MAX DATA HUB {VERSION} ({BUILD_ID})")
     PT = "[BIN-CLOSE 1D]" if a.get("price_src") == "CLOSE-1D" else "[BIN]"
     sc = a.get("spot_check") or {}
     sc_txt = ""
@@ -1669,9 +1684,11 @@ def render(a: dict) -> str:
     L.append("## 5. MACRO VETO INPUTS")
     if etf:
         _settled = "settling" if etf.get("one_day_settling") else "settled"
+        _rows5 = etf.get("last5_rows") or []
+        _rng5 = f" ({_rows5[0]['date']}–{_rows5[-1]['date']})" if _rows5 else ""
         L.append(f"*   **ETF Net Flow:** 1D: ${etf['one_day_m']:,.1f}M "
                  f"({etf['latest_date']}, {_settled})"
-                 f" | 5D: ${etf['five_day_m']:,.1f}M")
+                 f" | 5D settled: ${etf['five_day_m']:,.1f}M{_rng5}")
     else:
         L.append("*   **ETF Net Flow:** UNAVAILABLE (Farside unreachable or no settled row)")
     okx_src = fh_src == "OKX"
@@ -2485,6 +2502,23 @@ def selftest() -> int:
           and "Binding Arithmetic" not in _sc_part
           and "Execution Rules" not in _sc_part)
 
+    # R7 regression: newest row on today's UTC date with 0.0 must be excluded from 5D settled window
+    _fake_etf_html = """<table>
+      <tr><th>Date</th><th>Total</th></tr>
+      <tr><td>23 Nov 2026</td><td>-569.7</td></tr>
+      <tr><td>24 Nov 2026</td><td>-231.4</td></tr>
+      <tr><td>25 Nov 2026</td><td>-453.0</td></tr>
+      <tr><td>27 Nov 2026</td><td>-389.0</td></tr>
+      <tr><td>30 Nov 2026</td><td>-423.5</td></tr>
+      <tr><td>1 Dec 2026</td><td>0.0</td></tr>
+    </table>"""
+    _etf_r7 = etf_flows(fetch_html=lambda: _fake_etf_html, today_utc=datetime(2026, 12, 1, tzinfo=timezone.utc).date())
+    check("R7: 5D ETF excludes still-filling today row (0.0)",
+          _etf_r7["one_day_settling"] is True
+          and _etf_r7["five_day_days"] == 5
+          and abs(_etf_r7["five_day_m"] - (-2066.6)) < 0.01
+          and all(r["date"] != "1 Dec 2026" for r in _etf_r7["last5_rows"]))
+
     print("live")
     try:
         binance = float(get_json(f"{SPOT}/ticker/price?symbol=BTCUSDT")["price"])
@@ -2510,11 +2544,27 @@ def selftest() -> int:
     return 0 if not fails else 1
 
 
+def _script_sha256_short() -> str:
+    return hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()[:12]
+
+
+def _atomic_write_text(path: pathlib.Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+    with tmp.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, path)
+
+
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Salam Data Packet Protocol v1.0")
+    ap = argparse.ArgumentParser(description=f"Salam Data Packet Protocol {VERSION} ({BUILD_ID})")
     ap.add_argument("--out", default=".", help="output directory (default: current)")
     ap.add_argument("--stdout", action="store_true", help="print instead of writing")
     ap.add_argument("--json", action="store_true", help="also write SALAM_DATA_HUB.json")
+    ap.add_argument("--verdict-out", default=None, help="optional path to write canonical verdict stub JSON")
+    ap.add_argument("--fapi-timeout", type=float, default=None, help="Binance Futures timeout in seconds (default: FAPI_TIMEOUT env or 5)")
     ap.add_argument("--check", action="store_true", help="endpoint health only")
     ap.add_argument("--selftest", action="store_true", help="assert maths + cross-venue agreement")
     ap.add_argument("--manual", default=None,
@@ -2525,7 +2575,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.selftest:
         return selftest()
 
-    data, problems = collect()
+    data, problems = collect(fapi_timeout=args.fapi_timeout)
     if args.check:
         rows = len(data["d1"])
         print(f"closed 1D bars: {rows} | 4H: {len(data['h4'])} | 1H: {len(data['h1'])} | "
@@ -2537,6 +2587,8 @@ def main(argv: list[str] | None = None) -> int:
 
     a = analyse(data)
     _g = datetime.now(timezone.utc)
+    a["protocol_version"] = VERSION
+    a["build_id"] = BUILD_ID
     a["generated_at_utc"] = _g.strftime("%Y-%m-%dT%H:%M:%SZ")
     a["generated_at_sgt"] = (_g + timedelta(hours=8)).strftime("%Y-%m-%dT%H:%M:%S+08:00")
     man, man_ok = parse_manual(args.manual)
@@ -2555,16 +2607,38 @@ def main(argv: list[str] | None = None) -> int:
     if args.stdout:
         sys.stdout.write(md)
     else:
-        import pathlib
         out = pathlib.Path(args.out)
-        out.mkdir(parents=True, exist_ok=True)
         path = out / "SALAM_DATA_HUB.md"
-        path.write_text(md, encoding="utf-8")
+        _atomic_write_text(path, md)
         print(f"wrote {path}  ({len(md):,} chars)")
         if args.json:
             jp = out / "SALAM_DATA_HUB.json"
-            jp.write_text(json.dumps(a, indent=1, default=str), encoding="utf-8")
+            _atomic_write_text(jp, json.dumps(a, indent=1, default=str))
             print(f"wrote {jp}")
+    if args.verdict_out:
+        vp = pathlib.Path(args.verdict_out)
+        s1_st = (a.get("sleeve1") or {}).get("state") or {}
+        s2_st = (a.get("sleeve2") or {}).get("state") or {}
+        stub = {
+            "schema_version": "1.0",
+            "module": "07_three_strategies",
+            "protocol_version": VERSION,
+            "build_id": BUILD_ID,
+            "script_sha256": _script_sha256_short(),
+            "saved_at_utc": a["generated_at_utc"],
+            "generated_at_sgt": a["generated_at_sgt"],
+            "btc_price": a.get("price"),
+            "verdict": {
+                "exec_state": a["exec_state"],
+                "s1_sweep_flag": (a.get("sweep") or {}).get("flag"),
+                "s2_raw_signal": s1_st.get("raw_signal"),
+                "s2_flipped": bool(s1_st.get("flipped_on_last_bar")),
+                "s3_raw_signal": s2_st.get("raw_signal"),
+                "s3_flipped": bool(s2_st.get("flipped_on_last_bar")),
+            },
+        }
+        _atomic_write_text(vp, json.dumps(stub, indent=2, default=str))
+        print(f"wrote {vp}")
     for p in a.get("problems", []):
         print(f"  ! {p}", file=sys.stderr)
     return 0

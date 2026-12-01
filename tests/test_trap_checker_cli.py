@@ -114,6 +114,13 @@ class TestTrapCheckerCli(unittest.TestCase):
         r4 = tc.evaluate_live_radar(s4)
         self.assertEqual(r4["alerts_by_id"]["trap_12"]["status"], "ACTIVE")
 
+        # R1 / R4: Slow 5D ETF bleed (-400M) + positive 1D (+20M) + healthy basis (+6%) -> WATCH (never silent)
+        s5 = _base_state()
+        s5["spot_magnet"]["metrics"]["futures_basis_annualized_pct"] = 6.0
+        s5["etf"] = {"sum5_usd_m": -400.0, "latest_usd_m": 20.0, "latest_date": "1 Dec"}
+        r5 = tc.evaluate_live_radar(s5)
+        self.assertEqual(r5["alerts_by_id"]["trap_12"]["status"], "WATCH")
+
     def test_scan_user_decision_math_and_text(self):
         s = _base_state()
         scan = tc.scan_user_decision(
@@ -138,10 +145,12 @@ class TestTrapCheckerCli(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             sp = Path(tmp) / "state.json"
             op = Path(tmp) / "traps_out.json"
+            vp = Path(tmp) / "last_trap_verdict.json"
             sp.write_text(json.dumps(s), encoding="utf-8")
             rc = tc.main([
                 "--state-file", str(sp),
                 "--output", str(op),
+                "--verdict-out", str(vp),
                 "--action", "SELL_TRIM",
                 "--entry", "60000",
                 "--trap-id", "05",
@@ -151,6 +160,10 @@ class TestTrapCheckerCli(unittest.TestCase):
             self.assertEqual(out["summary"]["traffic_light_color"], "AMBER")
             self.assertEqual(out["trap_guide"]["id"], "trap_05")
             self.assertIsNotNone(out["decision_scan"])
+            vstub = json.loads(vp.read_text(encoding="utf-8"))
+            self.assertTrue(vstub["saved_at_utc"])
+            self.assertTrue(vstub["generated_at_sgt"])
+            self.assertEqual(vstub["verdict"]["traffic_light_color"], "AMBER")
 
 
 if __name__ == "__main__":

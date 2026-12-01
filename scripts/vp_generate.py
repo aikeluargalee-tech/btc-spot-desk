@@ -5,12 +5,13 @@ Computes 168h Value Area (POC/VAH/VAL), HVN/LVN, ADX(14), developing POC,
 spot/perp order-flow metrics, 6-verdict scoring, and verdict-matched setups.
 """
 import argparse
+import hashlib
 import json
 import os
 import tempfile
 import time
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 BIN_STEP = 50
 NOISE_BUFFER = 50  # $50 or 0.05% of price — whichever larger
@@ -941,6 +942,7 @@ def compute_size_recommendation(verdict):
 def main():
     parser = argparse.ArgumentParser(description="Generate Volume Profile V3.1 JSON payload.")
     parser.add_argument("--output", default=DEFAULT_OUTPUT, help="Output path for vp_card.json")
+    parser.add_argument("--verdict-out", default=None, help="Optional path to write canonical verdict stub JSON")
     parser.add_argument("--state-file", default=STATE_FILE, help="State path for developing POC snapshots")
     args = parser.parse_args()
 
@@ -992,7 +994,9 @@ def main():
     chart_bins = classify_bin_types(bins, poc, vah, val, hvns, lvns)
     max_volume = max((b["volume"] for b in chart_bins), default=0)
 
-    now_iso = datetime.now(timezone.utc).isoformat()
+    now_dt = datetime.now(timezone.utc)
+    now_iso = now_dt.isoformat()
+    sgt_iso = (now_dt + timedelta(hours=8)).strftime("%Y-%m-%dT%H:%M:%S+08:00")
     output = {
         "schema_version": "3.1",
         "vp_card": {
@@ -1052,6 +1056,31 @@ def main():
     with open(tmp_path, "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2)
     os.replace(tmp_path, out_path)
+
+    if args.verdict_out:
+        v_path = os.path.abspath(args.verdict_out)
+        os.makedirs(os.path.dirname(v_path), exist_ok=True)
+        with open(__file__, "rb") as sf:
+            sha12 = hashlib.sha256(sf.read()).hexdigest()[:12]
+        stub = {
+            "schema_version": "1.0",
+            "module": "09_volume_profile_v31",
+            "saved_at_utc": now_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "generated_at_sgt": sgt_iso,
+            "script_sha256": sha12,
+            "btc_price": round(btc_price),
+            "verdict": {
+                "verdict": verdict["verdict"],
+                "confidence": verdict["confidence"],
+                "shape": shape,
+                "size_recommendation": size_rec,
+                "price_location": verdict.get("price_location"),
+            },
+        }
+        v_tmp = v_path + ".tmp"
+        with open(v_tmp, "w", encoding="utf-8") as vf:
+            json.dump(stub, vf, indent=2)
+        os.replace(v_tmp, v_path)
 
     print(f"\n✓ Written to {out_path}")
     print(f"  Verdict: {verdict['verdict']} ({verdict['confidence']}% confidence) | Size: {size_rec}")

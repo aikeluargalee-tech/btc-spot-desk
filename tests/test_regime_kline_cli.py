@@ -89,8 +89,15 @@ class TestRegimeKlineCli(unittest.TestCase):
         ress = card["structural_levels"]["nearest_resistances"]
         self.assertTrue(all(s["kind"] != "resistance" for s in sups))
         self.assertTrue(all(r["kind"] != "support" for r in ress))
-        self.assertEqual([s["price"] for s in sups], [59400.0, 58900.0, 55000.0])
-        self.assertEqual([r["price"] for r in ress], [60700.0, 61500.0, 69000.0])
+        # R2: Crossed levels below/above spot are reclassified with provenance, never dropped
+        self.assertEqual([s["price"] for s in sups], [60400.0, 59400.0, 58900.0, 55000.0])
+        self.assertEqual(sups[0]["kind"], "support_flipped")
+        self.assertEqual(sups[0]["original_kind"], "resistance")
+        self.assertTrue(sups[0]["reclaimed"])
+        self.assertEqual([r["price"] for r in ress], [60700.0, 61200.0, 61500.0, 69000.0])
+        self.assertEqual(ress[1]["kind"], "resistance_flipped")
+        self.assertEqual(ress[1]["original_kind"], "support")
+        self.assertTrue(ress[1]["broken"])
 
     def test_state_file_cli_roundtrip(self):
         fake_state = {
@@ -109,12 +116,17 @@ class TestRegimeKlineCli(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             state_path = Path(tmp) / "state.json"
             out_path = Path(tmp) / "out.json"
+            verdict_path = Path(tmp) / "last_regime_verdict.json"
             state_path.write_text(json.dumps(fake_state), encoding="utf-8")
-            rc = rk.main(["--state-file", str(state_path), "--output", str(out_path)])
+            rc = rk.main(["--state-file", str(state_path), "--output", str(out_path), "--verdict-out", str(verdict_path)])
             self.assertEqual(rc, 0)
             out = json.loads(out_path.read_text(encoding="utf-8"))
             self.assertEqual(out["summary"]["regime_code"], "R3")
             self.assertEqual(out["btc_price"], 61000.0)
+            vstub = json.loads(verdict_path.read_text(encoding="utf-8"))
+            self.assertTrue(vstub["saved_at_utc"])
+            self.assertTrue(vstub["generated_at_sgt"])
+            self.assertEqual(vstub["verdict"]["regime_code"], "R3")
 
 
 if __name__ == "__main__":

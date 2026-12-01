@@ -7,6 +7,29 @@ from typing import Any
 from .indicators import atr, detect_execution_confirmation, swing_pivots, volume_profile
 
 
+def compute_mtf_volume_profiles(market_data: dict[str, Any]) -> dict[str, float]:
+    """Compute canonical 30D (1D bars, $100 bins) and 7D (1H/4H bars, $50 bins) Value Areas."""
+    klines = market_data.get("klines") or {}
+    d1 = klines.get("1d") or []
+    h4 = klines.get("4h") or []
+    h1 = klines.get("1h") or []
+    out: dict[str, float] = {}
+
+    vp30 = volume_profile(d1[-30:], bin_width=100.0) if d1 else None
+    if vp30:
+        out["30D VPOC"] = vp30["poc"]
+        out["30D VAH"] = vp30["vah"]
+        out["30D VAL"] = vp30["val"]
+
+    vp7_src = h1[-168:] if len(h1) >= 24 else h4[-42:]
+    vp7 = volume_profile(vp7_src, bin_width=50.0) if vp7_src else None
+    if vp7:
+        out["7D VPOC"] = vp7["poc"]
+        out["7D VAH"] = vp7["vah"]
+        out["7D VAL"] = vp7["val"]
+    return out
+
+
 def identify_structural_levels(market_data: dict[str, Any]) -> list[dict[str, Any]]:
     """Extract 4H and daily structural levels from closed candles."""
     d1 = market_data["klines"]["1d"]
@@ -35,18 +58,15 @@ def identify_structural_levels(market_data: dict[str, Any]) -> list[dict[str, An
     for idx, sl in enumerate(h4_lo[-3:], 1):
         levels.append({"price": round(sl["price"], 1), "label": f"4H Swing Low #{idx}", "kind": "support"})
 
-    vp = volume_profile(d1[-30:], bin_width=100.0)
-    if vp:
-        levels.append({"price": vp["poc"], "label": "30D VPOC", "kind": "volume"})
-        levels.append({"price": vp["vah"], "label": "30D VAH", "kind": "volume"})
-        levels.append({"price": vp["val"], "label": "30D VAL", "kind": "volume"})
-
-    h1 = market_data["klines"].get("1h") or []
-    vp_7d = volume_profile(h1[-168:] if len(h1) >= 24 else h4[-42:], bin_width=50.0)
-    if vp_7d:
-        levels.append({"price": vp_7d["poc"], "label": "7D Tactical VPOC", "kind": "volume"})
-        levels.append({"price": vp_7d["vah"], "label": "7D VAH", "kind": "volume"})
-        levels.append({"price": vp_7d["val"], "label": "7D VAL", "kind": "volume"})
+    mtf_vp = compute_mtf_volume_profiles(market_data)
+    if "30D VPOC" in mtf_vp:
+        levels.append({"price": mtf_vp["30D VPOC"], "label": "30D VPOC", "kind": "volume"})
+        levels.append({"price": mtf_vp["30D VAH"], "label": "30D VAH", "kind": "volume"})
+        levels.append({"price": mtf_vp["30D VAL"], "label": "30D VAL", "kind": "volume"})
+    if "7D VPOC" in mtf_vp:
+        levels.append({"price": mtf_vp["7D VPOC"], "label": "7D Tactical VPOC", "kind": "volume"})
+        levels.append({"price": mtf_vp["7D VAH"], "label": "7D VAH", "kind": "volume"})
+        levels.append({"price": mtf_vp["7D VAL"], "label": "7D VAL", "kind": "volume"})
 
     levels.sort(key=lambda x: x["price"])
     deduped: list[dict[str, Any]] = []

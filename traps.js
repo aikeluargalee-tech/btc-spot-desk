@@ -326,8 +326,9 @@
       else if (deepBackwardation) parts.push(`Futures Basis ${fmtPct(basis)} (<= -2% backwardation)`);
       parts.push("Today's unprinted US ETF session remains T+1 pending");
       addAlert("trap_12", "ACTIVE", parts.join(" · "));
-    } else if ((typeof etf1 === "number" && etf1 < 0) || basisCompressed) {
+    } else if ((typeof etf5 === "number" && etf5 < 0) || (typeof etf1 === "number" && etf1 < 0) || basisCompressed) {
       const wparts = [];
+      if (typeof etf5 === "number" && etf5 < 0) wparts.push(`5D ETF slow outflow $${etf5.toFixed(1)}M (settled ${etf.latest_date || "—"})`);
       if (typeof etf1 === "number" && etf1 < 0) wparts.push(`Latest settled (${etf.latest_date || "—"}) ETF outflow $${etf1.toFixed(1)}M`);
       if (basisCompressed) wparts.push(`Futures Basis ${fmtPct(basis)} < US10Y ${us10y.toFixed(2)}% (${etfBleeding ? "compressed carry" : "compressed arb carry, no 5D ETF bleed yet"})`);
       addAlert("trap_12", "WATCH", `${wparts.join(" · ")} — watch T+1 ETF lag.`);

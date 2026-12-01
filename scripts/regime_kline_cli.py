@@ -11,6 +11,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -21,13 +22,26 @@ if str(REPO_ROOT) not in sys.path:
 
 from engine.config import load_config  # noqa: E402
 from engine.data_fetcher import fetch_all_market_data  # noqa: E402
-from engine.indicators import volume_profile  # noqa: E402
 from engine.kline_playbook_engine import compute_regime_and_kline_playbook  # noqa: E402
 from engine.regime_engine import compute_regime  # noqa: E402
-from engine.signal_engine import identify_structural_levels  # noqa: E402
+from engine.signal_engine import compute_mtf_volume_profiles, identify_structural_levels  # noqa: E402
 
 DEFAULT_OUTPUT = Path("data") / "regime_kline_card.json"
 VP_LABELS = ("7D VAH", "7D VPOC", "7D VAL", "30D VAH", "30D VPOC", "30D VAL")
+
+
+def _repo_commit() -> str | None:
+    try:
+        res = subprocess.run(
+            ["git", "-C", str(REPO_ROOT), "rev-parse", "--short", "HEAD"],
+            capture_output=True,
+            text=True,
+            timeout=3,
+            check=True,
+        )
+        return res.stdout.strip() or None
+    except Exception:  # noqa: BLE001
+        return None
 
 
 def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
@@ -55,21 +69,8 @@ def _extract_structural_levels(
             vp[label] = float(price)
 
     if isinstance(klines, dict):
-        h1 = klines.get("1h") or []
-        h4 = klines.get("4h") or []
-        d1 = klines.get("1d") or []
-        if len(h1) >= 24 or h4:
-            vp7 = volume_profile(h1[-168:] if len(h1) >= 24 else h4[-42:], bin_width=50.0)
-            if vp7:
-                vp.setdefault("7D VAH", float(vp7["vah"]))
-                vp.setdefault("7D VPOC", float(vp7["poc"]))
-                vp.setdefault("7D VAL", float(vp7["val"]))
-        if d1:
-            vp30 = volume_profile(d1[-30:], bin_width=100.0)
-            if vp30:
-                vp.setdefault("30D VAH", float(vp30["vah"]))
-                vp.setdefault("30D VPOC", float(vp30["poc"]))
-                vp.setdefault("30D VAL", float(vp30["val"]))
+        for k, v in compute_mtf_volume_profiles({"klines": klines}).items():
+            vp.setdefault(k, float(v))
 
     supports: list[dict[str, Any]] = []
     resistances: list[dict[str, Any]] = []
@@ -78,17 +79,45 @@ def _extract_structural_levels(
             px = lvl.get("price")
             if not isinstance(px, (int, float)):
                 continue
-            kind = str(lvl.get("kind") or "").lower()
-            item = {
-                "price": float(px),
-                "label": lvl.get("label") or "",
-                "kind": lvl.get("kind") or "",
-                "dist_pct": round(((float(px) - btc_price) / btc_price) * 100.0, 2),
-            }
-            if px < btc_price and kind != "resistance":
-                supports.append(item)
-            elif px > btc_price and kind != "support":
-                resistances.append(item)
+            orig_kind = str(lvl.get("kind") or "").lower()
+            base_label = str(lvl.get("label") or "")
+            dist_pct = round(((float(px) - btc_price) / btc_price) * 100.0, 2)
+            if px < btc_price:
+                if orig_kind == "resistance":
+                    supports.append({
+                        "price": float(px),
+                        "label": f"{base_label} (reclaimed)",
+                        "kind": "support_flipped",
+                        "original_kind": "resistance",
+                        "reclaimed": True,
+                        "dist_pct": dist_pct,
+                    })
+                else:
+                    supports.append({
+                        "price": float(px),
+                        "label": base_label,
+                        "kind": lvl.get("kind") or "",
+                        "reclaimed": False,
+                        "dist_pct": dist_pct,
+                    })
+            elif px > btc_price:
+                if orig_kind == "support":
+                    resistances.append({
+                        "price": float(px),
+                        "label": f"{base_label} (broken)",
+                        "kind": "resistance_flipped",
+                        "original_kind": "support",
+                        "broken": True,
+                        "dist_pct": dist_pct,
+                    })
+                else:
+                    resistances.append({
+                        "price": float(px),
+                        "label": base_label,
+                        "kind": lvl.get("kind") or "",
+                        "broken": False,
+                        "dist_pct": dist_pct,
+                    })
         supports.sort(key=lambda x: x["price"], reverse=True)
         resistances.sort(key=lambda x: x["price"])
 
@@ -170,6 +199,7 @@ def build_regime_kline_card(
     return {
         "schema_version": "4.0",
         "module": "01_regime_kline_patterns",
+        "repo_commit": _repo_commit(),
         "generated_at_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "generated_at_sgt": sgt.strftime("%Y-%m-%dT%H:%M:%S+08:00"),
         "btc_price": btc_price,
@@ -251,9 +281,29 @@ def run_live(output_path: Path | None = None) -> dict[str, Any]:
     return card
 
 
+def build_verdict_stub(card: dict[str, Any]) -> dict[str, Any]:
+    s = card.get("summary") or {}
+    return {
+        "schema_version": "1.0",
+        "module": "01_regime_kline_patterns",
+        "saved_at_utc": card.get("generated_at_utc"),
+        "generated_at_sgt": card.get("generated_at_sgt"),
+        "repo_commit": card.get("repo_commit"),
+        "btc_price": card.get("btc_price"),
+        "verdict": {
+            "regime_code": s.get("regime_code"),
+            "regime_score": s.get("regime_score"),
+            "regime_bias": s.get("regime_bias"),
+            "daily_bias": s.get("daily_bias"),
+            "active_kline_count": s.get("active_kline_count"),
+        },
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Tab #01 Regime & Kline Patterns CLI")
     ap.add_argument("--output", default=str(DEFAULT_OUTPUT), help="Output JSON path")
+    ap.add_argument("--verdict-out", default=None, help="Optional path to write canonical verdict stub JSON")
     ap.add_argument("--state-file", default=None, help="Optional offline state.json path")
     ap.add_argument("--stdout", action="store_true", help="Print JSON to stdout instead of writing file")
     args = ap.parse_args(argv)
@@ -265,6 +315,9 @@ def main(argv: list[str] | None = None) -> int:
     else:
         out_path = None if args.stdout else Path(args.output)
         card = run_live(out_path)
+
+    if args.verdict_out:
+        _atomic_write_json(Path(args.verdict_out), build_verdict_stub(card))
 
     if args.stdout:
         sys.stdout.write(json.dumps(card, indent=2, default=str) + "\n")

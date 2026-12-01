@@ -14,6 +14,7 @@ import json
 import math
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -21,6 +22,20 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
+
+
+def _repo_commit() -> str | None:
+    try:
+        res = subprocess.run(
+            ["git", "-C", str(REPO_ROOT), "rev-parse", "--short", "HEAD"],
+            capture_output=True,
+            text=True,
+            timeout=3,
+            check=True,
+        )
+        return res.stdout.strip() or None
+    except Exception:  # noqa: BLE001
+        return None
 
 from engine.config import load_config  # noqa: E402
 from engine.context_overlays import compute_context_overlays  # noqa: E402
@@ -193,8 +208,10 @@ def evaluate_live_radar(state: dict[str, Any] | None) -> dict[str, Any]:
             parts.append(f"Futures Basis {_fmt_pct(basis)} (<= -2% backwardation)")
         parts.append("Today's unprinted US ETF session remains T+1 pending")
         add_alert("trap_12", "ACTIVE", " · ".join(parts))
-    elif (_is_num(etf1) and float(etf1) < 0) or basis_compressed:
+    elif (_is_num(etf5) and float(etf5) < 0) or (_is_num(etf1) and float(etf1) < 0) or basis_compressed:
         wparts: list[str] = []
+        if _is_num(etf5) and float(etf5) < 0:
+            wparts.append(f"5D ETF slow outflow ${float(etf5):.1f}M (settled {etf.get('latest_date') or '—'})")
         if _is_num(etf1) and float(etf1) < 0:
             wparts.append(f"Latest settled ({etf.get('latest_date') or '—'}) ETF outflow ${float(etf1):.1f}M")
         if basis_compressed:
@@ -611,6 +628,7 @@ def build_trap_radar_card(
     return {
         "schema_version": "4.0",
         "module": "05_spot_trap_checker",
+        "repo_commit": _repo_commit(),
         "generated_at_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "generated_at_sgt": sgt.strftime("%Y-%m-%dT%H:%M:%S+08:00"),
         "btc_price": ticker.get("price"),
@@ -663,9 +681,28 @@ def _build_live_state(now: dt.datetime) -> dict[str, Any]:
     }
 
 
+def build_verdict_stub(card: dict[str, Any]) -> dict[str, Any]:
+    s = card.get("summary") or {}
+    return {
+        "schema_version": "1.0",
+        "module": "05_spot_trap_checker",
+        "saved_at_utc": card.get("generated_at_utc"),
+        "generated_at_sgt": card.get("generated_at_sgt"),
+        "repo_commit": card.get("repo_commit"),
+        "btc_price": card.get("btc_price"),
+        "verdict": {
+            "traffic_light_color": s.get("traffic_light_color"),
+            "active_count": s.get("active_count"),
+            "watch_count": s.get("watch_count"),
+            "active_codes": [t.get("code") for t in (card.get("active_traps") or [])],
+        },
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Tab #05 Spot Trap Checker CLI")
     ap.add_argument("--output", default=str(DEFAULT_OUTPUT), help="Output JSON path")
+    ap.add_argument("--verdict-out", default=None, help="Optional path to write canonical verdict stub JSON")
     ap.add_argument("--state-file", default=None, help="Optional offline state.json path")
     ap.add_argument("--stdout", action="store_true", help="Print JSON to stdout instead of writing file")
     ap.add_argument("--action", choices=["BUY_SPOT", "SELL_TRIM", "SET_STOP", "AUDIT_CALL"], default=None)
@@ -697,6 +734,9 @@ def main(argv: list[str] | None = None) -> int:
         trap_id=args.trap_id,
         now_utc=now,
     )
+
+    if args.verdict_out:
+        _atomic_write_json(Path(args.verdict_out), build_verdict_stub(card))
 
     if args.stdout:
         sys.stdout.write(json.dumps(card, indent=2, default=str) + "\n")
