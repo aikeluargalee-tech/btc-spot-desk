@@ -1937,7 +1937,7 @@ footer.ws-foot {
   </footer>
 </div>
 
-<script src="lang.js?v=19"></script>
+<script src="lang.js?v=20"></script>
 <script>
 const $ = id => document.getElementById(id);
 
@@ -2983,7 +2983,7 @@ window.onDeskLangChanged = () => {
   syncToggleLabel();
   paintAge();
   if (lastPacket) {
-    paint(lastPacket);
+    render(lastPacket);
   } else {
     renderGlance();
   }
