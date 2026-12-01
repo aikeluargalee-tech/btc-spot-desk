@@ -474,12 +474,22 @@ header.topbar {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  background: linear-gradient(135deg, #e2e6ec 0%, #cfd6e0 100%);
-  color: #14181d;
-  border: 1px solid var(--line-dark);
-  box-shadow: 3px 3px 0 var(--shadow);
-  padding: 10px 12px;
+  background: linear-gradient(135deg, #1e1136 0%, #2e1065 55%, #4c1d95 100%);
+  color: #f5f3ff;
+  border: 1px solid #3b0764;
+  box-shadow: 3px 3px 0 rgba(30, 17, 54, 0.35);
+  padding: 12px 14px;
   margin-bottom: 10px;
+}
+header.topbar .brand h1 { color: #ffffff; }
+header.topbar .page-purpose { color: #ede9fe; }
+header.topbar .brand .sub,
+header.topbar #age,
+header.topbar #ts { color: #ddd6fe !important; }
+header.topbar .badge:not(.up):not(.dn):not(.warn):not(.fresh) {
+  background: rgba(255, 255, 255, 0.14);
+  color: #f5f3ff;
+  border-color: rgba(216, 180, 254, 0.35);
 }
 
 .regime-part-card {
