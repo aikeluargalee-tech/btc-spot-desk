@@ -391,10 +391,10 @@ header.topbar {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  background: linear-gradient(135deg, #1e1136 0%, #2e1065 55%, #4c1d95 100%);
-  color: #f5f3ff;
-  border: 1px solid #3b0764;
-  box-shadow: 3px 3px 0 rgba(30, 17, 54, 0.35);
+  background: linear-gradient(135deg, #1c1410 0%, #3b2618 55%, #5c3a21 100%);
+  color: #faf6f0;
+  border: 1px solid #2e1c11;
+  box-shadow: 3px 3px 0 rgba(28, 20, 16, 0.35);
   padding: 12px 14px;
   margin-bottom: 10px;
 }
@@ -423,20 +423,20 @@ header.topbar {
 
 .page-purpose {
   font-size: 12px;
-  color: #ede9fe;
+  color: #f5efe6;
   margin-bottom: 3px;
   line-height: 1.38;
 }
 
 .brand .sub {
-  color: #ddd6fe;
+  color: #e7d9c8;
   font-size: 11px;
 }
 
 header.topbar:not(.is-hub) .badge:not(.up):not(.dn):not(.warn):not(.fresh) {
   background: rgba(255, 255, 255, 0.14);
-  color: #f5f3ff;
-  border-color: rgba(216, 180, 254, 0.35);
+  color: #faf6f0;
+  border-color: rgba(231, 217, 200, 0.35);
 }
 
 header.topbar.is-hub {
