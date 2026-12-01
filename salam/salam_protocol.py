@@ -1041,7 +1041,10 @@ def collect() -> tuple[dict, list[str]]:
     raw: dict = {}
     problems: list[str] = []
     with ThreadPoolExecutor(max_workers=8) as pool:
-        futures = {k: pool.submit(safe, (lambda u=u: get_json(u)), k) for k, u in jobs.items()}
+        futures = {
+            k: pool.submit(safe, (lambda u=u: get_json(u, timeout=5 if u.startswith(FAPI) else 12)), k)
+            for k, u in jobs.items()
+        }
         futures["etf"] = pool.submit(safe, etf_flows, "etf")
         futures["okx_px"] = pool.submit(
             safe, (lambda u=f"{OKX}/api/v5/market/ticker?instId=BTC-USDT": get_json(u)), "okx_px"
