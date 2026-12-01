@@ -685,7 +685,7 @@ function renderRhymeTab() {
         tiles: [],
       });
     }
-    $("rhymeHeroBox").innerHTML = `<h2>S2 CORTEX-RHYME · Historical State-Space Conditioning</h2><p class="mut">Historical archive unavailable.</p>`;
+    $("rhymeHeroBox").innerHTML = `<h2>Market History Check · Historical State-Space Conditioning</h2><p class="mut">Historical archive unavailable.</p>`;
     if ($("rhymeDistBox")) $("rhymeDistBox").innerHTML = "";
     if ($("rhymeAnaloguesBox")) $("rhymeAnaloguesBox").innerHTML = "";
     if ($("rhymeMatrixGBox")) renderProjectGMatrixCard();
@@ -756,7 +756,7 @@ function renderRhymeTab() {
     : "";
 
   $("rhymeHeroBox").innerHTML = `
-    <h2>S2 CORTEX-RHYME v${esc(cr.meta?.version || "1.2.0")} · Current State Vector &amp; Sample Quality</h2>
+    <h2>Market History Check v${esc(cr.meta?.version || "1.2.0")} · Current State Vector &amp; Sample Quality</h2>
     <div class="signal-head" style="margin-bottom:8px;">
       <div>
         <div class="big-num ${qCls}">QUALITY: ${esc(qRaw.toUpperCase())} (n=${nAnalogs} · ${diag.history_days ?? "—"}d · dist ${num(avgDist, 3)})</div>
@@ -1927,7 +1927,7 @@ Act as an Institutional Quantitative Bitcoin Swing Strategist and Risk Officer. 
 Every trade idea you evaluate MUST strictly obey these guardrails:
 1. **Evaluation Cadence & Hold Window:** Signals are evaluated on **4H candle closes** with a **maximum hold window of 24 hours** (time-stop reduction at 8h, hard exit at 12–24h if stagnant).
 2. **Leverage & Capital Risk:**
-   - Maximum Futures Leverage: **1:2 (2.0x Isolated)**.
+   - Maximum Futures Leverage: **2.0x Isolated**.
    - Maximum Risk per Trade: **0.40% of Account Equity** on weekdays; **0.20% (halved)** on weekends (\`is_weekend_utc: true\`). If \`is_weekend_utc\` is \`null\`, assume conservative weekday uncertainty and flag it.
    - Maximum Portfolio Heat: **<= 1.50%** across all open risk.
    - Maximum Concurrent Futures Positions: **1** (LONG or SHORT only).
@@ -1961,7 +1961,7 @@ Every trade idea you evaluate MUST strictly obey these guardrails:
 - **D. Institutional Flows & Macro Context:** Evaluate 5-day ETF flows (\`etf.sum5_usd_m\`), \`derivatives.context_overlays.etf_flow_regime\`, 7d stablecoin liquidity (\`stables.chg7d_pct\`), \`dxy\`, \`vix\`, Fear & Greed (\`fng_value\`), and session liquidity (\`session_name\`).
 - **E. Telemetry Integrity, Freshness & Null Inventory:** State exact age of \`meta.updated_at_utc\`, verify \`meta.completeness_score\`, list \`null\`/\`unavailable\`/\`UNKNOWN\` fields, inspect \`fetch_errors\`, and check live spot drift.
 
-#### 3. FUTURES EXECUTION VERDICT (1:2 ISOLATED LONG / SHORT)
+#### 3. FUTURES EXECUTION VERDICT (2.0x ISOLATED LONG / SHORT)
 State clearly whether an immediate **4H Close Long**, **4H Close Short**, or **Flat / Wait** setup passes all v4.1 rules right now, listing which rules pass or block.
 
 #### 4. CALCULATOR-READY EXECUTION & CONTINGENCY TABLE
@@ -1972,7 +1972,7 @@ State clearly whether an immediate **4H Close Long**, **4H Close Short**, or **F
 - **Hard Invalidation Stop ($ & %):** \`$XX,XXX\` (\`X.XX%\` — must be \`<= 2.20%\`)
 - **Target 1 ($ & R:R):** \`$XX,XXX\` (\`X.XX : 1\` — must be \`>= 1.60 : 1\`)
 - **Target 2 ($ & R:R):** \`$XX,XXX\` (\`X.XX : 1\`)
-- **Dynamic Position Sizing (1:2 Capped):** Using \`risk_constraints_reference.account_equity_usd\`, calculate exact size enforcing the 2.0x leverage cap: \`BTC_Size = min((Account_Equity * Risk_Pct) / abs(Entry - Stop), (Account_Equity * 2.0) / Entry)\`. Output **USD Notional**, **BTC Quantity**, and **Effective Leverage**.
+- **Dynamic Position Sizing (2.0x Capped):** Using \`risk_constraints_reference.account_equity_usd\`, calculate exact size enforcing the 2.0x leverage cap: \`BTC_Size = min((Account_Equity * Risk_Pct) / abs(Entry - Stop), (Account_Equity * 2.0) / Entry)\`. Output **USD Notional**, **BTC Quantity**, and **Effective Leverage**.
 - **Contingency / Plan B:** Immediate action required if price bypasses the Conditional Limit and closes a 4H bar beyond the Hard Invalidation Stop.
 - **What Invalidates / Falsifies This Setup:** Exact price level or candle close that cancels or falsifies the thesis.
 - **Spot Market Context Note:** Concise accumulation/hedging zones derived independently from raw \`spot_magnet.metrics\` & \`magnets\`.

@@ -1007,8 +1007,11 @@ ${JSON.stringify(packet, null, 2)}
   function renderReaderView(id, radar) {
     const items = BUNDLE?.items || [];
     const idx = items.findIndex((it) => it.id === id);
-    const it = idx >= 0 ? items[idx] : items[0];
-    if (!it) return "";
+    if (idx < 0) {
+      SELECTED_ID = null;
+      return renderLibraryMode(radar);
+    }
+    const it = items[idx];
 
     const prevIt = idx > 0 ? items[idx - 1] : null;
     const nextIt = idx >= 0 && idx < items.length - 1 ? items[idx + 1] : null;

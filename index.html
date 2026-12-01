@@ -133,7 +133,7 @@
 
     <section id="entryHubView" class="hub-view active"></section>
 
-    <!-- TAB 1: SIGNAL TAB -->
+    <!-- MODULE 08: LEVERAGE TRADE SIGNALS -->
     <section class="tab-panel" id="tab-signal">
       <div class="card regime-part-card" id="signalBeginnerBox"></div>
 
@@ -206,7 +206,7 @@
       </div>
     </section>
 
-    <!-- TAB 2: REGIME & KLINE PATTERNS -->
+    <!-- MODULE 01: REGIME & KLINE PATTERNS -->
     <section class="tab-panel" id="tab-regime">
       <div class="card" id="regimeBeginnerBox"></div>
 
@@ -264,7 +264,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: SPOT MAGNET MONITOR (DIBSE) -->
+    <!-- MODULE 04: LIQUIDATION MAGNETS -->
     <section class="tab-panel" id="tab-spot">
       <div class="card regime-part-card" id="spotBeginnerBox"></div>
 
@@ -303,7 +303,7 @@
       </div>
     </section>
 
-    <!-- TAB 4: S2 CORTEX-RHYME (HISTORICAL ANALOGUES) -->
+    <!-- MODULE 03: MARKET HISTORY CHECK -->
     <section class="tab-panel" id="tab-rhyme">
       <div class="card regime-part-card" id="rhymeBeginnerBox"></div>
 
@@ -351,7 +351,7 @@
       </div>
     </section>
 
-    <!-- TAB 5: NEWS & MACRO -->
+    <!-- MODULE 02: NEWS & MACRO -->
     <section class="tab-panel" id="tab-news">
       <div class="card regime-part-card" id="newsBeginnerBox"></div>
 
@@ -397,7 +397,7 @@
       </div>
     </section>
 
-    <!-- TAB 7: PAPER LEDGER & RISK CALCULATOR -->
+    <!-- MODULE A1: PAPER LEDGER & RISK CALCULATOR -->
     <section class="tab-panel" id="tab-ledger">
       <div class="card">
         <h2 data-i18n="h_calc">Interactive v4.0 Position Sizing Calculator</h2>
@@ -435,7 +435,7 @@
       </div>
     </section>
 
-    <!-- TAB 4: AUDIT LOG & CONFIG -->
+    <!-- MODULE A2: AUDIT LOG & CONFIG -->
     <section class="tab-panel" id="tab-audit">
       <div class="card">
         <h2 data-i18n="h_audit_log">Signal &amp; Management Audit Log</h2>
@@ -457,26 +457,26 @@
       </div>
     </section>
 
-    <!-- TAB 9: SPOT TRAP RADAR & FIELD GUIDE (16 TRAPS + BONUS B1) -->
+    <!-- MODULE 05: TRAP CHECKER (16 TRAPS + BONUS B1) -->
     <section class="tab-panel" id="tab-traps">
       <div id="trapsRoot">Loading Spot Trap Radar &amp; Field Guide…</div>
     </section>
 
-    <!-- TAB 10: MULTI-TF S/R BANDS & LIQUIDATION MAGNETS -->
+    <!-- MODULE 09: FINAL DECISION DESK -->
     <section class="tab-panel" id="tab-srmap">
       <div id="srMapRoot">Loading S/R Bands &amp; Liquidity Magnets…</div>
     </section>
 
-    <!-- TAB P: AI PROMPT LIBRARY -->
+    <!-- MODULE 06: AI PROMPTS HUB -->
     <section class="tab-panel" id="tab-prompts">
       <div id="promptsRoot">Loading AI Prompt Library…</div>
     </section>
   </div>
   <script src="lang.js?v=18"></script>
-  <script src="traps.js?v=10"></script>
+  <script src="traps.js?v=11"></script>
   <script src="sr_map.js?v=16"></script>
   <script src="prompts.js?v=8"></script>
-  <script src="app.js?v=59"></script>
+  <script src="app.js?v=60"></script>
   <script>
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
