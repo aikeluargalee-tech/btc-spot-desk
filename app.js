@@ -1579,13 +1579,20 @@ function tickLiveClock() {
 function renderPageHeader(viewId = ACTIVE_VIEW) {
   const mods = getDeskModules();
   const meta = mods[viewId] || mods.hub;
-  $("pageTopCard")?.classList.toggle("is-hub", viewId === "hub");
+  const topCard = $("pageTopCard");
+  topCard?.classList.toggle("is-hub", viewId === "hub");
+  if (topCard) {
+    if (viewId === "hub") topCard.removeAttribute("data-mod-code");
+    else topCard.setAttribute("data-mod-code", meta.code || "");
+  }
   if ($("pageTitle")) {
     const numInt = parseInt(meta.num, 10);
-    const numPrefix = Number.isFinite(numInt) && numInt >= 1 && numInt <= 10
-      ? `#${numInt} `
-      : (meta.num === "A1" || meta.num === "A2" ? `#${meta.num} ` : "");
-    $("pageTitle").textContent = `${numPrefix}${meta.title}`;
+    const numTag = Number.isFinite(numInt) && numInt >= 1 && numInt <= 10
+      ? `#${numInt}`
+      : (meta.num === "A1" || meta.num === "A2" ? `#${meta.num}` : "");
+    $("pageTitle").innerHTML = numTag
+      ? `<span class="mod-num-pill">${esc(numTag)}</span> ${esc(meta.title)}`
+      : esc(meta.title);
   }
   const scopeEl = $("pageScopeBadge");
   if (scopeEl) {
