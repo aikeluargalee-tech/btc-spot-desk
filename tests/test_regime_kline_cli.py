@@ -128,6 +128,27 @@ class TestRegimeKlineCli(unittest.TestCase):
             self.assertTrue(vstub["generated_at_sgt"])
             self.assertEqual(vstub["verdict"]["regime_code"], "R3")
 
+    def test_r8_calendar_fetch_error_neutralises_event_proximity(self):
+        from engine.regime_engine import _score_session_context
+
+        now = dt.datetime(2026, 12, 1, 14, 0, 0, tzinfo=dt.timezone.utc)
+        res_err = _score_session_context(
+            now,
+            calendar=[],
+            macro={},
+            etf=None,
+            fetch_errors=["ForexFactory calendar: HTTPError 429"],
+        )
+        self.assertEqual(res_err["calendar_status"], "UNAVAILABLE")
+        self.assertEqual(res_err["calendar_error"], "ForexFactory calendar: HTTPError 429")
+        self.assertEqual(res_err["components"]["event_proximity"], 50.0)
+        self.assertIn("NextEv=unknown (ForexFactory calendar: HTTPError 429)", res_err["summary"])
+
+        res_ok = _score_session_context(now, calendar=[], macro={}, etf=None, fetch_errors=[])
+        self.assertEqual(res_ok["calendar_status"], "OK")
+        self.assertEqual(res_ok["components"]["event_proximity"], 72.0)
+        self.assertIn("NextEv=none", res_ok["summary"])
+
 
 if __name__ == "__main__":
     unittest.main()

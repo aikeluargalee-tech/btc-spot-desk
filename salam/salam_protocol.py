@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Salam Data Packet Protocol (SDPP) v1.7.1 — single file, standard library only.
+"""Salam Data Packet Protocol (SDPP) v1.7.2 — single file, standard library only.
 
 Fetch -> compute -> write SALAM_DATA_HUB.md. No state, no database, no dependencies.
 
@@ -31,8 +31,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
-VERSION = "v1.7.1"
-BUILD_ID = "2026-12-02-r7-settled-etf"
+VERSION = "v1.7.2"
+BUILD_ID = "2026-12-02-r8-version-alias"
 FAPI_TIMEOUT_DEFAULT = float(os.environ.get("FAPI_TIMEOUT", "5") or "5")
 
 SPOT = "https://data-api.binance.vision/api/v3"
@@ -2588,6 +2588,7 @@ def main(argv: list[str] | None = None) -> int:
     a = analyse(data)
     _g = datetime.now(timezone.utc)
     a["protocol_version"] = VERSION
+    a["version"] = VERSION
     a["build_id"] = BUILD_ID
     a["generated_at_utc"] = _g.strftime("%Y-%m-%dT%H:%M:%SZ")
     a["generated_at_sgt"] = (_g + timedelta(hours=8)).strftime("%Y-%m-%dT%H:%M:%S+08:00")

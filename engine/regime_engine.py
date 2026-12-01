@@ -223,6 +223,7 @@ def _score_session_context(
     calendar: list[dict[str, Any]],
     macro: dict[str, Any],
     etf: dict[str, Any] | None,
+    fetch_errors: list[str] | None = None,
 ) -> dict[str, Any]:
     """Group 4 (20%): Session quality (London/NY liquidity vs weekend) + event proximity + macro context."""
     hr = now_utc.hour + now_utc.minute / 60.0
@@ -242,10 +243,18 @@ def _score_session_context(
         session_name = "ASIA_OR_OFFHOURS"
         session_q = 58.0
 
-    # Event proximity (60m blackout window, 180m caution)
+    cal_err = next(
+        (str(e) for e in (fetch_errors or []) if "calendar" in str(e).lower() or "forexfactory" in str(e).lower()),
+        None,
+    )
+    calendar_unavailable = (not calendar) and (cal_err is not None)
+
+    # Event proximity (60m blackout window, 180m caution; neutral 50.0 when calendar fetch failed)
     next_ev = min(calendar, key=lambda e: abs(e.get("minutes_away", 9999))) if calendar else None
     ev_min = next_ev["minutes_away"] if next_ev else None
-    if ev_min is not None and 0.0 <= ev_min <= 60.0:
+    if calendar_unavailable:
+        event_q = 50.0
+    elif ev_min is not None and 0.0 <= ev_min <= 60.0:
         event_q = 15.0
     elif ev_min is not None and 60.0 < ev_min <= 180.0:
         event_q = 45.0
@@ -270,6 +279,8 @@ def _score_session_context(
         "is_weekend_utc": is_weekend,
         "next_macro_event": next_ev["title"] if next_ev else None,
         "next_macro_minutes": ev_min,
+        "calendar_status": "UNAVAILABLE" if calendar_unavailable else "OK",
+        "calendar_error": cal_err if calendar_unavailable else None,
         "vix": (macro.get("vix") or {}).get("value"),
         "dxy": (macro.get("dxy") or {}).get("value"),
         "etf_5d_usd_m": etf.get("sum5_usd_m") if etf else None,
@@ -278,7 +289,11 @@ def _score_session_context(
             "event_proximity": round(event_q, 1),
             "external_context": round(ext_score, 1),
         },
-        "summary": f"{session_name}, NextEv={f'{ev_min:.0f}m' if ev_min is not None else 'none'}",
+        "summary": (
+            f"{session_name}, NextEv=unknown ({cal_err})"
+            if calendar_unavailable
+            else f"{session_name}, NextEv={f'{ev_min:.0f}m' if ev_min is not None else 'none'}"
+        ),
     }
 
 
@@ -313,6 +328,7 @@ def compute_regime(
         market_data.get("macro_calendar") or [],
         market_data.get("macro") or {},
         market_data.get("etf"),
+        fetch_errors=market_data.get("fetch_errors") or [],
     )
 
     weights = cfg["regime"]["weights"]
