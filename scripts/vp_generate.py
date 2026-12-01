@@ -821,7 +821,11 @@ def compute_verdict(price, poc, vah, val, close_stats, perp, spot, developing_po
             return rej
 
     warnings = []
-    evidence = ["Price inside value area (VAL–VAH)"]
+    evidence = [
+        "Price hovering at VA boundary (within noise buffer)"
+        if location == "NEAR_BOUNDARY"
+        else "Price inside value area (VAL–VAH)"
+    ]
     if last_exc == "BOTH":
         warnings.append("Whipsaw outside both VA boundaries in last 6h — unstable structure")
     if not perp.get("perp_ok"):
@@ -838,7 +842,11 @@ def compute_verdict(price, poc, vah, val, close_stats, perp, spot, developing_po
         "confidence": 0,
         "bias": "NEUTRAL",
         "price_location": location,
-        "summary": "Price is rotating inside the value area — no directional edge.",
+        "summary": (
+            "Price is hovering at the value-area boundary (within noise buffer) — awaiting clean acceptance or rejection."
+            if location == "NEAR_BOUNDARY"
+            else "Price is rotating inside the value area — no directional edge."
+        ),
         "evidence": evidence,
         "warnings": warnings or ["Range-bound conditions — wait for boundary test or breakout"],
         "confirmation_needed": ["Wait for clear acceptance outside VA or confirmed boundary rejection"],

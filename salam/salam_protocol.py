@@ -1626,9 +1626,10 @@ def render(a: dict) -> str:
     L.append(f"*   **Open Interest:** {f(a.get('oi_btc'), 0)} BTC {src_tag('oi_src')}"
              f" | 4H Change: {f(a.get('oi_4h_chg'), 2)}% | 24H Change: {f(a.get('oi_24h_chg'), 2)}%")
     if a.get("deriv_src") == "OKX":
-        L.append("*   **Derivatives source:** [OKX fallback] Binance Futures answers HTTP 451 and "
-                 "Bybit HTTP 403 from this host. OI, funding and L/S are OKX's BTC-USDT swap; the "
-                 "funding percentile uses its last 100 readings (~33 days), not 90.")
+        L.append("*   **Derivatives source:** [OKX fallback] Binance Futures was unreachable from "
+                 "this host (e.g. HTTP 451 on US runners or network timeout — see ## DATA NOTES). "
+                 "OI, funding and L/S are OKX's BTC-USDT swap; the funding percentile uses its "
+                 "last 100 readings (~33 days), not 90.")
     fh_src = a.get("fund_hist_src") or a.get("deriv_src")
     L.append(f"*   **Funding:** {f(a.get('funding'), 4)}% per 8H {src_tag('fund_src')}"
              + (f" | percentile (100 pts): {f(a.get('funding_pct90'), 0)}"
@@ -1864,8 +1865,9 @@ def render(a: dict) -> str:
     L.append("*   OI rising while price is flat and spot CVD is negative = distribution. Say it.")
     L.append("*   No sweep flag = that rail is NOT armed, whatever the band score. When a sweep is "
              "present, state its level, direction and time.")
-    L.append("*   If ## DATA NOTES lists HTTP 451s, state that perp data is OKX, not Binance — "
-             "measured, different venue.")
+    L.append("*   If derivatives are OKX-sourced (e.g. ## DATA NOTES lists HTTP 451s or timeouts), "
+             "state that perp data is OKX, not Binance — measured, different venue, and quote the "
+             "exact failure reason.")
     L.append("*   If the gate is PARTIAL or NONE, plans are withheld — do not invent levels. An "
              "unknown state reads as NONE.")
     L.append("")
