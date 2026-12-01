@@ -69,7 +69,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=42">
+  <link rel="stylesheet" href="style.css?v=43">
 </head>
 <body>
   <div class="wrap">
@@ -462,7 +462,12 @@
       <div id="trapsRoot">Loading Spot Trap Radar &amp; Field Guide…</div>
     </section>
 
-    <!-- MODULE 09: FINAL DECISION DESK -->
+    <!-- MODULE 09: VOLUME PROFILE V3.1 -->
+    <section class="tab-panel" id="tab-vp">
+      <div id="vpRoot">Loading Volume Profile V3.1 Sentinel…</div>
+    </section>
+
+    <!-- MODULE 10: FINAL DECISION DESK -->
     <section class="tab-panel" id="tab-srmap">
       <div id="srMapRoot">Loading S/R Bands &amp; Liquidity Magnets…</div>
     </section>
@@ -472,11 +477,12 @@
       <div id="promptsRoot">Loading AI Prompt Library…</div>
     </section>
   </div>
-  <script src="lang.js?v=20"></script>
+  <script src="lang.js?v=21"></script>
   <script src="traps.js?v=12"></script>
   <script src="sr_map.js?v=17"></script>
   <script src="prompts.js?v=9"></script>
-  <script src="app.js?v=61"></script>
+  <script src="vp_sentinel.js?v=1"></script>
+  <script src="app.js?v=62"></script>
   <script>
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});

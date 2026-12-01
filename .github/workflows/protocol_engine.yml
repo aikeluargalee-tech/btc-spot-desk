@@ -45,11 +45,14 @@ jobs:
       - name: Build SALAM Pro Max packet
         run: python salam/salam_protocol.py --json --out data
 
+      - name: Build Volume Profile V3.1 Sentinel card
+        run: python scripts/vp_generate.py
+
       - name: Commit updated state and paper ledger
         run: |
           git config user.name "protocol-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/state.json data/ledger.json data/audit_log.json data/rhyme_delta.jsonl data/SALAM_DATA_HUB.json data/SALAM_DATA_HUB.md
+          git add data/state.json data/ledger.json data/audit_log.json data/rhyme_delta.jsonl data/SALAM_DATA_HUB.json data/SALAM_DATA_HUB.md data/vp_card.json
           if git diff --cached --quiet; then
             echo "No data changes"
             exit 0

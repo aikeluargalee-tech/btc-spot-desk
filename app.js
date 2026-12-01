@@ -1373,6 +1373,9 @@ function getDeskModules() {
   const srInfo = window.SrMapModule?.getHubInfo
     ? window.SrMapModule.getHubInfo(STATE)
     : { badge: "FINAL DESK", badgeCls: "warn", status: "Final Decision Desk" };
+  const vpInfo = window.VP_SENTINEL?.getHubMeta
+    ? window.VP_SENTINEL.getHubMeta()
+    : { badge: "AMT V3.1", badgeCls: "warn", status: "168h Volume Profile Sentinel" };
 
   const HUB_INTRO_BULLETS_HTML = `<ul class="hub-intro-list">
     <li>${esc(tr("hub_bullet_1", "Checks live market risks, spots common traps, and tells you clearly whether to act or stay safely in cash."))}</li>
@@ -1394,10 +1397,23 @@ function getDeskModules() {
       status: srInfo.status,
       desc: tr("scope_home", "OVERVIEW"),
     },
-    srmap: {
-      tab: "srmap",
+    vp: {
+      tab: "vp",
       num: "09",
       code: "09",
+      title: tr("tab_vp", "Volume Profile V3.1"),
+      scope: tr("scope_vp", "168H AMT PROFILE"),
+      scopeCls: "up",
+      badge: vpInfo.badge,
+      badgeCls: vpInfo.badgeCls,
+      purpose: tr("purp_vp", "168h Rolling Volume Profile (POC/VAH/VAL/HVN/LVN), 4 AMT shapes & spot/perp acceptance check."),
+      status: vpInfo.status,
+      desc: tr("desc_vp", "168h Rolling Volume Profile: $50-bin histogram, D/P/b/B shapes, Spot vs Perp delta & conditional AMT trade setup."),
+    },
+    srmap: {
+      tab: "srmap",
+      num: "10",
+      code: "10",
       title: tr("tab_srmap", "Final Decision Desk"),
       scope: tr("scope_srmap", "DECISION DESK"),
       scopeCls: "up",
@@ -1631,7 +1647,7 @@ function renderNavDrawer() {
     </div>
     <div class="nav-drawer-body">
       ${renderNavItem("hub")}
-      <div class="nav-group-lbl">${esc(tr("nav_step_lbl", "Step-by-Step Desk (01–09)"))}</div>
+      <div class="nav-group-lbl">${esc(tr("nav_step_lbl", "Step-by-Step Desk (01–10)"))}</div>
       ${["regime", "news", "rhyme", "spot", "traps", "prompts"].map(renderNavItem).join("")}
       <a class="nav-item nav-item-link" href="salam.html">
         <span class="nav-item-main">
@@ -1641,6 +1657,7 @@ function renderNavDrawer() {
         <span class="badge ${esc(salamCls)}">${esc(salamBadge)}</span>
       </a>
       ${renderNavItem("signal")}
+      ${renderNavItem("vp")}
       ${renderNavItem("srmap")}
       <div class="nav-group-lbl">${esc(tr("nav_adv_lbl", "Advanced · Calculator & System"))}</div>
       ${["ledger", "audit"].map(renderNavItem).join("")}
@@ -1688,7 +1705,8 @@ function renderEntryHub() {
   };
 
   const f08 = mods.signal;
-  const f09 = mods.srmap;
+  const f09 = mods.vp;
+  const f10 = mods.srmap;
   const salamHubBadge = SALAM_META?.exec_state
     ? `3 VERDICTS · ${SALAM_META.exec_state}`
     : "3 VERDICTS · OPEN PAGE →";
@@ -1705,7 +1723,7 @@ function renderEntryHub() {
       ${["regime", "news", "rhyme", "spot", "traps", "prompts"].map(renderCard).join("")}
     </div>
 
-    <div class="hub-section-lbl">${esc(tr("hub_sec_2", "Final Verdicts & Execution Desk (07 → 09)"))}</div>
+    <div class="hub-section-lbl">${esc(tr("hub_sec_2", "Final Verdicts & Execution Desk (07 → 10)"))}</div>
     <div class="hub-verdict-stack">
       <a class="hub-featured-card salam-card" href="salam.html">
         <div class="hub-card-top">
@@ -1731,7 +1749,7 @@ function renderEntryHub() {
         <div class="hub-desc">${esc(f08.desc)}</div>
       </button>
 
-      <button type="button" class="hub-featured-card primary" data-open-tab="srmap">
+      <button type="button" class="hub-featured-card" data-open-tab="vp">
         <div class="hub-card-top">
           <div class="hub-card-left">
             <span class="hub-num">[09]</span>
@@ -1741,6 +1759,18 @@ function renderEntryHub() {
         </div>
         <div class="hub-status">&#9658; ${esc(f09.status)}</div>
         <div class="hub-desc">${esc(f09.desc)}</div>
+      </button>
+
+      <button type="button" class="hub-featured-card primary" data-open-tab="srmap">
+        <div class="hub-card-top">
+          <div class="hub-card-left">
+            <span class="hub-num">[10]</span>
+            <span class="hub-title">${esc(f10.title)}</span>
+          </div>
+          <span class="badge ${esc(f10.badgeCls)}">${esc(f10.badge)}</span>
+        </div>
+        <div class="hub-status">&#9658; ${esc(f10.status)}</div>
+        <div class="hub-desc">${esc(f10.desc)}</div>
       </button>
     </div>
 
@@ -1793,6 +1823,7 @@ function activateTab(tabId) {
   renderNavDrawer();
   if (tabId === "regime") renderChart();
   if (tabId === "traps") window.SpotTrapsModule?.render(STATE);
+  if (tabId === "vp") window.VP_SENTINEL?.render();
   if (tabId === "srmap") window.SrMapModule?.render(STATE);
   if (tabId === "prompts") window.DeskPromptsModule?.renderLibrary("promptsRoot", copyTextWithFeedback);
   window.scrollTo(0, 0);
@@ -2323,7 +2354,7 @@ function bindEvents() {
       location.href = "salam.html" + (lg !== "en" ? "?lang=" + lg : "");
       return;
     }
-    const map = { "1": "regime", "2": "news", "3": "rhyme", "4": "spot", "5": "traps", "6": "prompts", "8": "signal", "9": "srmap", "a": "ledger", "A": "ledger", "s": "audit", "S": "audit", "m": "srmap", "M": "srmap", "p": "prompts", "P": "prompts" };
+    const map = { "1": "regime", "2": "news", "3": "rhyme", "4": "spot", "5": "traps", "6": "prompts", "8": "signal", "9": "vp", "a": "ledger", "A": "ledger", "s": "audit", "S": "audit", "m": "srmap", "M": "srmap", "d": "srmap", "D": "srmap", "p": "prompts", "P": "prompts" };
     if (map[e.key]) activateTab(map[e.key]);
   });
   if ($("newsCatSeg")) {
@@ -2510,6 +2541,7 @@ function renderAllTabsFromState() {
   renderAuditTab();
   window.DeskPromptsModule?.renderLibrary("promptsRoot", copyTextWithFeedback);
   window.SpotTrapsModule?.render(STATE);
+  window.VP_SENTINEL?.render();
   window.SrMapModule?.render(STATE);
   renderEntryHub();
   renderPageHeader(ACTIVE_VIEW);
@@ -2579,6 +2611,9 @@ async function init() {
     getLivePrice: activePrice,
     copyWithFeedback: copyTextWithFeedback,
     buildTelemetryPacket: (s) => buildRawTelemetryPacket(s),
+  });
+  window.VP_SENTINEL?.init({
+    copyWithFeedback: copyTextWithFeedback,
   });
   window.SrMapModule?.init({
     getLivePrice: activePrice,
